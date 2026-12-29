@@ -1,0 +1,95 @@
+# Needs Hands-On Validation: Run against a local kind cluster (Lab 05) before production use.
+# Zero-trust baseline namespace combining PSA, LimitRange, ResourceQuota, ServiceAccount, and NetworkPolicy.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: payments-prod
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/enforce-version: v1.31
+    pod-security.kubernetes.io/warn: restricted
+    pod-security.kubernetes.io/warn-version: latest
+    pod-security.kubernetes.io/audit: restricted
+    pod-security.kubernetes.io/audit-version: v1.31
+    team: payments
+    cost-center: cc-402
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: standard-container-bounds
+  namespace: payments-prod
+spec:
+  limits:
+    - type: Container
+      default:
+        cpu: "500m"
+        memory: "512Mi"
+      defaultRequest:
+        cpu: "100m"
+        memory: "128Mi"
+      min:
+        cpu: "25m"
+        memory: "32Mi"
+      max:
+        cpu: "4"
+        memory: "8Gi"
+      maxLimitRequestRatio:
+        cpu: "4"
+        memory: "2"
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: payments-prod-quota
+  namespace: payments-prod
+spec:
+  hard:
+    requests.cpu: "20"
+    requests.memory: "40Gi"
+    limits.cpu: "40"
+    limits.memory: "64Gi"
+    pods: "80"
+    persistentvolumeclaims: "20"
+    services.loadbalancers: "1"
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: payments-api-sa
+  namespace: payments-prod
+automountServiceAccountToken: false
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-all
+  namespace: payments-prod
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+    - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-dns-egress
+  namespace: payments-prod
+spec:
+  podSelector: {}
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

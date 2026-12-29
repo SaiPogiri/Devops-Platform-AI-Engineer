@@ -14,8 +14,8 @@ export function ProjectsView({ manifest, onNavigate }: ProjectsViewProps) {
 
   return (
     <div className="space-y-10">
-      <div className="border-b border-slate-200 dark:border-slate-800 pb-6">
-        <p className="text-xs font-medium text-sky-600 dark:text-sky-400">Project Deep Dive</p>
+      <div className="border-b border-slate-900/10 dark:border-white/[0.08] pb-6">
+        <p className="text-xs font-medium text-teal-600 dark:text-teal-400">Project Deep Dive</p>
         <h1 className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
           Commercial experience vs independent prototypes
         </h1>
@@ -29,8 +29,8 @@ export function ProjectsView({ manifest, onNavigate }: ProjectsViewProps) {
         <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
           Professional Employment Experience
         </p>
-        <article className="rounded-xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-sky-500/10 via-white to-white dark:from-sky-500/10 dark:via-slate-900 dark:to-slate-900 p-6 sm:p-8">
-          <p className="text-xs text-sky-600 dark:text-sky-400">
+        <article className="rounded-xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-teal-500/10 via-white to-white dark:from-teal-500/10 dark:via-slate-900 dark:to-slate-900 p-6 sm:p-8">
+          <p className="text-xs text-teal-600 dark:text-teal-400">
             Wipro Limited · May 2022 – Present · HIPAA-Regulated US Healthcare
           </p>
           <h2 className="mt-2 font-display text-2xl font-semibold text-slate-900 dark:text-white">
@@ -47,7 +47,7 @@ export function ProjectsView({ manifest, onNavigate }: ProjectsViewProps) {
             <button
               type="button"
               onClick={() => onNavigate('learn', wiproDoc.id)}
-              className="mt-5 inline-flex items-center gap-2 rounded-lg bg-sky-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-sky-500 transition-colors"
+              className="mt-5 inline-flex items-center gap-2 rounded-lg glass-btn-primary px-4 py-2.5 text-sm font-medium  transition-colors"
             >
               Open Wipro Deep Dive
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -73,7 +73,7 @@ export function ProjectsView({ manifest, onNavigate }: ProjectsViewProps) {
             return (
               <article
                 key={project.id}
-                className="flex flex-col rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-6"
+                className="flex flex-col rounded-xl glass-panel p-6"
               >
                 <p className="text-xs text-slate-500 dark:text-slate-400">{project.availability}</p>
                 <h3 className="mt-2 font-display text-xl font-semibold text-slate-900 dark:text-white">
@@ -86,12 +86,12 @@ export function ProjectsView({ manifest, onNavigate }: ProjectsViewProps) {
                   {project.overview}
                 </p>
 
-                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 dark:border-slate-800 pt-4">
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-900/10 dark:border-white/[0.08] pt-4">
                   {doc && (
                     <button
                       type="button"
                       onClick={() => onNavigate('learn', doc.id)}
-                      className="inline-flex items-center gap-1 text-sm font-medium text-sky-600 dark:text-sky-400 hover:underline"
+                      className="inline-flex items-center gap-1 text-sm font-medium text-teal-600 dark:text-teal-400 hover:underline"
                     >
                       Study notes
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

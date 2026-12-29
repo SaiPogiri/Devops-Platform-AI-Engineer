@@ -13,7 +13,7 @@ export function PWAInstallButton() {
       <button
         type="button"
         onClick={install}
-        className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-medium text-white whitespace-nowrap shrink-0 transition-colors hover:bg-sky-500"
+        className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-teal-600 px-3 py-1.5 text-xs font-medium text-white whitespace-nowrap shrink-0 transition-colors hover:bg-teal-500"
       >
         <Download className="h-3.5 w-3.5" aria-hidden="true" />
         Install App
@@ -52,7 +52,7 @@ export function PWAInstallButton() {
               <button
                 type="button"
                 onClick={() => setShowIOSGuide(false)}
-                className="mt-5 w-full rounded-lg bg-sky-600 py-2 text-sm font-medium text-white hover:bg-sky-500"
+                className="mt-5 w-full rounded-lg glass-btn-primary py-2 text-sm font-medium "
               >
                 Got it
               </button>

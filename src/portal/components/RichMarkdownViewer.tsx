@@ -11,6 +11,9 @@ import javascript from 'highlight.js/lib/languages/javascript';
 import ini from 'highlight.js/lib/languages/ini';
 import dockerfile from 'highlight.js/lib/languages/dockerfile';
 import sql from 'highlight.js/lib/languages/sql';
+import xml from 'highlight.js/lib/languages/xml';
+import groovy from 'highlight.js/lib/languages/groovy';
+import powershell from 'highlight.js/lib/languages/powershell';
 import { Check, Copy } from 'lucide-react';
 import { MermaidBlock } from './MermaidBlock';
 
@@ -21,14 +24,20 @@ hljs.registerLanguage('yaml', yaml);
 hljs.registerLanguage('yml', yaml);
 hljs.registerLanguage('json', json);
 hljs.registerLanguage('python', python);
+hljs.registerLanguage('py', python);
 hljs.registerLanguage('typescript', typescript);
 hljs.registerLanguage('ts', typescript);
 hljs.registerLanguage('javascript', javascript);
 hljs.registerLanguage('js', javascript);
 hljs.registerLanguage('hcl', ini);
 hljs.registerLanguage('terraform', ini);
+hljs.registerLanguage('rego', ini);
 hljs.registerLanguage('dockerfile', dockerfile);
 hljs.registerLanguage('sql', sql);
+hljs.registerLanguage('xml', xml);
+hljs.registerLanguage('groovy', groovy);
+hljs.registerLanguage('powershell', powershell);
+hljs.registerLanguage('ps1', powershell);
 
 function slugify(value: string): string {
   return value
@@ -121,17 +130,38 @@ function CodeBlock({ language, code, isDark }: CodeBlockProps) {
 interface RichMarkdownViewerProps {
   content: string;
   isDark: boolean;
-  highlightQuery?: string;
+  currentDocPath?: string;
+  onInternalDocClick?: (resolvedDocId: string) => void;
+  availableDocIds?: Set<string>;
 }
 
-export function RichMarkdownViewer({ content, isDark }: RichMarkdownViewerProps) {
+function resolveRelativeMdToDocId(currentPath: string | undefined, href: string): string | null {
+  const cleanHref = href.split('#')[0].trim();
+  if (!cleanHref.endsWith('.md')) return null;
+  const baseParts = (currentPath ?? '').split('/').slice(0, -1);
+  for (const part of cleanHref.split('/')) {
+    if (!part || part === '.') continue;
+    if (part === '..') baseParts.pop();
+    else baseParts.push(part);
+  }
+  const normalized = baseParts.join('/');
+  return normalized.replace(/\.md$/, '').replace(/\//g, '__');
+}
+
+export function RichMarkdownViewer({
+  content,
+  isDark,
+  currentDocPath,
+  onInternalDocClick,
+  availableDocIds,
+}: RichMarkdownViewerProps) {
   return (
     <article className="prose-fit w-full max-w-none min-w-0 text-[14.5px] sm:text-[15px] leading-[1.75] text-slate-700 dark:text-slate-300">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{
           h1: ({ children }) => (
-            <h1 className="font-display mb-5 border-b border-slate-200 dark:border-slate-800 pb-4 text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+            <h1 className="font-display mb-5 border-b border-slate-900/10 dark:border-white/[0.08] pb-4 text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
               {children}
             </h1>
           ),
@@ -174,12 +204,34 @@ export function RichMarkdownViewer({ content, isDark }: RichMarkdownViewerProps)
           hr: () => <hr className="my-8 border-slate-200 dark:border-slate-800" />,
           a: ({ href, children }) => {
             const external = Boolean(href?.startsWith('http'));
+            const candidateDocId =
+              !external && href && onInternalDocClick
+                ? resolveRelativeMdToDocId(currentDocPath, href)
+                : null;
+            const matchesDoc =
+              candidateDocId && (!availableDocIds || availableDocIds.has(candidateDocId));
+
+            if (matchesDoc && candidateDocId && onInternalDocClick) {
+              return (
+                <a
+                  href={`#/courses/${encodeURIComponent(candidateDocId)}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onInternalDocClick(candidateDocId);
+                  }}
+                  className="font-medium text-teal-700 dark:text-teal-300 underline underline-offset-4 decoration-teal-500/40 hover:decoration-teal-400"
+                >
+                  {children}
+                </a>
+              );
+            }
+
             return (
               <a
                 href={href}
                 target={external ? '_blank' : undefined}
                 rel={external ? 'noopener noreferrer' : undefined}
-                className="font-medium text-sky-600 dark:text-sky-400 underline underline-offset-4 decoration-sky-500/40 hover:decoration-sky-400"
+                className="font-medium text-teal-700 dark:text-teal-300 underline underline-offset-4 decoration-teal-500/40 hover:decoration-teal-400"
               >
                 {children}
               </a>
@@ -196,7 +248,7 @@ export function RichMarkdownViewer({ content, isDark }: RichMarkdownViewerProps)
             </thead>
           ),
           tbody: ({ children }) => (
-            <tbody className="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-slate-950/60">
+            <tbody className="divide-y divide-slate-900/10 dark:divide-white/[0.08] bg-white dark:bg-slate-950/60">
               {children}
             </tbody>
           ),
@@ -211,7 +263,7 @@ export function RichMarkdownViewer({ content, isDark }: RichMarkdownViewerProps)
             const raw = nodeText(children).replace(/\n$/, '');
             if (!match && !raw.includes('\n')) {
               return (
-                <code className="break-words [overflow-wrap:anywhere] rounded bg-slate-200/70 dark:bg-slate-800 px-1.5 py-0.5 font-mono text-[12px] sm:text-[13px] text-slate-900 dark:text-sky-300">
+                <code className="break-words [overflow-wrap:anywhere] rounded bg-slate-200/75 dark:bg-white/[0.08] px-1.5 py-0.5 font-mono text-[12px] sm:text-[13px] text-slate-900 dark:text-teal-200">
                   {children}
                 </code>
               );

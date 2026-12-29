@@ -26,8 +26,8 @@ export function LabsView({
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-slate-200 dark:border-slate-800 pb-6">
-        <p className="text-xs font-medium text-sky-600 dark:text-sky-400">Practical Labs</p>
+      <div className="border-b border-slate-900/10 dark:border-white/[0.08] pb-6">
+        <p className="text-xs font-medium text-teal-600 dark:text-teal-400">Practical Labs</p>
         <h1 className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
           Hands-on lab directory
         </h1>
@@ -44,7 +44,7 @@ export function LabsView({
           return (
             <article
               key={lab.id}
-              className="flex flex-col rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-6"
+              className="flex flex-col rounded-xl glass-panel p-6"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span className="text-slate-500 dark:text-slate-400">
@@ -73,7 +73,7 @@ export function LabsView({
                 {lab.summary}
               </p>
 
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 dark:border-slate-800 pt-4">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-900/10 dark:border-white/[0.08] pt-4">
                 <label className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
                   Status
                   <select
@@ -92,7 +92,7 @@ export function LabsView({
                 <button
                   type="button"
                   onClick={() => onNavigate('learn', lab.id)}
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-sky-600 dark:text-sky-400 hover:underline underline-offset-4"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-teal-600 dark:text-teal-400 hover:underline underline-offset-4"
                 >
                   Open lab guide
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />

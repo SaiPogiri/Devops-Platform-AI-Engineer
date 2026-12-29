@@ -20,10 +20,10 @@ export function QuizPanel({ quizScores, onAnswer, onNavigate }: QuizPanelProps) 
   const correctCount = Object.values(quizScores).filter((s) => s.correct).length;
 
   return (
-    <section className="min-w-0 space-y-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-4 sm:p-6">
-      <div className="flex flex-wrap items-end justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+    <section className="min-w-0 space-y-5 rounded-xl glass-panel p-4 sm:p-6">
+      <div className="flex flex-wrap items-end justify-between gap-3 border-b border-slate-900/10 dark:border-white/[0.08] pb-4">
         <div>
-          <p className="text-xs font-medium text-sky-600 dark:text-sky-400">Knowledge Checks (Attempt Before Reveal)</p>
+          <p className="text-xs font-medium text-teal-600 dark:text-teal-400">Knowledge Checks (Attempt Before Reveal)</p>
           <h2 className="mt-1 font-display text-lg font-semibold text-slate-900 dark:text-white">
             Interactive Quizzes — {correctCount}/{QUIZ_BANK.length} correct
           </h2>
@@ -62,7 +62,7 @@ export function QuizPanel({ quizScores, onAnswer, onNavigate }: QuizPanelProps) 
                 <button
                   type="button"
                   onClick={() => onNavigate('courses', q.linkedDocId)}
-                  className="inline-flex items-center gap-1 text-sky-600 dark:text-sky-400 hover:underline"
+                  className="inline-flex items-center gap-1 text-teal-600 dark:text-teal-400 hover:underline"
                 >
                   <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                   Study lesson
@@ -76,13 +76,13 @@ export function QuizPanel({ quizScores, onAnswer, onNavigate }: QuizPanelProps) 
                   const isSelected = chosen === idx;
                   const isCorrect = idx === q.correctIndex;
                   let style =
-                    'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:border-sky-500/50';
+                    'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:border-teal-500/50';
                   if (submitted && isCorrect) {
                     style = 'border-emerald-600 bg-emerald-600/15 text-emerald-800 dark:text-emerald-200';
                   } else if (submitted && isSelected && !isCorrect) {
                     style = 'border-red-500 bg-red-500/15 text-red-800 dark:text-red-200';
                   } else if (!submitted && isSelected) {
-                    style = 'border-sky-500 bg-sky-500/15 text-sky-800 dark:text-sky-200';
+                    style = 'border-teal-500 bg-teal-500/15 text-teal-800 dark:text-teal-200';
                   }
 
                   return (
@@ -106,7 +106,7 @@ export function QuizPanel({ quizScores, onAnswer, onNavigate }: QuizPanelProps) 
                     if (chosen === undefined) return;
                     onAnswer(q.id, chosen, chosen === q.correctIndex);
                   }}
-                  className="min-h-[38px] rounded-lg bg-sky-600 px-4 py-1.5 text-xs font-medium text-white disabled:opacity-40 hover:bg-sky-500"
+                  className="min-h-[38px] rounded-lg bg-teal-600 px-4 py-1.5 text-xs font-medium text-white disabled:opacity-40 hover:bg-teal-500"
                 >
                   {submitted ? 'Re-check Answer' : 'Submit Answer'}
                 </button>

@@ -16,6 +16,8 @@ const VALID_ROUTES: PortalRoute[] = [
   'interview',
   'system-design',
   'troubleshooting',
+  'policy',
+  'scenarios',
   'resources',
   'progress',
   'settings',

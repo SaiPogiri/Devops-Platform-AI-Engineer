@@ -42,12 +42,12 @@ export function MermaidBlock({ chart, isDark }: MermaidBlockProps) {
 
   return (
     <div className="my-6 w-full max-w-full min-w-0 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 px-3 sm:px-4 py-2 text-xs text-slate-500 dark:text-slate-400">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-900/10 dark:border-white/[0.08] px-3 sm:px-4 py-2 text-xs text-slate-500 dark:text-slate-400">
         <span className="font-mono">Architecture Diagram</span>
         <button
           type="button"
           onClick={() => setShowSource((prev) => !prev)}
-          className="font-medium text-sky-600 dark:text-sky-400 hover:underline whitespace-nowrap shrink-0"
+          className="font-medium text-teal-600 dark:text-teal-400 hover:underline whitespace-nowrap shrink-0"
         >
           {showSource ? 'Hide source' : 'View source'}
         </button>

@@ -11,8 +11,8 @@ interface RoadmapViewProps {
 export function RoadmapView({ manifest, progress, onNavigate }: RoadmapViewProps) {
   return (
     <div className="min-w-0 space-y-8">
-      <div className="border-b border-slate-200 dark:border-slate-800 pb-6">
-        <p className="text-xs font-medium text-sky-600 dark:text-sky-400">Learning Roadmap</p>
+      <div className="border-b border-slate-900/10 dark:border-white/[0.08] pb-6">
+        <p className="text-xs font-medium text-teal-600 dark:text-teal-400">Learning Roadmap</p>
         <h1 className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
           Zero to Architect: Levels 0 through 6
         </h1>
@@ -31,11 +31,11 @@ export function RoadmapView({ manifest, progress, onNavigate }: RoadmapViewProps
           return (
             <section
               key={lvl.id}
-              className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-5 sm:p-6 space-y-4"
+              className="rounded-xl glass-panel p-5 sm:p-6 space-y-4"
             >
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="min-w-0">
-                  <p className="font-mono text-xs text-sky-600 dark:text-sky-400">{lvl.id} · {lvl.audience}</p>
+                  <p className="font-mono text-xs text-teal-600 dark:text-teal-400">{lvl.id} · {lvl.audience}</p>
                   <h2 className="mt-1 font-display text-xl font-semibold text-slate-900 dark:text-white">{lvl.title}</h2>
                   <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{lvl.subtitle}</p>
                 </div>
@@ -44,7 +44,7 @@ export function RoadmapView({ manifest, progress, onNavigate }: RoadmapViewProps
                     {done}/{docs.length} lessons ({pct}%)
                   </p>
                   <div className="mt-1.5 h-1.5 w-32 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
-                    <div className="h-full rounded-full bg-sky-500" style={{ width: `${pct}%` }} />
+                    <div className="h-full rounded-full bg-teal-500" style={{ width: `${pct}%` }} />
                   </div>
                 </div>
               </div>
@@ -70,13 +70,15 @@ export function RoadmapView({ manifest, progress, onNavigate }: RoadmapViewProps
                           )}
                         </div>
                         <p className="mt-1 text-slate-500 dark:text-slate-400">
-                          {available ? `${modDone}/${mod.docCount} done · ${mod.estMinutes}m` : 'Planned'}
+                          {available
+                            ? `${mod.qualityStatus} · ${modDone}/${mod.docCount} read · ${mod.estMinutes}m`
+                            : 'Planned'}
                         </p>
                         {available && (
                           <button
                             type="button"
                             onClick={() => onNavigate('courses', mod.docIds[0])}
-                            className="mt-2.5 inline-flex items-center gap-1 font-medium text-sky-600 dark:text-sky-400 hover:underline"
+                            className="mt-2.5 inline-flex items-center gap-1 font-medium text-teal-600 dark:text-teal-400 hover:underline"
                           >
                             Open course
                             <ArrowRight className="h-3 w-3" aria-hidden="true" />

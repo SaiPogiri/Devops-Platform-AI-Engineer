@@ -1,10 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { build as esbuild } from 'esbuild';
 
 const ROOT = process.cwd();
 const KB_DIR = path.join(ROOT, 'interview-preparation');
 const OUT_DIR = path.join(ROOT, 'public', 'content');
 const OUT_FILES_DIR = path.join(OUT_DIR, 'files');
+const STUDY_DIR = path.join(ROOT, 'study-notes');
 
 const MODULE_DEFINITIONS = [
   { id: 'level-0-it-fundamentals', level: 'L0', name: 'Computer & IT Fundamentals', category: 'IT Fundamentals', difficulty: 'Beginner', folder: 'level-0-it-fundamentals', description: 'Zero-background introduction to hardware, OS, servers, APIs, databases, virtual machines, cloud computing, and SDLC.' },
@@ -14,8 +16,8 @@ const MODULE_DEFINITIONS = [
   { id: '02-networking', level: 'L1', name: 'Networking', category: 'Networking', difficulty: 'Intermediate', folder: '02-networking', description: 'TCP/IP, DNS, TLS, CIDR, Azure networking, Application Gateway, WAF, packet analysis, and Kubernetes networking.' },
   { id: '03-azure-cloud', level: 'L3', name: 'Azure Cloud', category: 'Azure', difficulty: 'Senior', folder: '03-azure-cloud', description: 'Fundamentals to architect level: Landing Zones, Well-Architected Framework, Private Link, DR, and Cost Management.' },
   { id: '04-kubernetes-and-containers', level: 'L2', name: 'Docker, Kubernetes & AKS', category: 'Kubernetes and AKS', difficulty: 'Senior', folder: '04-kubernetes-and-containers', description: 'Docker from zero to production, Kubernetes internals, AKS architecture, Workload Identity, Gateway API, and troubleshooting.' },
-  { id: '05-infrastructure-as-code', level: 'L3', name: 'Infrastructure as Code', category: 'Terraform', difficulty: 'Senior', folder: '05-infrastructure-as-code', description: 'Terraform state, locking, modules, AKS production pack, drift detection, ARM Templates, and Azure Bicep.' },
-  { id: '06-cicd-engineering', level: 'L2', name: 'CI/CD Engineering', category: 'CI/CD', difficulty: 'Intermediate', folder: '06-cicd-engineering', description: 'Jenkins declarative pipelines, Shared Libraries, GitHub Actions, Azure DevOps, and supply chain scanning.' },
+  { id: '05-infrastructure-as-code', level: 'L3', name: 'Infrastructure as Code', category: 'Terraform', difficulty: 'Senior', folder: '05-infrastructure-as-code', description: 'Terraform state, locking, modules, AKS production pack, drift detection, ARM Templates, Azure Bicep, and Ansible.' },
+  { id: '06-cicd-engineering', level: 'L2', name: 'CI/CD Engineering', category: 'CI/CD', difficulty: 'Intermediate', folder: '06-cicd-engineering', description: 'Jenkins declarative pipelines, Shared Libraries, GitHub Actions, Azure DevOps, GitLab CI, and supply chain scanning.' },
   { id: '07-gitops-and-argocd', level: 'L3', name: 'GitOps & Argo CD', category: 'Argo CD', difficulty: 'Senior', folder: '07-gitops-and-argocd', description: 'Pull-based GitOps, Argo CD architecture, AppProjects, ApplicationSets, drift, rollbacks, Helm, and Kustomize.' },
   { id: '08-devsecops-and-security', level: 'L4', name: 'DevSecOps & Cloud Security', category: 'DevSecOps', difficulty: 'Senior', folder: '08-devsecops-and-security', description: 'SAST, DAST, SCA, Trivy, SBOM, Sigstore Cosign, Kyverno, Defender for Containers, and HIPAA safeguards.' },
   { id: '09-identity-and-access-management', level: 'L4', name: 'Identity & Access Management', category: 'IAM', difficulty: 'Senior', folder: '09-identity-and-access-management', description: 'Microsoft Entra ID, Active Directory, Keycloak/RHBK 26, OAuth2/OIDC/PKCE, JWT, and Workload Identity.' },
@@ -26,25 +28,73 @@ const MODULE_DEFINITIONS = [
   { id: '14-aws-and-gcp-platforms', level: 'L3', name: 'AWS & GCP Platforms', category: 'AWS & GCP', difficulty: 'Senior', folder: '14-aws-and-gcp-platforms', description: 'AWS & GCP core services, AKS vs EKS vs GKE, and Terraform multi-cloud portability.' },
   { id: '15-system-design-and-architecture', level: 'L5', name: 'System Design & Architecture', category: 'System Design', difficulty: 'Architect', folder: '15-system-design-and-architecture', description: 'HIPAA AI Platform on Azure, production AKS platform, multi-region DR, zero-trust cloud, and Kafka blueprints.' },
   { id: '16-production-troubleshooting', level: 'L4', name: 'Production Troubleshooting', category: 'Production Troubleshooting', difficulty: 'Senior', folder: '16-production-troubleshooting', description: 'Real-world incident playbooks with symptoms, investigation sequences, exact commands, and prevention.' },
+  { id: '22-production-troubleshooting-university', level: 'L4', name: 'Production Troubleshooting University', category: 'Production Troubleshooting', difficulty: 'Senior', folder: '22-production-troubleshooting-university', description: 'Complete 11-part failure playbooks across Linux, Windows, Networking, Docker, Kubernetes/AKS/EKS/GKE, Terraform, CI/CD, GitOps, DB/Redis/Kafka, IAM, and Observability.' },
+  { id: '23-policy-and-governance-university', level: 'L4', name: 'Policy & Governance University', category: 'Policy & Governance', difficulty: 'Senior', folder: '23-policy-and-governance-university', description: 'All 17 governance domains: PSS/PSA, quotas, RBAC, NetworkPolicy, Admission/CEL, OPA/Gatekeeper, Kyverno, Azure Policy, AWS SCP, GCP Org Policy, IaC policy, signing, secrets, CI/CD gates, reporting, and safe rollout.' },
+  { id: '24-production-engineering-scenarios', level: 'L5', name: 'Production Engineering Scenarios', category: 'Incident Scenarios', difficulty: 'Architect', folder: '24-production-engineering-scenarios', description: '12 end-to-end production war-room scenarios covering investigation, decisions, mitigation, recovery, and prevention.' },
   { id: '17-wipro-project-deep-dive', level: 'L5', name: 'Wipro Healthcare Deep Dive', category: 'Case Studies', difficulty: 'Senior', folder: '17-wipro-project-deep-dive', description: '60s War Story flashcards, sanitized architecture, migrations, HIPAA security, AI platform, and leadership.' },
   { id: '18-personal-projects', level: 'L3', name: 'Personal Projects (AI-Assisted)', category: 'Case Studies', difficulty: 'Intermediate', folder: '18-personal-projects', description: 'Spotin, Vochr, and AquaV deep dives honestly framed around architecture guidance, CI/CD, security, and testing.' },
   { id: '19-interview-question-bank', level: 'L5', name: 'Interview Question Bank', category: 'Interview Practice', difficulty: 'Senior', folder: '19-interview-question-bank', description: 'Standalone Markdown question banks from Fresher to Architect (interactive simulator already live).' },
-  { id: '20-global-interview-preparation', level: 'L5', name: 'Global Interview Preparation', category: 'Global Careers', difficulty: 'Intermediate', folder: '20-global-interview-preparation', description: 'Hiring patterns across 13+ countries and official visa portals.' },
+  { id: '20-global-interview-preparation', level: 'L5', name: 'Global Interview Preparation', category: 'Global Careers', difficulty: 'Intermediate', folder: '20-global-interview-preparation', description: 'Hiring patterns across 13 countries and official visa portals.' },
   { id: '21-career-growth-and-future-tech', level: 'L6', name: 'Career Growth & Future Tech', category: 'Future Technologies', difficulty: 'Architect', folder: '21-career-growth-and-future-tech', description: 'Certifications, Backstage, Crossplane, eBPF/Cilium, Istio, Kyverno, and FinOps.' },
   { id: 'labs', level: 'L2', name: 'Practical Hands-On Labs', category: 'Practical Labs', difficulty: 'Intermediate', folder: 'labs', description: 'Reproducible local-first and guarded cloud labs with cost warnings, validation, and cleanup steps.' },
   { id: 'cheat-sheets', level: 'L1', name: 'Command Cheat Sheets', category: 'Revision', difficulty: 'Intermediate', folder: 'cheat-sheets', description: 'High-signal kubectl, Azure CLI, Terraform, Argo CD, Linux perf, TLS, Docker, Redis, and Kafka references.' },
   { id: 'glossary', level: 'L0', name: 'Engineering Glossary', category: 'Revision', difficulty: 'Beginner', folder: 'glossary', description: 'Plain-English definitions of core DevOps, Cloud, Security, SRE, and AI Platform acronyms.' },
-  { id: 'governance', level: 'L0', name: 'Audit, Licenses & Provenance', category: 'Governance', difficulty: 'Beginner', folder: '', description: 'Audit report, honest content status, open-source licenses, provenance log, and 20-part quality standard.' },
+  { id: 'governance', level: 'L0', name: 'Audit, Licenses & Provenance', category: 'Governance', difficulty: 'Beginner', folder: '', description: 'Audit reports, authoritative status tracker, open-source licenses, provenance log, and 20-part quality standard.' },
 ];
 
-function walkMarkdown(dir, baseDir) {
+const LEVEL_FOLDERS = {
+  L0: 'L0-it-fundamentals',
+  L1: 'L1-foundations',
+  L2: 'L2-devops-fundamentals',
+  L3: 'L3-professional-devops',
+  L4: 'L4-advanced-engineering',
+  L5: 'L5-senior-and-lead',
+  L6: 'L6-specialist-and-architect',
+};
+
+const ROOT_GOVERNANCE_DOCS = [
+  'README.md',
+  '00-REPOSITORY-AUDIT.md',
+  'AUDIT-REPORT.md',
+  'CURRENT-STATE-AUDIT.md',
+  'UI-UX-REDESIGN-PLAN.md',
+  'CONTENT-GAP-ANALYSIS.md',
+  'FINAL-ARCHITECTURE.md',
+  'OPEN-SOURCE-RESOURCES.md',
+  'THIRD-PARTY-LICENSES.md',
+  'CONTENT-PROVENANCE.md',
+  'CONTENT-STATUS.md',
+  'FEATURE-STATUS.md',
+  'DEPLOYMENT-GUIDE.md',
+  'SOURCE-INDEX.md',
+  'QUALITY-STANDARD.md',
+];
+
+const CLOUD_TEMPLATE_DOCS = new Set([
+  '04-kubernetes-and-containers/aks-production-troubleshooting.md',
+  '05-infrastructure-as-code/README.md',
+  '07-gitops-and-argocd/README.md',
+  '08-devsecops-and-security/README.md',
+  '10-api-management-and-microservices/README.md',
+  'labs/02-terraform-azure-aks-module-lab.md',
+  'labs/04-k8s-failure-injection-and-debug-lab.md',
+  'labs/05-kyverno-and-opa-policy-lab.md',
+  'labs/06-local-terraform-opa-policy-lab.md',
+  'labs/07-docker-postgres-redis-troubleshooting-lab.md',
+  '23-policy-and-governance-university/01-governance-model-and-kubernetes-native-controls.md',
+  '23-policy-and-governance-university/02-admission-opa-gatekeeper-and-kyverno.md',
+  '23-policy-and-governance-university/03-cloud-and-iac-policy-as-code.md',
+]);
+
+function walkFiles(dir, baseDir) {
   if (!fs.existsSync(dir)) return [];
   const results = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === '__pycache__' || entry.name.endsWith('.pyc') || entry.name === '.DS_Store') continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
-      results.push(...walkMarkdown(full, baseDir));
-    } else if (entry.isFile() && entry.name.endsWith('.md')) {
+      results.push(...walkFiles(full, baseDir));
+    } else if (entry.isFile()) {
       results.push(path.relative(baseDir, full).replace(/\\/g, '/'));
     }
   }
@@ -78,6 +128,7 @@ function extractTitle(md, fallback) {
 
 function extractHeadings(md) {
   const headings = [];
+  const slugCounts = new Map();
   const lines = md.split('\n');
   let inCode = false;
   for (const line of lines) {
@@ -89,25 +140,29 @@ function extractHeadings(md) {
     const m = line.match(/^(#{2,3})\s+(.+)$/);
     if (m) {
       const text = m[2].replace(/[`*]/g, '').trim();
-      headings.push({ level: m[1].length, text, id: slugify(text) });
+      const baseSlug = slugify(text) || 'section';
+      const seen = slugCounts.get(baseSlug) ?? 0;
+      slugCounts.set(baseSlug, seen + 1);
+      const id = seen === 0 ? baseSlug : `${baseSlug}-${seen}`;
+      headings.push({ level: m[1].length, text, id });
     }
   }
   return headings;
 }
 
 function extractUrls(md) {
-  const matches = md.match(/https:\/\/[^\s)>\]"']+/g) || [];
-  return Array.from(new Set(matches)).map((u) => u.replace(/[.,;]+$/, ''));
+  const matches = md.match(/https:\/\/[^\s)>\]"'`]+/g) || [];
+  return Array.from(new Set(matches.map((u) => u.replace(/[.,;:`]+$/, ''))));
 }
 
 function extractCodeCommands(md) {
   const blocks = [];
-  const regex = /```(?:bash|sh|shell|hcl|yaml|yml)\n([\s\S]*?)```/g;
+  const regex = /```(?:bash|sh|shell|hcl|yaml|yml|powershell|ps1|python|xml|groovy)\n([\s\S]*?)```/g;
   let m;
   while ((m = regex.exec(md)) !== null) {
-    blocks.push(m[1].trim().slice(0, 600));
+    blocks.push(m[1].trim().slice(0, 800));
   }
-  return blocks.join('\n').slice(0, 1200);
+  return blocks.join('\n').slice(0, 4000);
 }
 
 function inferDocType(relPath) {
@@ -115,9 +170,14 @@ function inferDocType(relPath) {
   if (relPath.startsWith('cheat-sheets/')) return 'cheat-sheet';
   if (relPath.startsWith('glossary/')) return 'glossary';
   if (relPath.startsWith('15-system-design')) return 'system-design';
-  if (relPath.startsWith('16-production-troubleshooting')) return 'troubleshooting';
+  if (relPath.startsWith('16-production-troubleshooting') || relPath.startsWith('22-production-troubleshooting-university') || relPath.startsWith('24-production-engineering-scenarios')) return 'troubleshooting';
   if (relPath.startsWith('17-wipro-project') || relPath.startsWith('18-personal-projects')) return 'project';
-  if (relPath.startsWith('00-REPOSITORY-AUDIT') || relPath.startsWith('CONTENT-STATUS') || relPath.startsWith('SOURCE-INDEX') || relPath.startsWith('QUALITY-STANDARD')) return 'governance';
+  if (
+    ROOT_GOVERNANCE_DOCS.includes(relPath) ||
+    relPath === 'interview-preparation/README.md'
+  ) {
+    return 'governance';
+  }
   return 'note';
 }
 
@@ -127,135 +187,561 @@ function inferDifficulty(relPath, moduleDef) {
   return moduleDef.difficulty;
 }
 
+function inferLanguage(filePath) {
+  const name = path.basename(filePath);
+  if (name.startsWith('Jenkinsfile')) return 'groovy';
+  const ext = path.extname(filePath).toLowerCase();
+  const map = {
+    '.tf': 'hcl',
+    '.tfvars': 'hcl',
+    '.yaml': 'yaml',
+    '.yml': 'yaml',
+    '.xml': 'xml',
+    '.sh': 'bash',
+    '.ps1': 'powershell',
+    '.py': 'python',
+    '.groovy': 'groovy',
+  };
+  return map[ext] ?? 'text';
+}
+
+function emptyCounts() {
+  return {
+    Complete: 0,
+    Partial: 0,
+    Planned: 0,
+    'Needs Review': 0,
+    'Needs Hands-On Validation': 0,
+  };
+}
+
+function evaluateQuality(raw, relPath, docType, plain, words, urls, headings) {
+  const lineCount = raw.split('\n').length;
+  const codeBlocks = Math.floor((raw.match(/```/g) || []).length / 2);
+  const mermaidDiagrams = (raw.match(/```mermaid/g) || []).length;
+  const urlCount = urls.length;
+  const headingCount = headings.length;
+  const hasExerciseOrLab = /(##.*(?:exercise|lab|hands-on|self-assessment|practice|try it|challenge|task)|^###.*(?:exercise|lab|hands-on|self-assessment))/im.test(raw);
+  const hasTroubleshootingOrMistakes = /(troubleshoot|debug|symptom|mistake|incident|playbook|runbook|pitfall)/i.test(raw);
+  const hasReferences = /(official reference|further reading|official doc|official portal|documentation|source|visa portal)/i.test(raw) || urlCount >= 3;
+  const verifyCount = (raw.match(/\[VERIFY WITH USER\]/g) || []).length;
+  const flagsHandsOnValidation =
+    /Needs Hands-On Validation|not yet executed/i.test(raw) || CLOUD_TEMPLATE_DOCS.has(relPath);
+  const declaredMatch = raw.match(/Estimated Time:\*?\*?\s*(\d+)\s*min/i);
+  const declaredMinutes = declaredMatch ? Number(declaredMatch[1]) : null;
+
+  const qualitySignals = {
+    wordCount: words,
+    lineCount,
+    codeBlocks,
+    mermaidDiagrams,
+    urlCount,
+    headingCount,
+    hasExerciseOrLab,
+    hasTroubleshootingOrMistakes,
+    hasReferences,
+    verifyCount,
+    flagsHandsOnValidation,
+    declaredMinutes,
+  };
+
+  if (verifyCount > 0 && docType !== 'governance') {
+    return {
+      qualityStatus: 'Needs Review',
+      qualityReason: `Contains ${verifyCount} [VERIFY WITH USER] placeholder(s) requiring owner confirmation.`,
+      qualitySignals,
+    };
+  }
+
+  if (flagsHandsOnValidation && docType !== 'governance') {
+    return {
+      qualityStatus: 'Needs Hands-On Validation',
+      qualityReason: 'References unexecuted cloud templates/commands; validate in a sandbox before production use.',
+      qualitySignals,
+    };
+  }
+
+  if (docType === 'governance') {
+    if (words >= 180) {
+      return {
+        qualityStatus: 'Complete',
+        qualityReason: `Governance document (${words} words, ${headingCount} sections).`,
+        qualitySignals,
+      };
+    }
+    return {
+      qualityStatus: 'Partial',
+      qualityReason: `Brief root summary (${words} words).`,
+      qualitySignals,
+    };
+  }
+
+  if (docType === 'cheat-sheet') {
+    if (codeBlocks >= 5 && headingCount >= 5) {
+      return {
+        qualityStatus: 'Complete',
+        qualityReason: `Reference command sheet (${codeBlocks} code blocks across ${headingCount} topics).`,
+        qualitySignals,
+      };
+    }
+    return {
+      qualityStatus: 'Partial',
+      qualityReason: `Starter command sheet (${codeBlocks} code blocks).`,
+      qualitySignals,
+    };
+  }
+
+  if (docType === 'glossary') {
+    if (words >= 400) {
+      return {
+        qualityStatus: 'Complete',
+        qualityReason: `Plain-English glossary (${words} words).`,
+        qualitySignals,
+      };
+    }
+    return {
+      qualityStatus: 'Partial',
+      qualityReason: `Compact glossary (${words} words).`,
+      qualitySignals,
+    };
+  }
+
+  const missing = [];
+  if (words < 650) missing.push(`depth (${words}/650w)`);
+  if (!hasExerciseOrLab && docType !== 'project') missing.push('exercises/self-check');
+  if (!hasTroubleshootingOrMistakes) missing.push('troubleshooting/mistakes');
+  if (!hasReferences || urlCount === 0) missing.push('official references');
+
+  if (missing.length === 0) {
+    return {
+      qualityStatus: 'Complete',
+      qualityReason: `Meets substantive standard (${words} words, exercises, troubleshooting, ${urlCount} official links).`,
+      qualitySignals,
+    };
+  }
+
+  return {
+    qualityStatus: 'Partial',
+    qualityReason: `Missing ${missing.join(', ')}.`,
+    qualitySignals,
+  };
+}
+
 function resetDir(dir) {
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
 }
 
-resetDir(OUT_FILES_DIR);
+async function importTsModule(entryFile) {
+  const result = await esbuild({
+    entryPoints: [entryFile],
+    bundle: false,
+    format: 'esm',
+    write: false,
+  });
+  const code = result.outputFiles[0].text;
+  const encoded = Buffer.from(code, 'utf8').toString('base64');
+  return import(`data:text/javascript;base64,${encoded}`);
+}
 
-const docs = [];
-const searchEntries = [];
+function buildContentStatusMarkdown(manifest) {
+  const lines = [
+    '# Content Status Tracker (Auto-Generated)',
+    '',
+    '> **Single Source of Truth:** This file is generated automatically by `npm run index:content` from the authoritative curriculum manifest (`curriculum-manifest.json` / `public/content/manifest.json`). Do not edit counts manually.',
+    '',
+    `Last generated: **${manifest.generatedAt.slice(0, 10)}**`,
+    '',
+    '## Authoritative Summary',
+    '',
+    '| Metric | Count |',
+    '| :--- | ---: |',
+    `| Modules with files | ${manifest.availableModules} / ${manifest.totalModules} |`,
+    `| Total indexed Markdown documents | ${manifest.totalDocs} |`,
+    `| Executable config & script files | ${manifest.totalConfigFiles} |`,
+    `| Interactive simulator scenarios | ${manifest.totalSimulatorQuestions} |`,
+    `| Multiple-choice / scenario quizzes | ${manifest.totalQuizQuestions} |`,
+    '',
+    '### Document Status Breakdown (Evidence-Based)',
+    '',
+    '| Status | Docs | Meaning |',
+    '| :--- | ---: | :--- |',
+    `| **Complete** | ${manifest.qualitySummary.Complete} | Meets word-depth (>=650w or ref format), exercises/self-check, troubleshooting, and official URL criteria |`,
+    `| **Partial** | ${manifest.qualitySummary.Partial} | Exists on disk with useful content, but lacks full depth, exercises, troubleshooting, or official refs |`,
+    `| **Needs Review** | ${manifest.qualitySummary['Needs Review']} | Contains \`[VERIFY WITH USER]\` placeholders requiring Sai's confirmation |`,
+    `| **Needs Hands-On Validation** | ${manifest.qualitySummary['Needs Hands-On Validation']} | Contains or pairs with cloud manifests/scripts not yet executed in a live sandbox |`,
+    `| **Planned** | ${manifest.qualitySummary.Planned} | No file created yet |`,
+    '',
+    '## Module Status',
+    '',
+    '| Module | Level | Status | Docs | Configs | Complete | Partial | Review | Sandbox Val. |',
+    '| :--- | :---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: |',
+  ];
 
-function processFile(sourceAbsPath, relPath, moduleId, moduleDef) {
-  const raw = fs.readFileSync(sourceAbsPath, 'utf-8');
-  const id = relPath.replace(/\.md$/, '').replace(/\//g, '__');
-  const fileOutName = `${id}.md`;
-  fs.writeFileSync(path.join(OUT_FILES_DIR, fileOutName), raw, 'utf-8');
+  for (const mod of manifest.modules) {
+    lines.push(
+      `| ${mod.name} (\`${mod.id}\`) | ${mod.level} | **${mod.qualityStatus}** | ${mod.docCount} | ${mod.configCount} | ${mod.statusCounts.Complete} | ${mod.statusCounts.Partial} | ${mod.statusCounts['Needs Review']} | ${mod.statusCounts['Needs Hands-On Validation']} |`
+    );
+  }
 
-  const title = extractTitle(raw, path.basename(relPath, '.md'));
-  const plain = stripMarkdown(raw);
-  const words = plain ? plain.split(' ').length : 0;
-  const estMinutes = Math.max(2, Math.round(words / 210));
-  const headings = extractHeadings(raw);
-  const urls = extractUrls(raw);
-  const docType = inferDocType(relPath);
-  const difficulty = inferDifficulty(relPath, moduleDef);
-  const needsVerification = raw.includes('[VERIFY WITH USER]');
-  const hasCostWarning = /CLOUD COST WARNING|billable resources/i.test(raw);
-  const isLocalFree = /Free \/ Local Only|zero Azure spend|zero cost/i.test(raw);
-  const summary = plain.slice(0, 220) + (plain.length > 220 ? '…' : '');
-  const codeCommands = extractCodeCommands(raw);
+  lines.push('', '## Per-Document Evidence Audit', '', '| Path | Level | Type | Words | Code | Mermaid | URLs | Status | Evidence Note |', '| :--- | :---: | :--- | ---: | ---: | ---: | ---: | :--- | :--- |');
 
-  docs.push({
-    id,
-    title,
-    path: relPath,
-    file: `content/files/${fileOutName}`,
-    moduleId,
-    moduleName: moduleDef.name,
-    category: moduleDef.category,
-    level: moduleDef.level,
-    docType,
-    difficulty,
-    wordCount: words,
-    estMinutes,
-    headings,
-    urls,
-    needsVerification,
-    hasCostWarning,
-    isLocalFree,
-    summary,
+  for (const d of manifest.docs) {
+    const s = d.qualitySignals;
+    lines.push(
+      `| \`${d.path}\` | ${d.level} | ${d.docType} | ${s.wordCount} | ${s.codeBlocks} | ${s.mermaidDiagrams} | ${s.urlCount} | **${d.qualityStatus}** | ${d.qualityReason.replace(/\|/g, '/')} |`
+    );
+  }
+
+  if (manifest.configFiles.length > 0) {
+    lines.push('', '## Executable Config & Script Companion Files', '', '| Path | Module | Language | Lines | Status |', '| :--- | :--- | :--- | ---: | :--- |');
+    for (const cfg of manifest.configFiles) {
+      lines.push(`| \`${cfg.path}\` | ${cfg.moduleName} | ${cfg.language} | ${cfg.lineCount} | ${cfg.qualityStatus} |`);
+    }
+  }
+
+  lines.push('');
+  return lines.join('\n');
+}
+
+function buildQuestionsMarkdown(questions) {
+  const lines = [
+    '# Interview Questions & Structured Answers',
+    '',
+    `> Auto-generated from \`src/data/interviewQuestions.ts\` (**${questions.length} scenarios**). **Note:** Current scenarios cover \`4–5 yrs\` through \`Architect\`; L0–L2 beginner scenario Q&A are tracked in \`AUDIT-REPORT.md\`.`,
+    '',
+    '---',
+    '',
+  ];
+  for (const q of questions) {
+    lines.push(`## ${q.id.toUpperCase()} — ${q.topic} (${q.level} · Difficulty ${q.difficulty}/6)`);
+    lines.push('', `**Question:** ${q.question}`, '');
+    lines.push(`**Short Answer (15–30s):** ${q.shortAnswer}`, '');
+    lines.push(`**Detailed Answer:** ${q.detailedAnswer}`, '');
+    lines.push(`**Project Connection:** ${q.projectConnection}`, '');
+    if (q.commandsOrConfig) {
+      lines.push('**Commands / Config:**', '```bash', q.commandsOrConfig, '```', '');
+    }
+    lines.push('**Follow-up Questions:**');
+    q.followUps.forEach((f) => lines.push(`- ${f}`));
+    lines.push('', '**Common Mistakes:**');
+    q.commonMistakes.forEach((m) => lines.push(`- ${m}`));
+    lines.push('', `**What the Interviewer Tests:** ${q.whatInterviewerTests}`, '', '---', '');
+  }
+  return lines.join('\n');
+}
+
+function buildQuizzesMarkdown(quizzes) {
+  const lines = [
+    '# Knowledge-Check Quizzes & Answer Keys (L0–L6)',
+    '',
+    `> Auto-generated from \`src/data/universityCatalog.ts\` (**${quizzes.length} questions** covering Levels L0 through L6). Attempt each question before reading the answer key.`,
+    '',
+    '---',
+    '',
+  ];
+  for (const q of quizzes) {
+    lines.push(`## ${q.id} — ${q.level} · ${q.category} · ${q.topic}`);
+    lines.push('', `**Question:** ${q.question}`, '');
+    q.options.forEach((opt, i) => lines.push(`${i + 1}. ${opt}`));
+    lines.push('', `<details><summary>Reveal Answer &amp; Explanation</summary>`, '', `**Correct Answer:** ${q.options[q.correctIndex]}`, '', `**Explanation:** ${q.explanation}`, '', `**Linked Lesson ID:** \`${q.linkedDocId}\``, '', `</details>`, '', '---', '');
+  }
+  return lines.join('\n');
+}
+
+function writeStudyNotesLibrary(manifest, questions, quizzes, configFiles) {
+  resetDir(STUDY_DIR);
+
+  const lessonsDir = path.join(STUDY_DIR, '01-lessons-by-level');
+  const labsDir = path.join(STUDY_DIR, '04-labs-and-configs');
+  const refDir = path.join(STUDY_DIR, '05-cheat-sheets-and-glossary');
+  const govDir = path.join(STUDY_DIR, '06-audit-and-governance');
+
+  [lessonsDir, labsDir, refDir, govDir].forEach((d) => fs.mkdirSync(d, { recursive: true }));
+
+  const indexRows = [];
+
+  for (const doc of manifest.docs) {
+    const srcAbs = path.join(OUT_FILES_DIR, path.basename(doc.file));
+    let destRel = '';
+    if (doc.docType === 'governance') {
+      const flat = path.basename(doc.path);
+      destRel = doc.path === 'interview-preparation/README.md'
+        ? '06-audit-and-governance/interview-preparation-README.md'
+        : `06-audit-and-governance/${flat}`;
+    } else if (doc.docType === 'lab') {
+      destRel = `04-labs-and-configs/${path.basename(doc.path)}`;
+    } else if (doc.docType === 'cheat-sheet') {
+      destRel = `05-cheat-sheets-and-glossary/cheat-sheets-${path.basename(doc.path)}`;
+    } else if (doc.docType === 'glossary') {
+      destRel = `05-cheat-sheets-and-glossary/glossary-${path.basename(doc.path)}`;
+    } else {
+      const lvlFolder = LEVEL_FOLDERS[doc.level ?? 'L0'] ?? 'L0-it-fundamentals';
+      const safeName = doc.path.replace(/\//g, '__');
+      destRel = `01-lessons-by-level/${lvlFolder}/${safeName}`;
+    }
+
+    const destAbs = path.join(STUDY_DIR, destRel);
+    fs.mkdirSync(path.dirname(destAbs), { recursive: true });
+    fs.copyFileSync(srcAbs, destAbs);
+    indexRows.push({ doc, destRel });
+  }
+
+  for (const cfg of configFiles) {
+    const srcAbs = path.join(KB_DIR, cfg.path);
+    const safeCfg = cfg.path.replace(/\//g, '__');
+    const destAbs = path.join(labsDir, 'configs', safeCfg);
+    fs.mkdirSync(path.dirname(destAbs), { recursive: true });
+    fs.copyFileSync(srcAbs, destAbs);
+  }
+
+  fs.writeFileSync(path.join(STUDY_DIR, '02-interview-questions-and-answers.md'), buildQuestionsMarkdown(questions), 'utf-8');
+  fs.writeFileSync(path.join(STUDY_DIR, '03-quizzes-and-answers.md'), buildQuizzesMarkdown(quizzes), 'utf-8');
+
+  const readme = [
+    '# Study Notes Library — Complete Standalone Reading Folder',
+    '',
+    '> **Auto-generated single folder** containing ALL lessons, notes, interview Q&A, quizzes with answer keys, hands-on labs, executable configs, cheat sheets, glossary, and audit/governance documents so you can read, search, or download everything from one place anytime.',
+    '> Generated automatically by `npm run index:content` from the canonical sources (`interview-preparation/`, `src/data/`, and root docs). **Source files are never deleted.**',
+    '',
+    '## Quick Jump',
+    `- **[Interview Questions & Structured Answers (${questions.length} scenarios)](./02-interview-questions-and-answers.md)**`,
+    `- **[Knowledge-Check Quizzes & Answer Keys (${quizzes.length} questions, L0–L6)](./03-quizzes-and-answers.md)**`,
+    `- **[Labs & Executable Configs (${configFiles.length} code/manifest files)](./04-labs-and-configs/)**`,
+    `- **[Cheat Sheets & Plain-English Glossary](./05-cheat-sheets-and-glossary/)**`,
+    `- **[Audit Reports, Status & Governance Docs](./06-audit-and-governance/)**`,
+    '',
+    '## All Lessons & Notes by Level',
+    '',
+  ];
+
+  for (const lvl of ['L0', 'L1', 'L2', 'L3', 'L4', 'L5', 'L6']) {
+    const items = indexRows.filter((r) => r.doc.level === lvl && !['governance'].includes(r.doc.docType));
+    if (items.length === 0) continue;
+    readme.push(`### ${lvl} — ${LEVEL_FOLDERS[lvl]}`, '', '| Lesson | Module | Status | Words |', '| :--- | :--- | :--- | ---: |');
+    for (const { doc, destRel } of items) {
+      readme.push(`| [${doc.title.replace(/\|/g, '/')}](./${destRel}) | ${doc.moduleName} | **${doc.qualityStatus}** | ${doc.wordCount} |`);
+    }
+    readme.push('');
+  }
+
+  readme.push('### Executable Configs & Scripts (`04-labs-and-configs/configs/`)', '', '| File | Module | Language | Status |', '| :--- | :--- | :--- | :--- |');
+  for (const cfg of configFiles) {
+    const safeCfg = cfg.path.replace(/\//g, '__');
+    readme.push(`| [\`${cfg.path}\`](./04-labs-and-configs/configs/${safeCfg}) | ${cfg.moduleName} | ${cfg.language} | ${cfg.qualityStatus} |`);
+  }
+
+  readme.push('', '### Audit, Status & Governance (`06-audit-and-governance/`)', '', '| Document | Status |', '| :--- | :--- |');
+  for (const { doc, destRel } of indexRows.filter((r) => r.doc.docType === 'governance')) {
+    readme.push(`| [${doc.title.replace(/\|/g, '/')}](./${destRel}) | **${doc.qualityStatus}** |`);
+  }
+
+  fs.writeFileSync(path.join(STUDY_DIR, 'README.md'), readme.join('\n') + '\n', 'utf-8');
+}
+
+async function main() {
+  resetDir(OUT_FILES_DIR);
+
+  // Dynamically load TS question banks with zero duplication
+  const iqMod = await importTsModule(path.join(ROOT, 'src', 'data', 'interviewQuestions.ts'));
+  const uniMod = await importTsModule(path.join(ROOT, 'src', 'data', 'universityCatalog.ts'));
+  const simulatorQuestions = iqMod.SIMULATOR_QUESTIONS ?? [];
+  const quizQuestions = uniMod.QUIZ_BANK ?? [];
+
+  const docs = [];
+  const searchEntries = [];
+  const configFiles = [];
+
+  function processMarkdownFile(sourceAbsPath, relPath, moduleId, moduleDef) {
+    const raw = fs.readFileSync(sourceAbsPath, 'utf-8');
+    const id = relPath.replace(/\.md$/, '').replace(/\//g, '__');
+    const fileOutName = `${id}.md`;
+    fs.writeFileSync(path.join(OUT_FILES_DIR, fileOutName), raw, 'utf-8');
+
+    const title = extractTitle(raw, path.basename(relPath, '.md'));
+    const plain = stripMarkdown(raw);
+    const words = plain ? plain.split(' ').length : 0;
+    const estMinutes = Math.max(1, Math.round(words / 210));
+    const headings = extractHeadings(raw);
+    const urls = extractUrls(raw);
+    const docType = inferDocType(relPath);
+    const difficulty = inferDifficulty(relPath, moduleDef);
+    const { qualityStatus, qualityReason, qualitySignals } = evaluateQuality(
+      raw,
+      relPath,
+      docType,
+      plain,
+      words,
+      urls,
+      headings
+    );
+    const needsVerification = qualitySignals.verifyCount > 0;
+    const hasCostWarning = /CLOUD COST WARNING|billable resources/i.test(raw);
+    const isLocalFree = /Free \/ Local Only|zero Azure spend|zero cost/i.test(raw);
+    const summary = plain.slice(0, 220) + (plain.length > 220 ? '…' : '');
+    const codeCommands = extractCodeCommands(raw);
+
+    const entry = {
+      id,
+      title,
+      path: relPath,
+      file: `content/files/${fileOutName}`,
+      moduleId,
+      moduleName: moduleDef.name,
+      category: moduleDef.category,
+      level: moduleDef.level,
+      docType,
+      difficulty,
+      qualityStatus,
+      qualityReason,
+      qualitySignals,
+      wordCount: words,
+      estMinutes,
+      headings,
+      urls,
+      needsVerification,
+      hasCostWarning,
+      isLocalFree,
+      summary,
+    };
+
+    docs.push(entry);
+
+    searchEntries.push({
+      id,
+      kind: docType,
+      title,
+      moduleId,
+      moduleName: moduleDef.name,
+      difficulty,
+      headings: headings.map((h) => h.text).join(' · '),
+      body: plain.slice(0, 16000),
+      commands: codeCommands,
+      urls: urls.slice(0, 15),
+    });
+
+    return entry;
+  }
+
+  // 1. Root governance markdown files
+  const govDef = MODULE_DEFINITIONS.find((m) => m.id === 'governance');
+  for (const file of ROOT_GOVERNANCE_DOCS) {
+    const full = path.join(ROOT, file);
+    if (fs.existsSync(full)) {
+      processMarkdownFile(full, file, 'governance', govDef);
+    }
+  }
+
+  // 2. Walk interview-preparation/** for both Markdown and companion executable config files
+  const kbFiles = walkFiles(KB_DIR, KB_DIR);
+  for (const rel of kbFiles) {
+    const full = path.join(KB_DIR, rel);
+    if (rel.endsWith('.md')) {
+      if (rel === 'README.md') {
+        processMarkdownFile(full, `interview-preparation/${rel}`, 'governance', govDef);
+        continue;
+      }
+      const topFolder = rel.split('/')[0];
+      const modDef = MODULE_DEFINITIONS.find((m) => m.folder === topFolder) ?? MODULE_DEFINITIONS[0];
+      processMarkdownFile(full, rel, modDef.id, modDef);
+    } else {
+      const topFolder = rel.split('/')[0];
+      const modDef = MODULE_DEFINITIONS.find((m) => m.folder === topFolder) ?? MODULE_DEFINITIONS[0];
+      const rawCfg = fs.readFileSync(full, 'utf-8');
+      const stat = fs.statSync(full);
+      configFiles.push({
+        path: rel,
+        moduleId: modDef.id,
+        moduleName: modDef.name,
+        language: inferLanguage(rel),
+        lineCount: rawCfg.split('\n').length,
+        sizeBytes: stat.size,
+        qualityStatus: 'Needs Hands-On Validation',
+      });
+    }
+  }
+
+  const qualitySummary = emptyCounts();
+  for (const d of docs) qualitySummary[d.qualityStatus] += 1;
+
+  const moduleQualitySummary = emptyCounts();
+  const modules = MODULE_DEFINITIONS.map((m) => {
+    const modDocs = docs.filter((d) => d.moduleId === m.id);
+    const modConfigs = configFiles.filter((c) => c.moduleId === m.id);
+    const totalMinutes = modDocs.reduce((sum, d) => sum + d.estMinutes, 0);
+    const statusCounts = emptyCounts();
+    for (const d of modDocs) statusCounts[d.qualityStatus] += 1;
+
+    let qualityStatus = 'Planned';
+    if (modDocs.length === 0) {
+      qualityStatus = 'Planned';
+    } else if (statusCounts.Complete === modDocs.length) {
+      qualityStatus = 'Complete';
+    } else if (statusCounts['Needs Review'] > 0) {
+      qualityStatus = 'Needs Review';
+    } else if (statusCounts['Needs Hands-On Validation'] > 0) {
+      qualityStatus = 'Needs Hands-On Validation';
+    } else {
+      qualityStatus = 'Partial';
+    }
+    moduleQualitySummary[qualityStatus] += 1;
+
+    return {
+      id: m.id,
+      level: m.level,
+      name: m.name,
+      category: m.category,
+      difficulty: m.difficulty,
+      description: m.description,
+      docCount: modDocs.length,
+      configCount: modConfigs.length,
+      estMinutes: totalMinutes,
+      status: modDocs.length > 0 ? 'available' : 'planned',
+      qualityStatus,
+      statusCounts,
+      docIds: modDocs.map((d) => d.id),
+    };
   });
 
-  // Add full doc record to search index (keep compact for fast mobile download)
-  searchEntries.push({
-    id,
-    kind: docType,
-    title,
-    moduleId,
-    moduleName: moduleDef.name,
-    difficulty,
-    headings: headings.map((h) => h.text).join(' · '),
-    body: plain.slice(0, 3500),
-    commands: codeCommands,
-    urls: urls.slice(0, 8),
-  });
-}
-
-// 1. Root governance markdown files
-const rootDocs = [
-  '00-REPOSITORY-AUDIT.md',
-  'CURRENT-STATE-AUDIT.md',
-  'UI-UX-REDESIGN-PLAN.md',
-  'CONTENT-GAP-ANALYSIS.md',
-  'FINAL-ARCHITECTURE.md',
-  'OPEN-SOURCE-RESOURCES.md',
-  'THIRD-PARTY-LICENSES.md',
-  'CONTENT-PROVENANCE.md',
-  'CONTENT-STATUS.md',
-  'SOURCE-INDEX.md',
-  'QUALITY-STANDARD.md',
-];
-const govDef = MODULE_DEFINITIONS.find((m) => m.id === 'governance');
-for (const file of rootDocs) {
-  const full = path.join(ROOT, file);
-  if (fs.existsSync(full)) {
-    processFile(full, file, 'governance', govDef);
-  }
-}
-
-// 2. interview-preparation/** markdown files
-const kbFiles = walkMarkdown(KB_DIR, KB_DIR);
-for (const rel of kbFiles) {
-  if (rel === 'README.md') {
-    processFile(path.join(KB_DIR, rel), `interview-preparation/${rel}`, 'governance', govDef);
-    continue;
-  }
-  const topFolder = rel.split('/')[0];
-  const modDef = MODULE_DEFINITIONS.find((m) => m.folder === topFolder) ?? MODULE_DEFINITIONS[0];
-  processFile(path.join(KB_DIR, rel), rel, modDef.id, modDef);
-}
-
-const modules = MODULE_DEFINITIONS.map((m) => {
-  const modDocs = docs.filter((d) => d.moduleId === m.id);
-  const totalMinutes = modDocs.reduce((sum, d) => sum + d.estMinutes, 0);
-  return {
-    id: m.id,
-    level: m.level,
-    name: m.name,
-    category: m.category,
-    difficulty: m.difficulty,
-    description: m.description,
-    docCount: modDocs.length,
-    estMinutes: totalMinutes,
-    status: modDocs.length > 0 ? 'available' : 'planned',
-    docIds: modDocs.map((d) => d.id),
+  const manifest = {
+    schemaVersion: '2.0.0',
+    generatedAt: new Date().toISOString(),
+    sourceOfTruth: 'scripts/generate-content-index.mjs',
+    totalDocs: docs.length,
+    totalConfigFiles: configFiles.length,
+    totalSimulatorQuestions: simulatorQuestions.length,
+    totalQuizQuestions: quizQuestions.length,
+    availableModules: modules.filter((m) => m.docCount > 0).length,
+    totalModules: modules.length,
+    qualitySummary,
+    moduleQualitySummary,
+    modules,
+    docs,
+    configFiles,
   };
+
+  // Write auto-generated CONTENT-STATUS.md and sync its copy inside public/content/files/
+  const statusMd = buildContentStatusMarkdown(manifest);
+  fs.writeFileSync(path.join(ROOT, 'CONTENT-STATUS.md'), statusMd, 'utf-8');
+  fs.writeFileSync(path.join(OUT_FILES_DIR, 'CONTENT-STATUS.md'), statusMd, 'utf-8');
+
+  // Write single authoritative manifest to both public/content/manifest.json and repo root curriculum-manifest.json
+  const manifestJson = JSON.stringify(manifest, null, 2);
+  fs.writeFileSync(path.join(OUT_DIR, 'manifest.json'), manifestJson, 'utf-8');
+  fs.writeFileSync(path.join(ROOT, 'curriculum-manifest.json'), manifestJson, 'utf-8');
+  fs.writeFileSync(path.join(OUT_DIR, 'search-index.json'), JSON.stringify(searchEntries), 'utf-8');
+
+  // Write standalone browsable study-notes/ folder
+  writeStudyNotesLibrary(manifest, simulatorQuestions, quizQuestions, configFiles);
+
+  console.log(
+    `Authoritative manifest v2.0.0: ${docs.length} docs, ${configFiles.length} configs, ${simulatorQuestions.length} Q&As, ${quizQuestions.length} quizzes across ${manifest.availableModules}/${manifest.totalModules} modules.`
+  );
+  console.log('Doc quality breakdown:', JSON.stringify(qualitySummary));
+  console.log('Module quality breakdown:', JSON.stringify(moduleQualitySummary));
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
 });
-
-const manifest = {
-  generatedAt: new Date().toISOString(),
-  totalDocs: docs.length,
-  availableModules: modules.filter((m) => m.docCount > 0).length,
-  totalModules: modules.length,
-  modules,
-  docs,
-};
-
-fs.writeFileSync(path.join(OUT_DIR, 'manifest.json'), JSON.stringify(manifest, null, 2), 'utf-8');
-fs.writeFileSync(path.join(OUT_DIR, 'search-index.json'), JSON.stringify(searchEntries), 'utf-8');
-
-console.log(
-  `Indexed ${docs.length} markdown docs across ${manifest.availableModules}/${manifest.totalModules} active modules (${searchEntries.length} search records).`
-);

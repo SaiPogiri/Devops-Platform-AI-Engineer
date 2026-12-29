@@ -16,12 +16,12 @@ export default defineConfig({
       includeAssets: ['icon.svg', 'apple-touch-icon.png', 'offline.html'],
       manifest: {
         id: base,
-        name: 'DevOps & Cloud Engineering Prep Portal',
-        short_name: 'DevOpsPrep',
+        name: 'Cloud & DevOps University',
+        short_name: 'CloudDevOpsU',
         description:
-          'Offline-ready DevOps, Azure, Kubernetes, DevSecOps, SRE, and AI Platform interview preparation knowledge base.',
-        theme_color: '#0B1120',
-        background_color: '#0B1120',
+          'Offline-ready DevOps, Cloud, Production Troubleshooting, Policy Governance, DevSecOps, SRE, and AI Platform learning university.',
+        theme_color: '#06090F',
+        background_color: '#06090F',
         display: 'standalone',
         start_url: base,
         scope: base,

@@ -1,0 +1,211 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ai-platform
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/warn: restricted
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: fastapi-agent-sa
+  namespace: ai-platform
+  annotations:
+    azure.workload.identity/client-id: "<USER_ASSIGNED_IDENTITY_CLIENT_ID>"
+---
+apiVersion: secrets-store.csi.x-k8s.io/v1
+kind: SecretProviderClass
+metadata:
+  name: kv-fastapi-secrets
+  namespace: ai-platform
+spec:
+  provider: azure
+  parameters:
+    usePodIdentity: "false"
+    clientID: "<USER_ASSIGNED_IDENTITY_CLIENT_ID>"
+    keyvaultName: "<KEY_VAULT_NAME>"
+    tenantId: "<ENTRA_TENANT_ID>"
+    objects: |
+      array:
+        - |
+          objectName: redis-connection-url
+          objectType: secret
+        - |
+          objectName: ai-search-endpoint
+          objectType: secret
+  secretObjects:
+    - secretName: fastapi-env-secrets
+      type: Opaque
+      data:
+        - objectName: redis-connection-url
+          key: REDIS_URL
+        - objectName: ai-search-endpoint
+          key: AI_SEARCH_ENDPOINT
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fastapi-ai-agent
+  namespace: ai-platform
+  labels:
+    app: fastapi-ai-agent
+spec:
+  replicas: 2
+  revisionHistoryLimit: 5
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app: fastapi-ai-agent
+  template:
+    metadata:
+      labels:
+        app: fastapi-ai-agent
+        azure.workload.identity/use: "true"
+    spec:
+      serviceAccountName: fastapi-agent-sa
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: api
+          image: <ACR_NAME>.azurecr.io/fastapi-ai-agent@sha256:<DIGEST>
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+              name: http
+          env:
+            - name: REDIS_URL
+              valueFrom:
+                secretKeyRef:
+                  name: fastapi-env-secrets
+                  key: REDIS_URL
+            - name: AI_SEARCH_ENDPOINT
+              valueFrom:
+                secretKeyRef:
+                  name: fastapi-env-secrets
+                  key: AI_SEARCH_ENDPOINT
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1Gi"
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 5
+            failureThreshold: 12
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 10
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 20
+            failureThreshold: 3
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+            - name: secrets-store
+              mountPath: /mnt/secrets-store
+              readOnly: true
+      volumes:
+        - name: tmp
+          emptyDir: {}
+        - name: secrets-store
+          csi:
+            driver: secrets-store.csi.k8s.io
+            readOnly: true
+            volumeAttributes:
+              secretProviderClass: kv-fastapi-secrets
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fastapi-ai-agent
+  namespace: ai-platform
+spec:
+  selector:
+    app: fastapi-ai-agent
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: fastapi-ai-agent-hpa
+  namespace: ai-platform
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: fastapi-ai-agent
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
+    - type: Resource
+      resource:
+        name: memory
+        target:
+          type: Utilization
+          averageUtilization: 80
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: fastapi-ai-agent-pdb
+  namespace: ai-platform
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: fastapi-ai-agent
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: fastapi-ai-agent-route
+  namespace: ai-platform
+spec:
+  parentRefs:
+    - name: internal-gateway
+      namespace: gateway-system
+  hostnames:
+    - "ai-agent.internal.example.org"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /api/v1/agent
+      backendRefs:
+        - name: fastapi-ai-agent
+          port: 80

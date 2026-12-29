@@ -123,21 +123,24 @@ export function LearnView({
     return (
       <div className="min-w-0 space-y-6">
         <div className="fixed left-0 top-14 z-30 h-0.5 w-full bg-transparent lg:left-64 lg:w-[calc(100%-16rem)]">
-          <div className="h-full bg-sky-500 transition-[width] duration-150" style={{ width: `${readProgress}%` }} />
+          <div className="h-full bg-teal-500 transition-[width] duration-150" style={{ width: `${readProgress}%` }} />
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 border-b border-slate-900/10 dark:border-white/[0.08] pb-4">
           <div className="min-w-0 max-w-full">
             <button
               type="button"
               onClick={() => onNavigate('learn')}
-              className="inline-flex min-h-[36px] items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-sky-500"
+              className="inline-flex min-h-[36px] items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-teal-500"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               All modules
             </button>
             <p className="mt-1 break-words [overflow-wrap:anywhere] font-mono text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">
-              {activeDoc.path} · {activeDoc.difficulty} · {activeDoc.estMinutes} min · {readProgress}% read
+              {activeDoc.path} · {activeDoc.qualityStatus} · {activeDoc.difficulty} · {activeDoc.estMinutes} min · {readProgress}% read
+            </p>
+            <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+              Audit note: {activeDoc.qualityReason}
             </p>
           </div>
 
@@ -147,7 +150,7 @@ export function LearnView({
               onClick={() => onToggleBookmark(activeDoc.id)}
               className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
                 bookmarked
-                  ? 'border-sky-500 bg-sky-500/15 text-sky-700 dark:text-sky-300'
+                  ? 'border-teal-500 bg-teal-500/15 text-teal-700 dark:text-teal-300'
                   : 'border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
               }`}
             >
@@ -199,7 +202,7 @@ export function LearnView({
                         document.getElementById(h.id)?.scrollIntoView({ behavior: 'smooth' });
                         setShowTocMobile(false);
                       }}
-                      className="text-slate-600 dark:text-slate-300 hover:text-sky-500"
+                      className="text-slate-600 dark:text-slate-300 hover:text-teal-500"
                     >
                       {h.text}
                     </a>
@@ -212,7 +215,7 @@ export function LearnView({
 
         <div className="grid min-w-0 gap-6 sm:gap-8 xl:grid-cols-12">
           <div className="min-w-0 space-y-6 sm:space-y-8 xl:col-span-9">
-            <div className="min-w-0 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4 sm:p-6 lg:p-8">
+            <div className="min-w-0 overflow-hidden rounded-xl glass-panel p-4 sm:p-6 lg:p-8">
               <div className="mb-6 flex flex-wrap items-center gap-3">
                 <div className="relative flex-1 min-w-[200px]">
                   <Search
@@ -246,7 +249,7 @@ export function LearnView({
                   </p>
                   {inNoteMatches.map((m) => (
                     <p key={m.lineNum} className="truncate font-mono text-[11px] text-slate-700 dark:text-slate-300 py-0.5">
-                      <span className="text-sky-500 mr-2">L{m.lineNum}</span>
+                      <span className="text-teal-500 mr-2">L{m.lineNum}</span>
                       {m.line}
                     </p>
                   ))}
@@ -264,12 +267,18 @@ export function LearnView({
                 </div>
               )}
               {!loading && !loadError && (
-                <RichMarkdownViewer content={docContent} isDark={isDark} />
+                <RichMarkdownViewer
+                  content={docContent}
+                  isDark={isDark}
+                  currentDocPath={activeDoc.path}
+                  availableDocIds={new Set(manifest.docs.map((d) => d.id))}
+                  onInternalDocClick={(docId) => onNavigate('courses', docId)}
+                />
               )}
             </div>
 
             {/* Personal Revision Notes */}
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-6">
+            <div className="rounded-xl glass-panel p-6">
               <label
                 htmlFor="personal-revision-note"
                 className="font-display text-base font-semibold text-slate-900 dark:text-white"
@@ -295,7 +304,7 @@ export function LearnView({
                 <button
                   type="button"
                   onClick={() => onNavigate('learn', prevDoc.id)}
-                  className="min-w-0 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4 text-left hover:border-sky-500/60 transition-colors"
+                  className="min-w-0 rounded-xl glass-panel p-4 text-left hover:border-teal-500/60 transition-colors"
                 >
                   <p className="inline-flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
                     <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
@@ -312,7 +321,7 @@ export function LearnView({
                 <button
                   type="button"
                   onClick={() => onNavigate('learn', nextDoc.id)}
-                  className="min-w-0 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4 text-left sm:text-right hover:border-sky-500/60 transition-colors"
+                  className="min-w-0 rounded-xl glass-panel p-4 text-left sm:text-right hover:border-teal-500/60 transition-colors"
                 >
                   <p className="inline-flex items-center sm:justify-end gap-1 text-xs text-slate-500 dark:text-slate-400">
                     Next
@@ -329,7 +338,7 @@ export function LearnView({
           <aside className="hidden space-y-6 xl:block xl:col-span-3">
             <div className="sticky top-20 space-y-6">
               {activeDoc.headings.length > 0 && (
-                <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4">
+                <div className="rounded-xl glass-panel p-4">
                   <p className="text-xs font-semibold text-slate-900 dark:text-white">On this page</p>
                   <ul className="mt-3 space-y-1.5 text-xs">
                     {activeDoc.headings.map((h) => (
@@ -340,7 +349,7 @@ export function LearnView({
                             e.preventDefault();
                             document.getElementById(h.id)?.scrollIntoView({ behavior: 'smooth' });
                           }}
-                          className="block leading-snug text-slate-500 dark:text-slate-400 hover:text-sky-500"
+                          className="block leading-snug text-slate-500 dark:text-slate-400 hover:text-teal-500"
                         >
                           {h.text}
                         </a>
@@ -351,7 +360,7 @@ export function LearnView({
               )}
 
               {activeDoc.urls.length > 0 && (
-                <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4">
+                <div className="rounded-xl glass-panel p-4">
                   <p className="text-xs font-semibold text-slate-900 dark:text-white">Official references</p>
                   <ul className="mt-3 space-y-2 text-xs">
                     {activeDoc.urls.slice(0, 6).map((url) => (
@@ -360,7 +369,7 @@ export function LearnView({
                           href={url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-start gap-1.5 break-all text-sky-600 dark:text-sky-400 hover:underline"
+                          className="inline-flex items-start gap-1.5 break-all text-teal-600 dark:text-teal-400 hover:underline"
                         >
                           <ExternalLink className="mt-0.5 h-3 w-3 shrink-0" aria-hidden="true" />
                           <span>{url.replace(/^https:\/\//, '').slice(0, 42)}</span>
@@ -372,7 +381,7 @@ export function LearnView({
               )}
 
               {relatedDocs.length > 0 && (
-                <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4">
+                <div className="rounded-xl glass-panel p-4">
                   <p className="text-xs font-semibold text-slate-900 dark:text-white">Related topics</p>
                   <ul className="mt-3 space-y-2 text-xs">
                     {relatedDocs.map((rd) => (
@@ -380,7 +389,7 @@ export function LearnView({
                         <button
                           type="button"
                           onClick={() => onNavigate('learn', rd.id)}
-                          className="text-left text-slate-600 dark:text-slate-300 hover:text-sky-500"
+                          className="text-left text-slate-600 dark:text-slate-300 hover:text-teal-500"
                         >
                           {rd.title}
                         </button>
@@ -398,9 +407,9 @@ export function LearnView({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-6 sm:flex-row sm:items-end">
+      <div className="flex flex-col justify-between gap-4 border-b border-slate-900/10 dark:border-white/[0.08] pb-6 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs font-medium text-sky-600 dark:text-sky-400">Learning Modules</p>
+          <p className="text-xs font-medium text-teal-600 dark:text-teal-400">Learning Modules</p>
           <h1 className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
             Knowledge base catalog
           </h1>
@@ -440,14 +449,14 @@ export function LearnView({
               key={mod.id}
               className={`flex flex-col rounded-xl border p-5 transition-colors ${
                 mod.status === 'available'
-                  ? 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 hover:border-sky-500/50'
+                  ? 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 hover:border-teal-500/50'
                   : 'border-dashed border-slate-300 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/30 opacity-80'
               }`}
             >
               <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
                 <span>{mod.category} · {mod.difficulty}</span>
                 <span className="font-mono tabular-nums">
-                  {mod.status === 'available' ? `${mod.docCount} docs` : 'Planned'}
+                  {mod.status === 'available' ? `${mod.qualityStatus} · ${mod.docCount}` : 'Planned'}
                 </span>
               </div>
 
@@ -471,14 +480,14 @@ export function LearnView({
                   </div>
                   <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
                     <div
-                      className="h-full rounded-full bg-sky-500 transition-all"
+                      className="h-full rounded-full bg-teal-500 transition-all"
                       style={{ width: `${pct}%` }}
                     />
                   </div>
                   <button
                     type="button"
                     onClick={() => onNavigate('learn', firstDocId)}
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-sky-600 dark:text-sky-400 hover:underline underline-offset-4"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-teal-600 dark:text-teal-400 hover:underline underline-offset-4"
                   >
                     Open module
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -486,7 +495,7 @@ export function LearnView({
                 </div>
               ) : (
                 <p className="mt-5 text-xs text-slate-500 dark:text-slate-500">
-                  Queued in CONTENT-STATUS.md — not counted as completed.
+                  Status: Planned — derived from curriculum-manifest.json.
                 </p>
               )}
             </article>

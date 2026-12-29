@@ -1,11 +1,13 @@
-export type SeniorityBand = '4–5 yrs' | 'Senior' | 'Lead' | 'Architect';
+export type SeniorityBand = 'Beginner (L0–L2)' | '4–5 yrs' | 'Senior' | 'Lead' | 'Architect';
 
 export type QuestionTopic =
+  | 'Fundamentals & Linux'
   | 'AKS & Kubernetes'
   | 'Azure & DR'
   | 'Terraform & IaC'
   | 'CI/CD & GitOps'
   | 'DevSecOps & IAM'
+  | 'Policy & Governance'
   | 'SRE & Observability'
   | 'AI Platform & APIM'
   | 'Migrations & Messaging'
@@ -29,11 +31,13 @@ export interface SimulatorQuestion {
 
 export const SIMULATOR_TOPICS: ('All' | QuestionTopic)[] = [
   'All',
+  'Fundamentals & Linux',
   'AKS & Kubernetes',
   'Azure & DR',
   'Terraform & IaC',
   'CI/CD & GitOps',
   'DevSecOps & IAM',
+  'Policy & Governance',
   'SRE & Observability',
   'AI Platform & APIM',
   'Migrations & Messaging',
@@ -43,6 +47,7 @@ export const SIMULATOR_TOPICS: ('All' | QuestionTopic)[] = [
 
 export const SENIORITY_BANDS: ('All' | SeniorityBand)[] = [
   'All',
+  'Beginner (L0–L2)',
   '4–5 yrs',
   'Senior',
   'Lead',
@@ -317,5 +322,129 @@ export const SIMULATOR_QUESTIONS: SimulatorQuestion[] = [
     ],
     whatInterviewerTests:
       'Integrity, AI-era engineering judgment, and end-to-end delivery instinct.',
+  },
+  {
+    id: 'beg-01',
+    topic: 'Fundamentals & Linux',
+    level: 'Beginner (L0–L2)',
+    difficulty: 1,
+    question:
+      'A user says "the website is down!" Explain in plain English how you check whether the problem is DNS, network connectivity, the server process, or application code.',
+    shortAnswer:
+      'Work step by step from the user toward the app: check DNS resolution (`nslookup`/`dig`), network reachability and TLS/HTTP status (`curl -v`), whether the server process/service is listening (`systemctl status` and `ss -tulnp`), and finally the application logs.',
+    detailedAnswer:
+      'Start by checking if everyone sees the error or just one user. Test DNS to confirm the domain resolves to the right IP. Run `curl -i https://site` to inspect the HTTP code: timeout points to firewall/network, `502`/`503` means reverse proxy cannot reach the app, `500` points to an app bug or failed DB call, and SSL errors point to an expired certificate. On the server, inspect service status, disk (`df -h`), RAM (`free -h`), and recent logs (`journalctl -u app -n 50`).',
+    projectConnection:
+      'Foundation for every real production triage runbook before jumping into Kubernetes or cloud tools.',
+    commandsOrConfig: `dig example.com\ncurl -iv https://example.com\nsystemctl status nginx\njournalctl -u nginx -n 50`,
+    followUps: [
+      'What is the difference between HTTP 401 and HTTP 403?',
+      'What happens if a server disk hits 100% full?',
+    ],
+    commonMistakes: [
+      'Immediately restarting the server before reading logs (losing useful clues).',
+      'Confusing DNS failure with an application crash.',
+    ],
+    whatInterviewerTests:
+      'Structured bottom-up troubleshooting habits and clear communication.',
+  },
+  {
+    id: 'beg-02',
+    topic: 'Fundamentals & Linux',
+    level: 'Beginner (L0–L2)',
+    difficulty: 2,
+    question:
+      'Explain Docker images vs. containers to a non-technical teammate, and describe what you check first when a container exits immediately after `docker run`.',
+    shortAnswer:
+      'An image is a read-only recipe/blueprint (app code + runtime + libraries). A container is a live running copy created from that image. If a container exits right away, check `docker ps -a` for the exit code and `docker logs <container>` for the crash error.',
+    detailedAnswer:
+      'One Docker image can launch dozens of identical containers. Containers stop immediately for two classic beginner reasons: either the startup command finished (no foreground process running, e.g., exit code `0`), or the app threw an error/missing environment variable (non-zero exit code like `1` or `127`). Use `docker ps -a`, `docker logs <id>`, and `docker inspect <id>` to inspect exact command, env vars, and exit code.',
+    projectConnection:
+      'Core L2 skill leading into Kubernetes Pods, CrashLoopBackOff, and CI/CD container builds.',
+    commandsOrConfig: `docker ps -a\ndocker logs <container-id>\ndocker inspect <container-id> --format='{{.State.ExitCode}} {{.State.Error}}'`,
+    followUps: [
+      'Why should you copy `requirements.txt` before `COPY . .` in a Dockerfile?',
+      'Why avoid running containers as the `root` user?',
+    ],
+    commonMistakes: [
+      'Running `docker ps` without `-a` and thinking the container "disappeared".',
+      'Treating a container like a permanent VM that stores important database files inside its writable layer.',
+    ],
+    whatInterviewerTests:
+      'Mental model clarity around immutable packaging and basic container debugging.',
+  },
+  {
+    id: 'pol-01',
+    topic: 'Policy & Governance',
+    level: 'Senior',
+    difficulty: 4,
+    question:
+      'Compare preventive, detective, and corrective policies in Kubernetes and Azure. How do you roll out a strict new admission policy without causing a production outage?',
+    shortAnswer:
+      'Preventive blocks bad requests before persistence (PSA `enforce`, Kyverno `Enforce`, Azure Policy `Deny`), detective alerts on existing/new violations (`Audit`, `PolicyReport`), and corrective auto-remediates (`mutate`, `DeployIfNotExists`). Always roll out safely: Unit test → CI dry-run → Cluster Audit (1–2 weeks) → Warn → Enforce progressively with tracked time-bound exemptions.',
+    detailedAnswer:
+      'Never jump straight from authoring a Rego/Kyverno rule to cluster-wide `Enforce`. Run unit tests (`kyverno test` / `gator verify`), deploy in `Audit`/`dryrun` mode to build an inventory of legacy offenders, share violation dashboards with owning teams, switch to `warn` so CI/kubectl shows upcoming blocks, then promote `Sandbox → Dev → UAT → Prod` namespace by namespace. Always exclude `kube-system` and webhook namespaces so admission failures cannot deadlock the cluster.',
+    projectConnection:
+      'Directly ties together Module 23 (Policy & Governance University) and Scenario 4 (security policy blocking prod deploy).',
+    commandsOrConfig: `kubectl get policyreport -A\nkubectl get constrainttemplates\nkubectl patch clusterpolicy <name> --type=merge -p '{"spec":{"validationFailureAction":"Audit"}}'`,
+    followUps: [
+      'Why can mutating webhooks cause perpetual Argo CD OutOfSync drift?',
+      'What must every approved policy exemption record include?',
+    ],
+    commonMistakes: [
+      'Forgetting to exclude `kube-system` / webhook namespaces with `failurePolicy: Fail`.',
+      'Disabling the entire policy engine permanently during a P1 instead of issuing a narrow scoped exemption.',
+    ],
+    whatInterviewerTests:
+      'Risk-managed DevSecOps governance that balances security enforcement with platform reliability.',
+  },
+  {
+    id: 'pol-02',
+    topic: 'Policy & Governance',
+    level: 'Lead',
+    difficulty: 5,
+    question:
+      'A `ValidatingWebhookConfiguration` or Kyverno policy is blocking an urgent P1 production hotfix. Walk through your exact technical and governance response.',
+    shortAnswer:
+      'Do not turn off the entire policy engine cluster-wide. Confirm the exact rule and violation, apply the narrowest temporary unblock (a time-bound `PolicyException` scoped strictly to that Deployment/digest or revert just that single rule to `Audit`), obtain documented SecOps/Lead approval with an incident ticket, restore service, then fix the underlying pipeline/manifest issue and re-enable `Enforce`.',
+    detailedAnswer:
+      'Speed matters during P1s, but silent governance bypasses create audit failures in HIPAA/PCI environments. First pull the exact denial message from ReplicaSet events or webhook logs. If the hotfix image simply missed signing due to a CI outage, issue a 24-hour `PolicyException` tied to that exact namespace, Deployment name, and image SHA — with an automatic expiry alert. If the policy itself had a bug affecting multiple namespaces, revert that single policy to `Audit` via GitOps PR and follow up with a regression unit test.',
+    projectConnection:
+      'Essential Lead/Principal judgment in regulated healthcare/FinTech environments.',
+    followUps: [
+      'How do native CEL `ValidatingAdmissionPolicy` rules reduce webhook deadlock risk?',
+      'How do you audit break-glass usage after an incident closes?',
+    ],
+    commonMistakes: [
+      'Running `kubectl delete validatingwebhookconfiguration` blindly as the default response.',
+      'Leaving emergency exemptions active forever with no expiration date.',
+    ],
+    whatInterviewerTests:
+      'Calm crisis judgment, blast-radius minimization, and auditability under pressure.',
+  },
+  {
+    id: 'trbl-01',
+    topic: 'SRE & Observability',
+    level: 'Senior',
+    difficulty: 4,
+    question:
+      'An external partner reports TLS certificate errors on your HTTPS API, yet all Kubernetes pods are `Running 1/1` with green internal health checks. Walk through triage and prevention.',
+    shortAnswer:
+      'Internal HTTP probes bypass external TLS termination. Inspect the live external certificate via `openssl s_client`, identify the terminating layer (CDN/App Gateway/Ingress/cert-manager), check renewal logs (`cert-manager` challenges or Key Vault IAM), restore a valid cert immediately, and add external blackbox SSL-expiry alerting (`< 30d` warn, `< 7d` page).',
+    detailedAnswer:
+      'Run `echo | openssl s_client -servername api.example.com -connect api.example.com:443 2>/dev/null | openssl x509 -noout -dates -issuer` to verify expiry and chain. Check whether DNS-01 credentials expired, HTTP-01 `/.well-known/acme-challenge/` was blocked by a new WAF or `NetworkPolicy`, or Ingress failed to hot-reload the renewed Secret. Never treat internal `/healthz` as proof that external customers can connect securely.',
+    projectConnection:
+      'Directly grounded in Scenario 5 (expired TLS certificate outage) and SRE observability standards.',
+    commandsOrConfig: `echo | openssl s_client -servername api.example.com -connect api.example.com:443 2>/dev/null | openssl x509 -noout -dates -issuer\nkubectl get certificate,certificaterequest,order,challenge -A`,
+    followUps: [
+      'How do you safely handle intermediate CA chain issues vs expiry issues?',
+      'Why alert at both 30 days and 7 days instead of only 24 hours before expiry?',
+    ],
+    commonMistakes: [
+      'Relying only on internal HTTP liveness probes to verify public HTTPS availability.',
+      'Checking only Kubernetes Secrets when TLS actually terminates on Azure Application Gateway or CDN.',
+    ],
+    whatInterviewerTests:
+      'End-to-end traffic path awareness and proactive blackbox monitoring discipline.',
   },
 ];

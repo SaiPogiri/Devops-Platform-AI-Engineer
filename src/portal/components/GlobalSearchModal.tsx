@@ -17,7 +17,7 @@ function renderHighlighted(text: string, query: string): React.ReactNode {
   const parts = text.split(new RegExp(`(${escaped})`, 'gi'));
   return parts.map((part, idx) =>
     part.toLowerCase() === q.toLowerCase() ? (
-      <mark key={idx} className="rounded bg-sky-500/25 px-0.5 text-sky-900 dark:text-sky-200">
+      <mark key={idx} className="rounded bg-teal-500/25 px-0.5 text-teal-900 dark:text-teal-200">
         {part}
       </mark>
     ) : (
@@ -131,7 +131,7 @@ export function GlobalSearchModal({
         className="flex max-h-[82vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 px-4 py-3">
+        <div className="flex items-center gap-3 border-b border-slate-900/10 dark:border-white/[0.08] px-4 py-3">
           <Search className="h-4 w-4 text-slate-400 shrink-0" aria-hidden="true" />
           <input
             ref={inputRef}
@@ -151,7 +151,7 @@ export function GlobalSearchModal({
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 px-4 py-2 text-xs">
+        <div className="flex flex-wrap items-center gap-2 border-b border-slate-900/10 dark:border-white/[0.08] bg-slate-50 dark:bg-slate-900/60 px-4 py-2 text-xs">
           <select
             value={kindFilter}
             onChange={(e) => setKindFilter(e.target.value as 'all' | 'question' | DocType)}
@@ -167,6 +167,7 @@ export function GlobalSearchModal({
             <option value="project">Projects</option>
             <option value="cheat-sheet">Cheat sheets</option>
             <option value="glossary">Glossary</option>
+            <option value="governance">Audit &amp; Governance</option>
           </select>
 
           <select
@@ -187,7 +188,7 @@ export function GlobalSearchModal({
           </span>
         </div>
 
-        <div className="overflow-y-auto divide-y divide-slate-200 dark:divide-slate-800">
+        <div className="overflow-y-auto divide-y divide-slate-900/10 dark:divide-white/[0.08]">
           {results.length === 0 ? (
             <p className="px-6 py-12 text-center text-sm text-slate-500 dark:text-slate-400">
               No matching notes, commands, or questions found.
@@ -201,7 +202,7 @@ export function GlobalSearchModal({
                 className="flex w-full items-start gap-3 px-4 py-3.5 text-left transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/60"
               >
                 {item.type === 'question' ? (
-                  <HelpCircle className="mt-0.5 h-4 w-4 text-sky-500 shrink-0" aria-hidden="true" />
+                  <HelpCircle className="mt-0.5 h-4 w-4 text-teal-500 shrink-0" aria-hidden="true" />
                 ) : (
                   <BookOpen className="mt-0.5 h-4 w-4 text-slate-400 shrink-0" aria-hidden="true" />
                 )}

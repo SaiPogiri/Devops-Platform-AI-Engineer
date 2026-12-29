@@ -1,0 +1,155 @@
+# Complete DevSecOps Supply Chain & Passwordless Azure OIDC Workflow
+# Place in: .github/workflows/supply-chain.yml
+# Required Repository/Environment Secrets (NO client secret!):
+#   AZURE_CLIENT_ID        - Entra ID App / User-Assigned Managed Identity client ID
+#   AZURE_TENANT_ID        - Microsoft Entra tenant ID
+#   AZURE_SUBSCRIPTION_ID  - Target Azure subscription ID
+#   ACR_LOGIN_SERVER       - e.g., <your-acr>.azurecr.io
+#   ACR_NAME               - e.g., <your-acr>
+#   AKS_RESOURCE_GROUP     - AKS resource group name
+#   AKS_CLUSTER_NAME       - AKS cluster name
+
+name: Supply Chain Build, Scan, Sign & Deploy (OIDC)
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+  id-token: write       # Required for BOTH Azure OIDC login AND Sigstore keyless signing
+  security-events: write
+
+env:
+  IMAGE_NAME: "<service-name>"
+  DOCKERFILE_PATH: "./Dockerfile"
+  TF_DIR: "./terraform"
+
+jobs:
+  iac-and-config-scan:
+    name: IaC & Misconfiguration Scan (Trivy)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Scan IaC, Dockerfile & K8s manifests for misconfigurations
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: "config"
+          scan-ref: "."
+          severity: "HIGH,CRITICAL"
+          exit-code: "1"
+          format: "table"
+
+      - name: Scan repository for leaked secrets
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: "fs"
+          scan-ref: "."
+          scanners: "secret"
+          exit-code: "1"
+
+  build-scan-sign:
+    name: Build, Trivy CVE Gate, SBOM & Cosign Sign
+    needs: iac-and-config-scan
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      image_digest: ${{ steps.build-push.outputs.digest }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      # 1. Passwordless Azure login via Entra ID OIDC Federation
+      - name: Azure Login (OIDC)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Log in to Azure Container Registry
+        run: az acr login --name "${{ secrets.ACR_NAME }}"
+
+      - name: Build and push immutable image
+        id: build-push
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: ${{ env.DOCKERFILE_PATH }}
+          push: true
+          tags: ${{ secrets.ACR_LOGIN_SERVER }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
+
+      # 2. Container CVE gate on the exact pushed digest
+      - name: Trivy container image scan (HIGH/CRITICAL, fixable)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: ${{ secrets.ACR_LOGIN_SERVER }}/${{ env.IMAGE_NAME }}@${{ steps.build-push.outputs.digest }}
+          severity: "HIGH,CRITICAL"
+          ignore-unfixed: true
+          exit-code: "1"
+          format: "sarif"
+          output: "trivy-image-results.sarif"
+
+      - name: Upload Trivy SARIF report to GitHub Security
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: "trivy-image-results.sarif"
+
+      # 3. Generate CycloneDX & SPDX SBOMs for compliance / zero-day triage
+      - name: Generate CycloneDX & SPDX SBOMs
+        run: |
+          IMAGE_REF="${{ secrets.ACR_LOGIN_SERVER }}/${{ env.IMAGE_NAME }}@${{ steps.build-push.outputs.digest }}"
+          trivy image --format cyclonedx --output sbom.cdx.json "$IMAGE_REF"
+          trivy image --format spdx-json --output sbom.spdx.json "$IMAGE_REF"
+
+      - name: Upload SBOM artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: sboms-${{ github.sha }}
+          path: |
+            sbom.cdx.json
+            sbom.spdx.json
+          retention-days: 90
+
+      # 4. Keyless Cosign signing (Fulcio short-lived cert + Rekor transparency log)
+      - name: Install Sigstore Cosign
+        uses: sigstore/cosign-installer@v3
+
+      - name: Sign image digest keylessly
+        env:
+          DIGEST: ${{ steps.build-push.outputs.digest }}
+        run: |
+          cosign sign --yes "${{ secrets.ACR_LOGIN_SERVER }}/${{ env.IMAGE_NAME }}@${DIGEST}"
+
+  verify-aks-context:
+    name: Connect to AKS (OIDC + kubelogin)
+    needs: build-scan-sign
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Azure Login (OIDC)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Set AKS cluster context
+        uses: azure/aks-set-context@v4
+        with:
+          resource-group: ${{ secrets.AKS_RESOURCE_GROUP }}
+          cluster-name: ${{ secrets.AKS_CLUSTER_NAME }}
+          use-kubelogin: "true"
+
+      - name: Verify rollout readiness (replace with GitOps PR bump in prod)
+        run: |
+          kubectl get nodes -o wide
+          echo "Verified image digest ready for GitOps promotion: ${{ needs.build-scan-sign.outputs.image_digest }}"

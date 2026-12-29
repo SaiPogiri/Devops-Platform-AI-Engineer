@@ -1,0 +1,47 @@
+# Needs Hands-On Validation: Test with `kyverno test` or a local kind cluster (Lab 05).
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: disallow-latest-tag-and-root
+  annotations:
+    policies.kyverno.io/title: Disallow Latest Tag and Root Execution
+    policies.kyverno.io/category: Best Practices
+    policies.kyverno.io/severity: high
+spec:
+  # Safe rollout: switch to Enforce only after clearing Audit PolicyReport violations.
+  validationFailureAction: Audit
+  background: true
+  rules:
+    - name: require-pinned-image-tag
+      match:
+        any:
+          - resources:
+              kinds: ["Pod"]
+      exclude:
+        any:
+          - resources:
+              namespaces: ["kube-system", "kyverno"]
+      validate:
+        message: "Container images must use an immutable version tag or @sha256 digest (never ':latest')."
+        pattern:
+          spec:
+            containers:
+              - image: "!*:latest"
+    - name: require-non-root
+      match:
+        any:
+          - resources:
+              kinds: ["Pod"]
+      exclude:
+        any:
+          - resources:
+              namespaces: ["kube-system", "kyverno"]
+      validate:
+        message: "Containers must explicitly set runAsNonRoot: true."
+        pattern:
+          spec:
+            =(securityContext):
+              =(runAsNonRoot): true
+            containers:
+              - =(securityContext):
+                  =(runAsNonRoot): true

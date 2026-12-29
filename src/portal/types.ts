@@ -20,6 +20,46 @@ export interface DocHeading {
   id: string;
 }
 
+export type QualityStatus =
+  | 'Complete'
+  | 'Partial'
+  | 'Planned'
+  | 'Needs Review'
+  | 'Needs Hands-On Validation';
+
+export interface QualitySignals {
+  wordCount: number;
+  lineCount: number;
+  codeBlocks: number;
+  mermaidDiagrams: number;
+  urlCount: number;
+  headingCount: number;
+  hasExerciseOrLab: boolean;
+  hasTroubleshootingOrMistakes: boolean;
+  hasReferences: boolean;
+  verifyCount: number;
+  flagsHandsOnValidation: boolean;
+  declaredMinutes: number | null;
+}
+
+export interface QualitySummary {
+  Complete: number;
+  Partial: number;
+  Planned: number;
+  'Needs Review': number;
+  'Needs Hands-On Validation': number;
+}
+
+export interface ConfigFileEntry {
+  path: string;
+  moduleId: string;
+  moduleName: string;
+  language: string;
+  lineCount: number;
+  sizeBytes: number;
+  qualityStatus: 'Needs Hands-On Validation';
+}
+
 export interface DocEntry {
   id: string;
   title: string;
@@ -31,6 +71,9 @@ export interface DocEntry {
   level?: LearningLevel;
   docType: DocType;
   difficulty: Difficulty;
+  qualityStatus: QualityStatus;
+  qualityReason: string;
+  qualitySignals: QualitySignals;
   wordCount: number;
   estMinutes: number;
   headings: DocHeading[];
@@ -49,18 +92,29 @@ export interface ModuleEntry {
   difficulty: Difficulty;
   description: string;
   docCount: number;
+  configCount: number;
   estMinutes: number;
   status: 'available' | 'planned';
+  qualityStatus: QualityStatus;
+  statusCounts: QualitySummary;
   docIds: string[];
 }
 
 export interface ContentManifest {
+  schemaVersion: string;
   generatedAt: string;
+  sourceOfTruth: string;
   totalDocs: number;
+  totalConfigFiles: number;
+  totalSimulatorQuestions: number;
+  totalQuizQuestions: number;
   availableModules: number;
   totalModules: number;
+  qualitySummary: QualitySummary;
+  moduleQualitySummary: QualitySummary;
   modules: ModuleEntry[];
   docs: DocEntry[];
+  configFiles: ConfigFileEntry[];
 }
 
 export interface SearchEntry {
@@ -122,6 +176,8 @@ export type PortalRoute =
   | 'interview'
   | 'system-design'
   | 'troubleshooting'
+  | 'policy'
+  | 'scenarios'
   | 'resources'
   | 'progress'
   | 'settings'

@@ -40,19 +40,19 @@ export function SettingsView({
 
   return (
     <div className="max-w-3xl space-y-8">
-      <div className="border-b border-slate-200 dark:border-slate-800 pb-6">
-        <p className="text-xs font-medium text-sky-600 dark:text-sky-400">Settings</p>
+      <div className="border-b border-slate-900/10 dark:border-white/[0.08] pb-6">
+        <p className="text-xs font-medium text-teal-600 dark:text-teal-400">Settings</p>
         <h1 className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
           Preferences, backup &amp; offline app
         </h1>
       </div>
 
       {/* Appearance */}
-      <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-6 space-y-4">
+      <section className="rounded-xl glass-panel p-6 space-y-4">
         <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-white">
           Appearance &amp; daily study goal
         </h2>
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-900/10 dark:border-white/[0.08] pb-4">
           <div>
             <p className="text-sm font-medium text-slate-900 dark:text-white">Color theme</p>
             <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -71,7 +71,7 @@ export function SettingsView({
               </>
             ) : (
               <>
-                <Moon className="h-4 w-4 text-sky-600" aria-hidden="true" />
+                <Moon className="h-4 w-4 text-teal-600" aria-hidden="true" />
                 Switch to Dark
               </>
             )}
@@ -101,7 +101,7 @@ export function SettingsView({
       </section>
 
       {/* PWA */}
-      <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-6 space-y-3">
+      <section className="rounded-xl glass-panel p-6 space-y-3">
         <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-white">
           Install as an app (PWA)
         </h2>
@@ -115,7 +115,7 @@ export function SettingsView({
       </section>
 
       {/* Backup / Restore */}
-      <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-6 space-y-4">
+      <section className="rounded-xl glass-panel p-6 space-y-4">
         <div>
           <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-white">
             Local progress backup &amp; restore
@@ -135,7 +135,7 @@ export function SettingsView({
               exportProgressJson(progress);
               setStatusMessage('Exported progress backup JSON.');
             }}
-            className="inline-flex items-center gap-2 rounded-lg bg-sky-600 px-4 py-2 text-xs font-medium text-white hover:bg-sky-500"
+            className="inline-flex items-center gap-2 rounded-lg glass-btn-primary px-4 py-2 text-xs font-medium "
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             Export JSON
@@ -159,10 +159,10 @@ export function SettingsView({
         </div>
 
         {statusMessage && (
-          <p className="text-xs font-medium text-sky-600 dark:text-sky-400">{statusMessage}</p>
+          <p className="text-xs font-medium text-teal-600 dark:text-teal-400">{statusMessage}</p>
         )}
 
-        <div className="border-t border-slate-200 dark:border-slate-800 pt-4">
+        <div className="border-t border-slate-900/10 dark:border-white/[0.08] pt-4">
           {!confirmReset ? (
             <button
               type="button"

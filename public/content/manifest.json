@@ -1,8 +1,27 @@
 {
-  "generatedAt": "2026-12-29T09:30:06.530Z",
-  "totalDocs": 61,
-  "availableModules": 28,
-  "totalModules": 28,
+  "schemaVersion": "2.0.0",
+  "generatedAt": "2026-12-29T09:54:47.632Z",
+  "sourceOfTruth": "scripts/generate-content-index.mjs",
+  "totalDocs": 80,
+  "totalConfigFiles": 21,
+  "totalSimulatorQuestions": 16,
+  "totalQuizQuestions": 22,
+  "availableModules": 31,
+  "totalModules": 31,
+  "qualitySummary": {
+    "Complete": 18,
+    "Partial": 43,
+    "Planned": 0,
+    "Needs Review": 6,
+    "Needs Hands-On Validation": 13
+  },
+  "moduleQualitySummary": {
+    "Complete": 2,
+    "Partial": 20,
+    "Planned": 0,
+    "Needs Review": 2,
+    "Needs Hands-On Validation": 7
+  },
   "modules": [
     {
       "id": "level-0-it-fundamentals",
@@ -12,8 +31,17 @@
       "difficulty": "Beginner",
       "description": "Zero-background introduction to hardware, OS, servers, APIs, databases, virtual machines, cloud computing, and SDLC.",
       "docCount": 3,
+      "configCount": 0,
       "estMinutes": 6,
       "status": "available",
+      "qualityStatus": "Partial",
+      "statusCounts": {
+        "Complete": 0,
+        "Partial": 3,
+        "Planned": 0,
+        "Needs Review": 0,
+        "Needs Hands-On Validation": 0
+      },
       "docIds": [
         "level-0-it-fundamentals__01-computers-os-and-apps",
         "level-0-it-fundamentals__02-servers-internet-apis-databases",
@@ -28,8 +56,17 @@
       "difficulty": "Beginner",
       "description": "Git & GitHub, DNS, HTTP/HTTPS, TCP/IP, SSH, JSON, YAML, and SQL fundamentals.",
       "docCount": 3,
-      "estMinutes": 6,
+      "configCount": 0,
+      "estMinutes": 4,
       "status": "available",
+      "qualityStatus": "Partial",
+      "statusCounts": {
+        "Complete": 0,
+        "Partial": 3,
+        "Planned": 0,
+        "Needs Review": 0,
+        "Needs Hands-On Validation": 0
+      },
       "docIds": [
         "level-1-foundations__01-git-and-github-from-zero",
         "level-1-foundations__02-networking-dns-http-tcp-ssh",
@@ -44,8 +81,17 @@
       "difficulty": "Beginner",
       "description": "Audit, resume mapping, skills gap analysis, 7-phase roadmap, strategy, priority matrix, and global market overview.",
       "docCount": 8,
-      "estMinutes": 23,
+      "configCount": 0,
+      "estMinutes": 22,
       "status": "available",
+      "qualityStatus": "Needs Review",
+      "statusCounts": {
+        "Complete": 0,
+        "Partial": 4,
+        "Planned": 0,
+        "Needs Review": 4,
+        "Needs Hands-On Validation": 0
+      },
       "docIds": [
         "00-start-here__Global-Job-Market-Skills",
         "00-start-here__Interview-Preparation-Strategy",
@@ -65,8 +111,17 @@
       "difficulty": "Intermediate",
       "description": "Linux internals, systemd, performance troubleshooting, Bash, Windows Server, and PowerShell.",
       "docCount": 1,
-      "estMinutes": 2,
+      "configCount": 0,
+      "estMinutes": 1,
       "status": "available",
+      "qualityStatus": "Partial",
+      "statusCounts": {
+        "Complete": 0,
+        "Partial": 1,
+        "Planned": 0,
+        "Needs Review": 0,
+        "Needs Hands-On Validation": 0
+      },
       "docIds": [
         "01-linux-and-os__README"
       ]
@@ -79,8 +134,17 @@
       "difficulty": "Intermediate",
       "description": "TCP/IP, DNS, TLS, CIDR, Azure networking, Application Gateway, WAF, packet analysis, and Kubernetes networking.",
       "docCount": 1,
+      "configCount": 0,
       "estMinutes": 2,
       "status": "available",
+      "qualityStatus": "Partial",
+      "statusCounts": {
+        "Complete": 0,
+        "Partial": 1,
+        "Planned": 0,
+        "Needs Review": 0,
+        "Needs Hands-On Validation": 0
+      },
       "docIds": [
         "02-networking__README"
       ]
@@ -93,8 +157,17 @@
       "difficulty": "Senior",
       "description": "Fundamentals to architect level: Landing Zones, Well-Architected Framework, Private Link, DR, and Cost Management.",
       "docCount": 1,
+      "configCount": 0,
       "estMinutes": 2,
       "status": "available",
+      "qualityStatus": "Partial",
+      "statusCounts": {
+        "Complete": 0,
+        "Partial": 1,
+        "Planned": 0,
+        "Needs Review": 0,
+        "Needs Hands-On Validation": 0
+      },
       "docIds": [
         "03-azure-cloud__README"
       ]
@@ -107,8 +180,17 @@
       "difficulty": "Senior",
       "description": "Docker from zero to production, Kubernetes internals, AKS architecture, Workload Identity, Gateway API, and troubleshooting.",
       "docCount": 3,
-      "estMinutes": 7,
+      "configCount": 1,
+      "estMinutes": 6,
       "status": "available",
+      "qualityStatus": "Needs Hands-On Validation",
+      "statusCounts": {
+        "Complete": 0,
+        "Partial": 2,
+        "Planned": 0,
+        "Needs Review": 0,
+        "Needs Hands-On Validation": 1
+      },
       "docIds": [
         "04-kubernetes-and-containers__README",
         "04-kubernetes-and-containers__aks-production-troubleshooting",
@@ -121,10 +203,19 @@
       "name": "Infrastructure as Code",
       "category": "Terraform",
       "difficulty": "Senior",
-      "description": "Terraform state, locking, modules, AKS production pack, drift detection, ARM Templates, and Azure Bicep.",
+      "description": "Terraform state, locking, modules, AKS production pack, drift detection, ARM Templates, Azure Bicep, and Ansible.",
       "docCount": 2,
-      "estMinutes": 4,
+      "configCount": 7,
+      "estMinutes": 2,
       "status": "available",
+      "qualityStatus": "Needs Hands-On Validation",
+      "statusCounts": {
+        "Complete": 0,
+        "Partial": 1,
+        "Planned": 0,
+        "Needs Review": 0,
+        "Needs Hands-On Validation": 1
+      },
       "docIds": [
         "05-infrastructure-as-code__README",
         "05-infrastructure-as-code__ansible-fundamentals"
@@ -136,10 +227,19 @@
       "name": "CI/CD Engineering",
       "category": "CI/CD",
       "difficulty": "Intermediate",
-      "description": "Jenkins declarative pipelines, Shared Libraries, GitHub Actions, Azure DevOps, and supply chain scanning.",
+      "description": "Jenkins declarative pipelines, Shared Libraries, GitHub Actions, Azure DevOps, GitLab CI, and supply chain scanning.",
       "docCount": 2,
-      "estMinutes": 4,
+      "configCount": 2,
+      "estMinutes": 3,
       "status": "available",
+      "qualityStatus": "Partial",
+      "statusCounts": {
+        "Complete": 0,
+        "Partial": 2,
+        "Planned": 0,
+        "Needs Review": 0,
+        "Needs Hands-On Validation": 0
+      },
       "docIds": [
         "06-cicd-engineering__README",
         "06-cicd-engineering__azure-devops-and-gitlab-ci"
@@ -153,8 +253,17 @@
       "difficulty": "Senior",
       "description": "Pull-based GitOps, Argo CD architecture, AppProjects, ApplicationSets, drift, rollbacks, Helm, and Kustomize.",
       "docCount": 1,
-      "estMinutes": 2,
+      "configCount": 1,
+      "estMinutes": 1,
       "status": "available",
+      "qualityStatus": "Needs Hands-On Validation",
+      "statusCounts": {
+        "Complete": 0,
+        "Partial": 0,
+        "Planned": 0,
+        "Needs Review": 0,
+        "Needs Hands-On Validation": 1
+      },
       "docIds": [
         "07-gitops-and-argocd__README"
       ]
@@ -167,8 +276,17 @@
       "difficulty": "Senior",
       "description": "SAST, DAST, SCA, Trivy, SBOM, Sigstore Cosign, Kyverno, Defender for Containers, and HIPAA safeguards.",
       "docCount": 2,
-      "estMinutes": 8,
+      "configCount": 2,
+      "estMinutes": 7,
       "status": "available",
+      "qualityStatus": "Needs Hands-On Validation",
+      "statusCounts": {
+        "Complete": 0,
+        "Partial": 1,
+        "Planned": 0,
+        "Needs Review": 0,
+        "Needs Hands-On Validation": 1
+      },
       "docIds": [
         "08-devsecops-and-security__README",
         "08-devsecops-and-security__defender-for-containers-and-runtime"
@@ -182,8 +300,17 @@
       "difficulty": "Senior",
       "description": "Microsoft Entra ID, Active Directory, Keycloak/RHBK 26, OAuth2/OIDC/PKCE, JWT, and Workload Identity.",
       "docCount": 1,
+      "configCount": 0,
       "estMinutes": 2,
       "status": "available",
+      "qualityStatus": "Partial",
+      "statusCounts": {
+        "Complete": 0,
+        "Partial": 1,
+        "Planned": 0,
+        "Needs Review": 0,
+        "Needs Hands-On Validation": 0
+      },
       "docIds": [
         "09-identity-and-access-management__README"
       ]
@@ -196,8 +323,17 @@
       "difficulty": "Senior",
       "description": "Azure APIM AI Gateway XML policies, JWT validation, semantic caching, Kafka/KRaft, Redis, and Java 8 to 21.",
       "docCount": 1,
+      "configCount": 1,
       "estMinutes": 4,
       "status": "available",
+      "qualityStatus": "Needs Hands-On Validation",
+      "statusCounts": {
+        "Complete": 0,
+        "Partial": 0,
+        "Planned": 0,
+        "Needs Review": 0,
+        "Needs Hands-On Validation": 1
+      },
       "docIds": [
         "10-api-management-and-microservices__README"
       ]
@@ -210,8 +346,17 @@
       "difficulty": "Senior",
       "description": "SLIs/SLOs, error budgets, burn-rate alerts, OpenTelemetry, Prometheus, Grafana, Azure Monitor, and postmortems.",
       "docCount": 1,
-      "estMinutes": 2,
+      "configCount": 0,
+      "estMinutes": 1,
       "status": "available",
+      "qualityStatus": "Partial",
+      "statusCounts": {
+        "Complete": 0,
+        "Partial": 1,
+        "Planned": 0,
+        "Needs Review": 0,
+        "Needs Hands-On Validation": 0
+      },
       "docIds": [
         "11-sre-and-observability__README"
       ]
@@ -224,8 +369,17 @@
       "difficulty": "Intermediate",
       "description": "Python, Bash, PowerShell, Groovy, REST API automation, JSON/YAML parsing, and interview coding tasks.",
       "docCount": 1,
-      "estMinutes": 2,
+      "configCount": 3,
+      "estMinutes": 1,
       "status": "available",
+      "qualityStatus": "Partial",
+      "statusCounts": {
+        "Complete": 0,
+        "Partial": 1,
+        "Planned": 0,
+        "Needs Review": 0,
+        "Needs Hands-On Validation": 0
+      },
       "docIds": [
         "12-programming-and-automation__README"
       ]
@@ -238,8 +392,17 @@
       "difficulty": "Architect",
       "description": "LLMs, RAG, agents, MCP, GPU AKS, Azure AI Foundry vs Bedrock vs Vertex AI, MLflow, and LLMOps.",
       "docCount": 1,
+      "configCount": 0,
       "estMinutes": 2,
       "status": "available",
+      "qualityStatus": "Partial",
+      "statusCounts": {
+        "Complete": 0,
+        "Partial": 1,
+        "Planned": 0,
+        "Needs Review": 0,
+        "Needs Hands-On Validation": 0
+      },
       "docIds": [
         "13-ai-platform-genai-mlops__README"
       ]
@@ -252,8 +415,17 @@
       "difficulty": "Senior",
       "description": "AWS & GCP core services, AKS vs EKS vs GKE, and Terraform multi-cloud portability.",
       "docCount": 1,
+      "configCount": 0,
       "estMinutes": 2,
       "status": "available",
+      "qualityStatus": "Partial",
+      "statusCounts": {
+        "Complete": 0,
+        "Partial": 1,
+        "Planned": 0,
+        "Needs Review": 0,
+        "Needs Hands-On Validation": 0
+      },
       "docIds": [
         "14-aws-and-gcp-platforms__README"
       ]
@@ -266,8 +438,17 @@
       "difficulty": "Architect",
       "description": "HIPAA AI Platform on Azure, production AKS platform, multi-region DR, zero-trust cloud, and Kafka blueprints.",
       "docCount": 2,
+      "configCount": 0,
       "estMinutes": 4,
       "status": "available",
+      "qualityStatus": "Partial",
+      "statusCounts": {
+        "Complete": 0,
+        "Partial": 2,
+        "Planned": 0,
+        "Needs Review": 0,
+        "Needs Hands-On Validation": 0
+      },
       "docIds": [
         "15-system-design-and-architecture__README",
         "15-system-design-and-architecture__hipaa-ai-platform-azure"
@@ -281,10 +462,96 @@
       "difficulty": "Senior",
       "description": "Real-world incident playbooks with symptoms, investigation sequences, exact commands, and prevention.",
       "docCount": 1,
+      "configCount": 0,
       "estMinutes": 5,
       "status": "available",
+      "qualityStatus": "Partial",
+      "statusCounts": {
+        "Complete": 0,
+        "Partial": 1,
+        "Planned": 0,
+        "Needs Review": 0,
+        "Needs Hands-On Validation": 0
+      },
       "docIds": [
         "16-production-troubleshooting__README"
+      ]
+    },
+    {
+      "id": "22-production-troubleshooting-university",
+      "level": "L4",
+      "name": "Production Troubleshooting University",
+      "category": "Production Troubleshooting",
+      "difficulty": "Senior",
+      "description": "Complete 11-part failure playbooks across Linux, Windows, Networking, Docker, Kubernetes/AKS/EKS/GKE, Terraform, CI/CD, GitOps, DB/Redis/Kafka, IAM, and Observability.",
+      "docCount": 5,
+      "configCount": 0,
+      "estMinutes": 30,
+      "status": "available",
+      "qualityStatus": "Partial",
+      "statusCounts": {
+        "Complete": 2,
+        "Partial": 3,
+        "Planned": 0,
+        "Needs Review": 0,
+        "Needs Hands-On Validation": 0
+      },
+      "docIds": [
+        "22-production-troubleshooting-university__01-linux-windows-and-networking-failures",
+        "22-production-troubleshooting-university__02-docker-and-container-runtimes",
+        "22-production-troubleshooting-university__03-kubernetes-and-managed-clusters",
+        "22-production-troubleshooting-university__04-terraform-cicd-and-gitops-failures",
+        "22-production-troubleshooting-university__05-data-messaging-iam-and-observability"
+      ]
+    },
+    {
+      "id": "23-policy-and-governance-university",
+      "level": "L4",
+      "name": "Policy & Governance University",
+      "category": "Policy & Governance",
+      "difficulty": "Senior",
+      "description": "All 17 governance domains: PSS/PSA, quotas, RBAC, NetworkPolicy, Admission/CEL, OPA/Gatekeeper, Kyverno, Azure Policy, AWS SCP, GCP Org Policy, IaC policy, signing, secrets, CI/CD gates, reporting, and safe rollout.",
+      "docCount": 4,
+      "configCount": 4,
+      "estMinutes": 18,
+      "status": "available",
+      "qualityStatus": "Needs Hands-On Validation",
+      "statusCounts": {
+        "Complete": 0,
+        "Partial": 1,
+        "Planned": 0,
+        "Needs Review": 0,
+        "Needs Hands-On Validation": 3
+      },
+      "docIds": [
+        "23-policy-and-governance-university__01-governance-model-and-kubernetes-native-controls",
+        "23-policy-and-governance-university__02-admission-opa-gatekeeper-and-kyverno",
+        "23-policy-and-governance-university__03-cloud-and-iac-policy-as-code",
+        "23-policy-and-governance-university__04-supply-chain-secrets-cicd-and-rollout"
+      ]
+    },
+    {
+      "id": "24-production-engineering-scenarios",
+      "level": "L5",
+      "name": "Production Engineering Scenarios",
+      "category": "Incident Scenarios",
+      "difficulty": "Architect",
+      "description": "12 end-to-end production war-room scenarios covering investigation, decisions, mitigation, recovery, and prevention.",
+      "docCount": 2,
+      "configCount": 0,
+      "estMinutes": 16,
+      "status": "available",
+      "qualityStatus": "Partial",
+      "statusCounts": {
+        "Complete": 0,
+        "Partial": 2,
+        "Planned": 0,
+        "Needs Review": 0,
+        "Needs Hands-On Validation": 0
+      },
+      "docIds": [
+        "24-production-engineering-scenarios__01-k8s-and-platform-incidents",
+        "24-production-engineering-scenarios__02-iac-security-data-and-gitops-incidents"
       ]
     },
     {
@@ -295,8 +562,17 @@
       "difficulty": "Senior",
       "description": "60s War Story flashcards, sanitized architecture, migrations, HIPAA security, AI platform, and leadership.",
       "docCount": 2,
+      "configCount": 0,
       "estMinutes": 10,
       "status": "available",
+      "qualityStatus": "Needs Review",
+      "statusCounts": {
+        "Complete": 0,
+        "Partial": 0,
+        "Planned": 0,
+        "Needs Review": 2,
+        "Needs Hands-On Validation": 0
+      },
       "docIds": [
         "17-wipro-project-deep-dive__README",
         "17-wipro-project-deep-dive__war-story-flashcards"
@@ -310,8 +586,17 @@
       "difficulty": "Intermediate",
       "description": "Spotin, Vochr, and AquaV deep dives honestly framed around architecture guidance, CI/CD, security, and testing.",
       "docCount": 3,
+      "configCount": 0,
       "estMinutes": 6,
       "status": "available",
+      "qualityStatus": "Partial",
+      "statusCounts": {
+        "Complete": 0,
+        "Partial": 3,
+        "Planned": 0,
+        "Needs Review": 0,
+        "Needs Hands-On Validation": 0
+      },
       "docIds": [
         "18-personal-projects__aquav__README",
         "18-personal-projects__spotin__README",
@@ -326,8 +611,17 @@
       "difficulty": "Senior",
       "description": "Standalone Markdown question banks from Fresher to Architect (interactive simulator already live).",
       "docCount": 1,
+      "configCount": 0,
       "estMinutes": 2,
       "status": "available",
+      "qualityStatus": "Partial",
+      "statusCounts": {
+        "Complete": 0,
+        "Partial": 1,
+        "Planned": 0,
+        "Needs Review": 0,
+        "Needs Hands-On Validation": 0
+      },
       "docIds": [
         "19-interview-question-bank__README"
       ]
@@ -338,10 +632,19 @@
       "name": "Global Interview Preparation",
       "category": "Global Careers",
       "difficulty": "Intermediate",
-      "description": "Hiring patterns across 13+ countries and official visa portals.",
+      "description": "Hiring patterns across 13 countries and official visa portals.",
       "docCount": 1,
-      "estMinutes": 2,
+      "configCount": 0,
+      "estMinutes": 1,
       "status": "available",
+      "qualityStatus": "Partial",
+      "statusCounts": {
+        "Complete": 0,
+        "Partial": 1,
+        "Planned": 0,
+        "Needs Review": 0,
+        "Needs Hands-On Validation": 0
+      },
       "docIds": [
         "20-global-interview-preparation__README"
       ]
@@ -354,8 +657,17 @@
       "difficulty": "Architect",
       "description": "Certifications, Backstage, Crossplane, eBPF/Cilium, Istio, Kyverno, and FinOps.",
       "docCount": 1,
-      "estMinutes": 2,
+      "configCount": 0,
+      "estMinutes": 1,
       "status": "available",
+      "qualityStatus": "Partial",
+      "statusCounts": {
+        "Complete": 0,
+        "Partial": 1,
+        "Planned": 0,
+        "Needs Review": 0,
+        "Needs Hands-On Validation": 0
+      },
       "docIds": [
         "21-career-growth-and-future-tech__README"
       ]
@@ -367,13 +679,26 @@
       "category": "Practical Labs",
       "difficulty": "Intermediate",
       "description": "Reproducible local-first and guarded cloud labs with cost warnings, validation, and cleanup steps.",
-      "docCount": 3,
-      "estMinutes": 6,
+      "docCount": 7,
+      "configCount": 0,
+      "estMinutes": 7,
       "status": "available",
+      "qualityStatus": "Needs Hands-On Validation",
+      "statusCounts": {
+        "Complete": 0,
+        "Partial": 2,
+        "Planned": 0,
+        "Needs Review": 0,
+        "Needs Hands-On Validation": 5
+      },
       "docIds": [
         "labs__01-aks-local-troubleshooting-lab",
         "labs__02-terraform-azure-aks-module-lab",
-        "labs__03-otel-prometheus-grafana-local-lab"
+        "labs__03-otel-prometheus-grafana-local-lab",
+        "labs__04-k8s-failure-injection-and-debug-lab",
+        "labs__05-kyverno-and-opa-policy-lab",
+        "labs__06-local-terraform-opa-policy-lab",
+        "labs__07-docker-postgres-redis-troubleshooting-lab"
       ]
     },
     {
@@ -384,8 +709,17 @@
       "difficulty": "Intermediate",
       "description": "High-signal kubectl, Azure CLI, Terraform, Argo CD, Linux perf, TLS, Docker, Redis, and Kafka references.",
       "docCount": 1,
-      "estMinutes": 2,
+      "configCount": 0,
+      "estMinutes": 1,
       "status": "available",
+      "qualityStatus": "Complete",
+      "statusCounts": {
+        "Complete": 1,
+        "Partial": 0,
+        "Planned": 0,
+        "Needs Review": 0,
+        "Needs Hands-On Validation": 0
+      },
       "docIds": [
         "cheat-sheets__README"
       ]
@@ -398,8 +732,17 @@
       "difficulty": "Beginner",
       "description": "Plain-English definitions of core DevOps, Cloud, Security, SRE, and AI Platform acronyms.",
       "docCount": 1,
+      "configCount": 0,
       "estMinutes": 2,
       "status": "available",
+      "qualityStatus": "Complete",
+      "statusCounts": {
+        "Complete": 1,
+        "Partial": 0,
+        "Planned": 0,
+        "Needs Review": 0,
+        "Needs Hands-On Validation": 0
+      },
       "docIds": [
         "glossary__README"
       ]
@@ -410,12 +753,23 @@
       "name": "Audit, Licenses & Provenance",
       "category": "Governance",
       "difficulty": "Beginner",
-      "description": "Audit report, honest content status, open-source licenses, provenance log, and 20-part quality standard.",
-      "docCount": 12,
-      "estMinutes": 29,
+      "description": "Audit reports, authoritative status tracker, open-source licenses, provenance log, and 20-part quality standard.",
+      "docCount": 16,
+      "configCount": 0,
+      "estMinutes": 43,
       "status": "available",
+      "qualityStatus": "Partial",
+      "statusCounts": {
+        "Complete": 14,
+        "Partial": 2,
+        "Planned": 0,
+        "Needs Review": 0,
+        "Needs Hands-On Validation": 0
+      },
       "docIds": [
+        "README",
         "00-REPOSITORY-AUDIT",
+        "AUDIT-REPORT",
         "CURRENT-STATE-AUDIT",
         "UI-UX-REDESIGN-PLAN",
         "CONTENT-GAP-ANALYSIS",
@@ -424,6 +778,8 @@
         "THIRD-PARTY-LICENSES",
         "CONTENT-PROVENANCE",
         "CONTENT-STATUS",
+        "FEATURE-STATUS",
+        "DEPLOYMENT-GUIDE",
         "SOURCE-INDEX",
         "QUALITY-STANDARD",
         "interview-preparation__README"
@@ -431,6 +787,53 @@
     }
   ],
   "docs": [
+    {
+      "id": "README",
+      "title": "Devops-Platform-AI-Engineer",
+      "path": "README.md",
+      "file": "content/files/README.md",
+      "moduleId": "governance",
+      "moduleName": "Audit, Licenses & Provenance",
+      "category": "Governance",
+      "level": "L0",
+      "docType": "governance",
+      "difficulty": "Beginner",
+      "qualityStatus": "Partial",
+      "qualityReason": "Brief root summary (76 words).",
+      "qualitySignals": {
+        "wordCount": 76,
+        "lineCount": 18,
+        "codeBlocks": 1,
+        "mermaidDiagrams": 0,
+        "urlCount": 0,
+        "headingCount": 2,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": false,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
+      "wordCount": 76,
+      "estMinutes": 1,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Start Here",
+          "id": "start-here"
+        },
+        {
+          "level": 2,
+          "text": "Running Locally",
+          "id": "running-locally"
+        }
+      ],
+      "urls": [],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Devops-Platform-AI-Engineer Personal DevOps, Cloud, DevSecOps & AI Platform Engineering portfolio and structured interview preparation knowledge base for Pogiri Sai Venkata Narasimha Rao . Start Here - Repository Audit: …"
+    },
     {
       "id": "00-REPOSITORY-AUDIT",
       "title": "00 — Repository Audit Report",
@@ -442,6 +845,22 @@
       "level": "L0",
       "docType": "governance",
       "difficulty": "Beginner",
+      "qualityStatus": "Complete",
+      "qualityReason": "Governance document (819 words, 7 sections).",
+      "qualitySignals": {
+        "wordCount": 819,
+        "lineCount": 156,
+        "codeBlocks": 2,
+        "mermaidDiagrams": 0,
+        "urlCount": 0,
+        "headingCount": 7,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 1,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
       "wordCount": 819,
       "estMinutes": 4,
       "headings": [
@@ -488,6 +907,95 @@
       "summary": "00 — Repository Audit Report Audit Date: 2026-12-29 Repository: SaiPogiri/Devops-Platform-AI-Engineer Owner: Pogiri Sai Venkata Narasimha Rao — Senior DevOps Engineer DevSecOps Azure Cloud & AI Platform Engineer Primary …"
     },
     {
+      "id": "AUDIT-REPORT",
+      "title": "Complete Consistency & Functionality Audit Report",
+      "path": "AUDIT-REPORT.md",
+      "file": "content/files/AUDIT-REPORT.md",
+      "moduleId": "governance",
+      "moduleName": "Audit, Licenses & Provenance",
+      "category": "Governance",
+      "level": "L0",
+      "docType": "governance",
+      "difficulty": "Beginner",
+      "qualityStatus": "Complete",
+      "qualityReason": "Governance document (1951 words, 10 sections).",
+      "qualitySignals": {
+        "wordCount": 1951,
+        "lineCount": 134,
+        "codeBlocks": 0,
+        "mermaidDiagrams": 0,
+        "urlCount": 1,
+        "headingCount": 10,
+        "hasExerciseOrLab": true,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 2,
+        "flagsHandsOnValidation": true,
+        "declaredMinutes": 14
+      },
+      "wordCount": 1951,
+      "estMinutes": 9,
+      "headings": [
+        {
+          "level": 2,
+          "text": "1. Executive Summary of Contradictions Found",
+          "id": "1-executive-summary-of-contradictions-found"
+        },
+        {
+          "level": 2,
+          "text": "2. Reconciled Curriculum Status (Single Source of Truth)",
+          "id": "2-reconciled-curriculum-status-single-source-of-truth"
+        },
+        {
+          "level": 2,
+          "text": "3. Verified Working Features (Evidence-Backed)",
+          "id": "3-verified-working-features-evidence-backed"
+        },
+        {
+          "level": 2,
+          "text": "4. Broken, Incomplete, or Unwired Features",
+          "id": "4-broken-incomplete-or-unwired-features"
+        },
+        {
+          "level": 2,
+          "text": "5. Beginner Learning Path Audit (Does It Genuinely Start From Zero?)",
+          "id": "5-beginner-learning-path-audit-does-it-genuinely-start-from-zero"
+        },
+        {
+          "level": 2,
+          "text": "6. Prioritized Implementation Plan (Next Phase — After User Approval)",
+          "id": "6-prioritized-implementation-plan-next-phase-after-user-approval"
+        },
+        {
+          "level": 3,
+          "text": "Priority 1 — Functional & Data-Integrity Fixes (No Redesign)",
+          "id": "priority-1-functional-data-integrity-fixes-no-redesign"
+        },
+        {
+          "level": 3,
+          "text": "Priority 2 — Content Quality Depth (Upgrade Partial → Complete)",
+          "id": "priority-2-content-quality-depth-upgrade-partial-complete"
+        },
+        {
+          "level": 3,
+          "text": "Priority 3 — Hands-On Validation & Personal Verification",
+          "id": "priority-3-hands-on-validation-personal-verification"
+        },
+        {
+          "level": 3,
+          "text": "Priority 4 — PWA, Branding & Cleanup",
+          "id": "priority-4-pwa-branding-cleanup"
+        }
+      ],
+      "urls": [
+        "https://example.com"
+      ],
+      "needsVerification": true,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Complete Consistency & Functionality Audit Report Audit Date: 2026-12-29 Repository: SaiPogiri/Devops-Platform-AI-Engineer Authoritative Manifest: curriculum-manifest.json / public/content/manifest.json (Schema 2.0.0, ge…"
+    },
+    {
       "id": "CURRENT-STATE-AUDIT",
       "title": "Current State Audit — DevOps, Cloud & Platform Engineering Learning University",
       "path": "CURRENT-STATE-AUDIT.md",
@@ -496,8 +1004,24 @@
       "moduleName": "Audit, Licenses & Provenance",
       "category": "Governance",
       "level": "L0",
-      "docType": "note",
+      "docType": "governance",
       "difficulty": "Beginner",
+      "qualityStatus": "Complete",
+      "qualityReason": "Governance document (392 words, 4 sections).",
+      "qualitySignals": {
+        "wordCount": 392,
+        "lineCount": 29,
+        "codeBlocks": 0,
+        "mermaidDiagrams": 0,
+        "urlCount": 0,
+        "headingCount": 4,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": false,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
       "wordCount": 392,
       "estMinutes": 2,
       "headings": [
@@ -537,8 +1061,24 @@
       "moduleName": "Audit, Licenses & Provenance",
       "category": "Governance",
       "level": "L0",
-      "docType": "note",
+      "docType": "governance",
       "difficulty": "Beginner",
+      "qualityStatus": "Complete",
+      "qualityReason": "Governance document (365 words, 3 sections).",
+      "qualitySignals": {
+        "wordCount": 365,
+        "lineCount": 25,
+        "codeBlocks": 0,
+        "mermaidDiagrams": 0,
+        "urlCount": 0,
+        "headingCount": 3,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
       "wordCount": 365,
       "estMinutes": 2,
       "headings": [
@@ -573,22 +1113,38 @@
       "moduleName": "Audit, Licenses & Provenance",
       "category": "Governance",
       "level": "L0",
-      "docType": "note",
+      "docType": "governance",
       "difficulty": "Beginner",
-      "wordCount": 240,
-      "estMinutes": 2,
+      "qualityStatus": "Complete",
+      "qualityReason": "Governance document (298 words, 1 sections).",
+      "qualitySignals": {
+        "wordCount": 298,
+        "lineCount": 18,
+        "codeBlocks": 0,
+        "mermaidDiagrams": 0,
+        "urlCount": 0,
+        "headingCount": 1,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 2,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
+      "wordCount": 298,
+      "estMinutes": 1,
       "headings": [
         {
           "level": 2,
-          "text": "Level-by-Level Coverage Audit",
-          "id": "level-by-level-coverage-audit"
+          "text": "Level-by-Level Depth Gaps",
+          "id": "level-by-level-depth-gaps"
         }
       ],
       "urls": [],
-      "needsVerification": false,
+      "needsVerification": true,
       "hasCostWarning": false,
       "isLocalFree": false,
-      "summary": "Content Gap Analysis — Beginner to Architect Curriculum Last updated: 2026-12-29 Level-by-Level Coverage Audit Level Target Learner Existing Coverage Gap / Remaining Phases :--- :--- :--- :--- Level 0 — Computer & IT Fun…"
+      "summary": "Content Gap Analysis — Beginner to Architect Curriculum Last reconciled: 2026-12-29 · Live counts derive strictly from CONTENT-STATUS.md and curriculum-manifest.json. Integrity Note: Having a README.md file in all 28 mod…"
     },
     {
       "id": "FINAL-ARCHITECTURE",
@@ -599,10 +1155,26 @@
       "moduleName": "Audit, Licenses & Provenance",
       "category": "Governance",
       "level": "L0",
-      "docType": "note",
+      "docType": "governance",
       "difficulty": "Beginner",
+      "qualityStatus": "Partial",
+      "qualityReason": "Brief root summary (161 words).",
+      "qualitySignals": {
+        "wordCount": 161,
+        "lineCount": 27,
+        "codeBlocks": 1,
+        "mermaidDiagrams": 1,
+        "urlCount": 0,
+        "headingCount": 3,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": false,
+        "hasReferences": true,
+        "verifyCount": 1,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
       "wordCount": 161,
-      "estMinutes": 2,
+      "estMinutes": 1,
       "headings": [
         {
           "level": 2,
@@ -635,10 +1207,26 @@
       "moduleName": "Audit, Licenses & Provenance",
       "category": "Governance",
       "level": "L0",
-      "docType": "note",
+      "docType": "governance",
       "difficulty": "Beginner",
+      "qualityStatus": "Complete",
+      "qualityReason": "Governance document (295 words, 1 sections).",
+      "qualitySignals": {
+        "wordCount": 295,
+        "lineCount": 26,
+        "codeBlocks": 0,
+        "mermaidDiagrams": 0,
+        "urlCount": 15,
+        "headingCount": 1,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": false,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
       "wordCount": 295,
-      "estMinutes": 2,
+      "estMinutes": 1,
       "headings": [
         {
           "level": 2,
@@ -677,10 +1265,26 @@
       "moduleName": "Audit, Licenses & Provenance",
       "category": "Governance",
       "level": "L0",
-      "docType": "note",
+      "docType": "governance",
       "difficulty": "Beginner",
+      "qualityStatus": "Complete",
+      "qualityReason": "Governance document (196 words, 3 sections).",
+      "qualitySignals": {
+        "wordCount": 196,
+        "lineCount": 20,
+        "codeBlocks": 0,
+        "mermaidDiagrams": 0,
+        "urlCount": 7,
+        "headingCount": 3,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": false,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
       "wordCount": 196,
-      "estMinutes": 2,
+      "estMinutes": 1,
       "headings": [
         {
           "level": 2,
@@ -721,10 +1325,26 @@
       "moduleName": "Audit, Licenses & Provenance",
       "category": "Governance",
       "level": "L0",
-      "docType": "note",
+      "docType": "governance",
       "difficulty": "Beginner",
+      "qualityStatus": "Complete",
+      "qualityReason": "Governance document (221 words, 0 sections).",
+      "qualitySignals": {
+        "wordCount": 221,
+        "lineCount": 18,
+        "codeBlocks": 0,
+        "mermaidDiagrams": 0,
+        "urlCount": 0,
+        "headingCount": 0,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": false,
+        "hasReferences": true,
+        "verifyCount": 1,
+        "flagsHandsOnValidation": true,
+        "declaredMinutes": null
+      },
       "wordCount": 221,
-      "estMinutes": 2,
+      "estMinutes": 1,
       "headings": [],
       "urls": [],
       "needsVerification": true,
@@ -734,7 +1354,7 @@
     },
     {
       "id": "CONTENT-STATUS",
-      "title": "Content Status Tracker",
+      "title": "Content Status Tracker (Auto-Generated)",
       "path": "CONTENT-STATUS.md",
       "file": "content/files/CONTENT-STATUS.md",
       "moduleId": "governance",
@@ -743,40 +1363,156 @@
       "level": "L0",
       "docType": "governance",
       "difficulty": "Beginner",
-      "wordCount": 764,
-      "estMinutes": 4,
+      "qualityStatus": "Complete",
+      "qualityReason": "Governance document (1961 words, 5 sections).",
+      "qualitySignals": {
+        "wordCount": 1961,
+        "lineCount": 173,
+        "codeBlocks": 0,
+        "mermaidDiagrams": 0,
+        "urlCount": 0,
+        "headingCount": 5,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 7,
+        "flagsHandsOnValidation": true,
+        "declaredMinutes": null
+      },
+      "wordCount": 1961,
+      "estMinutes": 9,
       "headings": [
         {
           "level": 2,
-          "text": "Status Legend",
-          "id": "status-legend"
+          "text": "Authoritative Summary",
+          "id": "authoritative-summary"
+        },
+        {
+          "level": 3,
+          "text": "Document Status Breakdown (Evidence-Based)",
+          "id": "document-status-breakdown-evidence-based"
         },
         {
           "level": 2,
-          "text": "Governance & Root Documentation",
-          "id": "governance-root-documentation"
+          "text": "Module Status",
+          "id": "module-status"
         },
         {
           "level": 2,
-          "text": "Module Status (interview-preparation/)",
-          "id": "module-status-interview-preparation"
+          "text": "Per-Document Evidence Audit",
+          "id": "per-document-evidence-audit"
         },
         {
           "level": 2,
-          "text": "University Transformation Status (Phases A–J)",
-          "id": "university-transformation-status-phases-aj"
-        },
-        {
-          "level": 2,
-          "text": "Continuous Maintenance",
-          "id": "continuous-maintenance"
+          "text": "Executable Config & Script Companion Files",
+          "id": "executable-config-script-companion-files"
         }
       ],
       "urls": [],
       "needsVerification": true,
       "hasCostWarning": false,
       "isLocalFree": false,
-      "summary": "Content Status Tracker Integrity Rule: A topic is never marked Completed simply because a file exists. Status reflects actual technical depth, diagram coverage, runnable examples, official URLs, and honesty against the r…"
+      "summary": "Content Status Tracker (Auto-Generated) Single Source of Truth: This file is generated automatically by npm run index:content from the authoritative curriculum manifest (curriculum-manifest.json / public/content/manifest…"
+    },
+    {
+      "id": "FEATURE-STATUS",
+      "title": "Portal Feature Status (Reconciled Audit)",
+      "path": "FEATURE-STATUS.md",
+      "file": "content/files/FEATURE-STATUS.md",
+      "moduleId": "governance",
+      "moduleName": "Audit, Licenses & Provenance",
+      "category": "Governance",
+      "level": "L0",
+      "docType": "governance",
+      "difficulty": "Beginner",
+      "qualityStatus": "Complete",
+      "qualityReason": "Governance document (457 words, 0 sections).",
+      "qualitySignals": {
+        "wordCount": 457,
+        "lineCount": 25,
+        "codeBlocks": 0,
+        "mermaidDiagrams": 0,
+        "urlCount": 0,
+        "headingCount": 0,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": true,
+        "declaredMinutes": null
+      },
+      "wordCount": 457,
+      "estMinutes": 2,
+      "headings": [],
+      "urls": [],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Portal Feature Status (Reconciled Audit) Last reconciled: 2026-12-29 · See AUDIT-REPORT.md and auto-generated CONTENT-STATUS.md. Feature Area Honest Status Notes & Evidence :--- :--- :--- Authoritative Curriculum Manifes…"
+    },
+    {
+      "id": "DEPLOYMENT-GUIDE",
+      "title": "GitHub Pages Deployment Guide",
+      "path": "DEPLOYMENT-GUIDE.md",
+      "file": "content/files/DEPLOYMENT-GUIDE.md",
+      "moduleId": "governance",
+      "moduleName": "Audit, Licenses & Provenance",
+      "category": "Governance",
+      "level": "L0",
+      "docType": "governance",
+      "difficulty": "Beginner",
+      "qualityStatus": "Complete",
+      "qualityReason": "Governance document (358 words, 5 sections).",
+      "qualitySignals": {
+        "wordCount": 358,
+        "lineCount": 49,
+        "codeBlocks": 1,
+        "mermaidDiagrams": 0,
+        "urlCount": 1,
+        "headingCount": 5,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": false,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
+      "wordCount": 358,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "1. Repository Settings (One-Time Setup)",
+          "id": "1-repository-settings-one-time-setup"
+        },
+        {
+          "level": 2,
+          "text": "2. How Automatic Deployment Works",
+          "id": "2-how-automatic-deployment-works"
+        },
+        {
+          "level": 2,
+          "text": "3. Testing the GitHub Pages Subpath Locally",
+          "id": "3-testing-the-github-pages-subpath-locally"
+        },
+        {
+          "level": 2,
+          "text": "4. Adding New Markdown Notes",
+          "id": "4-adding-new-markdown-notes"
+        },
+        {
+          "level": 2,
+          "text": "5. PWA & Android Home Screen Installation",
+          "id": "5-pwa-android-home-screen-installation"
+        }
+      ],
+      "urls": [
+        "https://<user"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "GitHub Pages Deployment Guide This learning portal is 100% static — zero paid backend, zero server-side rendering, zero API keys. It builds dynamically from your repository's Markdown files and deploys automatically via …"
     },
     {
       "id": "SOURCE-INDEX",
@@ -789,6 +1525,22 @@
       "level": "L0",
       "docType": "governance",
       "difficulty": "Beginner",
+      "qualityStatus": "Complete",
+      "qualityReason": "Governance document (695 words, 10 sections).",
+      "qualitySignals": {
+        "wordCount": 695,
+        "lineCount": 139,
+        "codeBlocks": 0,
+        "mermaidDiagrams": 0,
+        "urlCount": 84,
+        "headingCount": 10,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
       "wordCount": 695,
       "estMinutes": 3,
       "headings": [
@@ -945,6 +1697,22 @@
       "level": "L0",
       "docType": "governance",
       "difficulty": "Beginner",
+      "qualityStatus": "Complete",
+      "qualityReason": "Governance document (485 words, 4 sections).",
+      "qualitySignals": {
+        "wordCount": 485,
+        "lineCount": 61,
+        "codeBlocks": 0,
+        "mermaidDiagrams": 0,
+        "urlCount": 0,
+        "headingCount": 4,
+        "hasExerciseOrLab": true,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 2,
+        "flagsHandsOnValidation": true,
+        "declaredMinutes": null
+      },
       "wordCount": 485,
       "estMinutes": 2,
       "headings": [
@@ -986,6 +1754,22 @@
       "level": "L0",
       "docType": "note",
       "difficulty": "Beginner",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing depth (628/650w), exercises/self-check.",
+      "qualitySignals": {
+        "wordCount": 628,
+        "lineCount": 43,
+        "codeBlocks": 0,
+        "mermaidDiagrams": 0,
+        "urlCount": 11,
+        "headingCount": 3,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
       "wordCount": 628,
       "estMinutes": 3,
       "headings": [
@@ -1034,6 +1818,22 @@
       "level": "L0",
       "docType": "note",
       "difficulty": "Beginner",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing depth (545/650w), exercises/self-check, official references.",
+      "qualitySignals": {
+        "wordCount": 545,
+        "lineCount": 54,
+        "codeBlocks": 0,
+        "mermaidDiagrams": 0,
+        "urlCount": 0,
+        "headingCount": 5,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": false,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
       "wordCount": 545,
       "estMinutes": 3,
       "headings": [
@@ -1080,6 +1880,22 @@
       "level": "L0",
       "docType": "note",
       "difficulty": "Beginner",
+      "qualityStatus": "Needs Review",
+      "qualityReason": "Contains 1 [VERIFY WITH USER] placeholder(s) requiring owner confirmation.",
+      "qualitySignals": {
+        "wordCount": 878,
+        "lineCount": 64,
+        "codeBlocks": 0,
+        "mermaidDiagrams": 0,
+        "urlCount": 0,
+        "headingCount": 10,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": false,
+        "verifyCount": 1,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
       "wordCount": 878,
       "estMinutes": 4,
       "headings": [
@@ -1151,6 +1967,22 @@
       "level": "L0",
       "docType": "note",
       "difficulty": "Beginner",
+      "qualityStatus": "Needs Review",
+      "qualityReason": "Contains 2 [VERIFY WITH USER] placeholder(s) requiring owner confirmation.",
+      "qualitySignals": {
+        "wordCount": 339,
+        "lineCount": 43,
+        "codeBlocks": 0,
+        "mermaidDiagrams": 0,
+        "urlCount": 0,
+        "headingCount": 3,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": false,
+        "verifyCount": 2,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
       "wordCount": 339,
       "estMinutes": 2,
       "headings": [
@@ -1187,8 +2019,24 @@
       "level": "L0",
       "docType": "note",
       "difficulty": "Beginner",
+      "qualityStatus": "Needs Review",
+      "qualityReason": "Contains 1 [VERIFY WITH USER] placeholder(s) requiring owner confirmation.",
+      "qualitySignals": {
+        "wordCount": 178,
+        "lineCount": 19,
+        "codeBlocks": 0,
+        "mermaidDiagrams": 0,
+        "urlCount": 0,
+        "headingCount": 2,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 1,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
       "wordCount": 178,
-      "estMinutes": 2,
+      "estMinutes": 1,
       "headings": [
         {
           "level": 2,
@@ -1218,6 +2066,22 @@
       "level": "L0",
       "docType": "note",
       "difficulty": "Beginner",
+      "qualityStatus": "Needs Review",
+      "qualityReason": "Contains 15 [VERIFY WITH USER] placeholder(s) requiring owner confirmation.",
+      "qualitySignals": {
+        "wordCount": 1067,
+        "lineCount": 81,
+        "codeBlocks": 0,
+        "mermaidDiagrams": 0,
+        "urlCount": 0,
+        "headingCount": 4,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 15,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
       "wordCount": 1067,
       "estMinutes": 5,
       "headings": [
@@ -1259,6 +2123,22 @@
       "level": "L0",
       "docType": "note",
       "difficulty": "Beginner",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing depth (517/650w), exercises/self-check, official references.",
+      "qualitySignals": {
+        "wordCount": 517,
+        "lineCount": 33,
+        "codeBlocks": 0,
+        "mermaidDiagrams": 0,
+        "urlCount": 0,
+        "headingCount": 3,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": false,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
       "wordCount": 517,
       "estMinutes": 2,
       "headings": [
@@ -1295,6 +2175,22 @@
       "level": "L0",
       "docType": "note",
       "difficulty": "Beginner",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing depth (487/650w), exercises/self-check, official references.",
+      "qualitySignals": {
+        "wordCount": 487,
+        "lineCount": 57,
+        "codeBlocks": 0,
+        "mermaidDiagrams": 0,
+        "urlCount": 0,
+        "headingCount": 6,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": false,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
       "wordCount": 487,
       "estMinutes": 2,
       "headings": [
@@ -1346,8 +2242,24 @@
       "level": "L1",
       "docType": "note",
       "difficulty": "Intermediate",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing depth (160/650w), exercises/self-check.",
+      "qualitySignals": {
+        "wordCount": 160,
+        "lineCount": 63,
+        "codeBlocks": 2,
+        "mermaidDiagrams": 0,
+        "urlCount": 3,
+        "headingCount": 4,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
       "wordCount": 160,
-      "estMinutes": 2,
+      "estMinutes": 1,
       "headings": [
         {
           "level": 2,
@@ -1391,6 +2303,22 @@
       "level": "L1",
       "docType": "note",
       "difficulty": "Intermediate",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing depth (389/650w), exercises/self-check.",
+      "qualitySignals": {
+        "wordCount": 389,
+        "lineCount": 67,
+        "codeBlocks": 2,
+        "mermaidDiagrams": 1,
+        "urlCount": 3,
+        "headingCount": 7,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": 25
+      },
       "wordCount": 389,
       "estMinutes": 2,
       "headings": [
@@ -1451,6 +2379,22 @@
       "level": "L3",
       "docType": "note",
       "difficulty": "Senior",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing depth (476/650w), exercises/self-check.",
+      "qualitySignals": {
+        "wordCount": 476,
+        "lineCount": 60,
+        "codeBlocks": 1,
+        "mermaidDiagrams": 1,
+        "urlCount": 3,
+        "headingCount": 7,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": 24
+      },
       "wordCount": 476,
       "estMinutes": 2,
       "headings": [
@@ -1511,8 +2455,24 @@
       "level": "L2",
       "docType": "note",
       "difficulty": "Senior",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing depth (146/650w), exercises/self-check.",
+      "qualitySignals": {
+        "wordCount": 146,
+        "lineCount": 19,
+        "codeBlocks": 0,
+        "mermaidDiagrams": 0,
+        "urlCount": 3,
+        "headingCount": 3,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
       "wordCount": 146,
-      "estMinutes": 2,
+      "estMinutes": 1,
       "headings": [
         {
           "level": 2,
@@ -1551,6 +2511,22 @@
       "level": "L2",
       "docType": "note",
       "difficulty": "Senior",
+      "qualityStatus": "Needs Hands-On Validation",
+      "qualityReason": "References unexecuted cloud templates/commands; validate in a sandbox before production use.",
+      "qualitySignals": {
+        "wordCount": 696,
+        "lineCount": 184,
+        "codeBlocks": 8,
+        "mermaidDiagrams": 2,
+        "urlCount": 5,
+        "headingCount": 14,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": true,
+        "declaredMinutes": null
+      },
       "wordCount": 696,
       "estMinutes": 3,
       "headings": [
@@ -1648,6 +2624,22 @@
       "level": "L2",
       "docType": "note",
       "difficulty": "Senior",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing depth (482/650w), exercises/self-check.",
+      "qualitySignals": {
+        "wordCount": 482,
+        "lineCount": 93,
+        "codeBlocks": 3,
+        "mermaidDiagrams": 1,
+        "urlCount": 2,
+        "headingCount": 10,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": 28
+      },
       "wordCount": 482,
       "estMinutes": 2,
       "headings": [
@@ -1722,8 +2714,24 @@
       "level": "L3",
       "docType": "note",
       "difficulty": "Senior",
+      "qualityStatus": "Needs Hands-On Validation",
+      "qualityReason": "References unexecuted cloud templates/commands; validate in a sandbox before production use.",
+      "qualitySignals": {
+        "wordCount": 298,
+        "lineCount": 60,
+        "codeBlocks": 1,
+        "mermaidDiagrams": 0,
+        "urlCount": 4,
+        "headingCount": 4,
+        "hasExerciseOrLab": true,
+        "hasTroubleshootingOrMistakes": false,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": true,
+        "declaredMinutes": null
+      },
       "wordCount": 298,
-      "estMinutes": 2,
+      "estMinutes": 1,
       "headings": [
         {
           "level": 2,
@@ -1768,8 +2776,24 @@
       "level": "L3",
       "docType": "note",
       "difficulty": "Senior",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing depth (132/650w).",
+      "qualitySignals": {
+        "wordCount": 132,
+        "lineCount": 40,
+        "codeBlocks": 2,
+        "mermaidDiagrams": 0,
+        "urlCount": 1,
+        "headingCount": 4,
+        "hasExerciseOrLab": true,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": 14
+      },
       "wordCount": 132,
-      "estMinutes": 2,
+      "estMinutes": 1,
       "headings": [
         {
           "level": 2,
@@ -1811,6 +2835,22 @@
       "level": "L2",
       "docType": "note",
       "difficulty": "Intermediate",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing depth (329/650w), exercises/self-check, troubleshooting/mistakes.",
+      "qualitySignals": {
+        "wordCount": 329,
+        "lineCount": 47,
+        "codeBlocks": 1,
+        "mermaidDiagrams": 1,
+        "urlCount": 3,
+        "headingCount": 5,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": false,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
       "wordCount": 329,
       "estMinutes": 2,
       "headings": [
@@ -1861,8 +2901,24 @@
       "level": "L2",
       "docType": "note",
       "difficulty": "Intermediate",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing depth (110/650w), troubleshooting/mistakes.",
+      "qualitySignals": {
+        "wordCount": 110,
+        "lineCount": 77,
+        "codeBlocks": 2,
+        "mermaidDiagrams": 0,
+        "urlCount": 2,
+        "headingCount": 4,
+        "hasExerciseOrLab": true,
+        "hasTroubleshootingOrMistakes": false,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": 14
+      },
       "wordCount": 110,
-      "estMinutes": 2,
+      "estMinutes": 1,
       "headings": [
         {
           "level": 2,
@@ -1905,8 +2961,24 @@
       "level": "L3",
       "docType": "note",
       "difficulty": "Senior",
+      "qualityStatus": "Needs Hands-On Validation",
+      "qualityReason": "References unexecuted cloud templates/commands; validate in a sandbox before production use.",
+      "qualitySignals": {
+        "wordCount": 177,
+        "lineCount": 49,
+        "codeBlocks": 2,
+        "mermaidDiagrams": 1,
+        "urlCount": 2,
+        "headingCount": 5,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": true,
+        "declaredMinutes": null
+      },
       "wordCount": 177,
-      "estMinutes": 2,
+      "estMinutes": 1,
       "headings": [
         {
           "level": 2,
@@ -1954,6 +3026,22 @@
       "level": "L4",
       "docType": "note",
       "difficulty": "Senior",
+      "qualityStatus": "Needs Hands-On Validation",
+      "qualityReason": "References unexecuted cloud templates/commands; validate in a sandbox before production use.",
+      "qualitySignals": {
+        "wordCount": 1253,
+        "lineCount": 142,
+        "codeBlocks": 2,
+        "mermaidDiagrams": 1,
+        "urlCount": 10,
+        "headingCount": 14,
+        "hasExerciseOrLab": true,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": true,
+        "declaredMinutes": null
+      },
       "wordCount": 1253,
       "estMinutes": 6,
       "headings": [
@@ -2056,8 +3144,24 @@
       "level": "L4",
       "docType": "note",
       "difficulty": "Senior",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing depth (224/650w), exercises/self-check, troubleshooting/mistakes.",
+      "qualitySignals": {
+        "wordCount": 224,
+        "lineCount": 61,
+        "codeBlocks": 4,
+        "mermaidDiagrams": 1,
+        "urlCount": 3,
+        "headingCount": 6,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": false,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
       "wordCount": 224,
-      "estMinutes": 2,
+      "estMinutes": 1,
       "headings": [
         {
           "level": 2,
@@ -2111,6 +3215,22 @@
       "level": "L4",
       "docType": "note",
       "difficulty": "Senior",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing depth (350/650w), exercises/self-check.",
+      "qualitySignals": {
+        "wordCount": 350,
+        "lineCount": 50,
+        "codeBlocks": 1,
+        "mermaidDiagrams": 1,
+        "urlCount": 3,
+        "headingCount": 7,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": 22
+      },
       "wordCount": 350,
       "estMinutes": 2,
       "headings": [
@@ -2171,6 +3291,22 @@
       "level": "L4",
       "docType": "note",
       "difficulty": "Senior",
+      "qualityStatus": "Needs Hands-On Validation",
+      "qualityReason": "References unexecuted cloud templates/commands; validate in a sandbox before production use.",
+      "qualitySignals": {
+        "wordCount": 868,
+        "lineCount": 84,
+        "codeBlocks": 1,
+        "mermaidDiagrams": 1,
+        "urlCount": 6,
+        "headingCount": 6,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": false,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": true,
+        "declaredMinutes": null
+      },
       "wordCount": 868,
       "estMinutes": 4,
       "headings": [
@@ -2229,8 +3365,24 @@
       "level": "L4",
       "docType": "note",
       "difficulty": "Senior",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing depth (292/650w), exercises/self-check.",
+      "qualitySignals": {
+        "wordCount": 292,
+        "lineCount": 57,
+        "codeBlocks": 3,
+        "mermaidDiagrams": 1,
+        "urlCount": 3,
+        "headingCount": 6,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": 24
+      },
       "wordCount": 292,
-      "estMinutes": 2,
+      "estMinutes": 1,
       "headings": [
         {
           "level": 2,
@@ -2284,8 +3436,24 @@
       "level": "L1",
       "docType": "note",
       "difficulty": "Intermediate",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing depth (174/650w), exercises/self-check, troubleshooting/mistakes, official references.",
+      "qualitySignals": {
+        "wordCount": 174,
+        "lineCount": 27,
+        "codeBlocks": 1,
+        "mermaidDiagrams": 0,
+        "urlCount": 0,
+        "headingCount": 3,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": false,
+        "hasReferences": false,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
       "wordCount": 174,
-      "estMinutes": 2,
+      "estMinutes": 1,
       "headings": [
         {
           "level": 2,
@@ -2320,6 +3488,22 @@
       "level": "L6",
       "docType": "note",
       "difficulty": "Architect",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing depth (352/650w), troubleshooting/mistakes.",
+      "qualitySignals": {
+        "wordCount": 352,
+        "lineCount": 45,
+        "codeBlocks": 1,
+        "mermaidDiagrams": 1,
+        "urlCount": 3,
+        "headingCount": 6,
+        "hasExerciseOrLab": true,
+        "hasTroubleshootingOrMistakes": false,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": 25
+      },
       "wordCount": 352,
       "estMinutes": 2,
       "headings": [
@@ -2375,6 +3559,22 @@
       "level": "L3",
       "docType": "note",
       "difficulty": "Senior",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing depth (333/650w), exercises/self-check, troubleshooting/mistakes.",
+      "qualitySignals": {
+        "wordCount": 333,
+        "lineCount": 37,
+        "codeBlocks": 0,
+        "mermaidDiagrams": 0,
+        "urlCount": 3,
+        "headingCount": 5,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": false,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": 20
+      },
       "wordCount": 333,
       "estMinutes": 2,
       "headings": [
@@ -2425,6 +3625,22 @@
       "level": "L5",
       "docType": "system-design",
       "difficulty": "Architect",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing depth (452/650w), official references.",
+      "qualitySignals": {
+        "wordCount": 452,
+        "lineCount": 80,
+        "codeBlocks": 1,
+        "mermaidDiagrams": 1,
+        "urlCount": 0,
+        "headingCount": 10,
+        "hasExerciseOrLab": true,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": false,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
       "wordCount": 452,
       "estMinutes": 2,
       "headings": [
@@ -2496,6 +3712,22 @@
       "level": "L5",
       "docType": "system-design",
       "difficulty": "Architect",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing depth (407/650w), exercises/self-check, troubleshooting/mistakes.",
+      "qualitySignals": {
+        "wordCount": 407,
+        "lineCount": 48,
+        "codeBlocks": 1,
+        "mermaidDiagrams": 1,
+        "urlCount": 3,
+        "headingCount": 4,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": false,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
       "wordCount": 407,
       "estMinutes": 2,
       "headings": [
@@ -2541,6 +3773,22 @@
       "level": "L4",
       "docType": "troubleshooting",
       "difficulty": "Senior",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing official references.",
+      "qualitySignals": {
+        "wordCount": 1042,
+        "lineCount": 106,
+        "codeBlocks": 4,
+        "mermaidDiagrams": 0,
+        "urlCount": 0,
+        "headingCount": 11,
+        "hasExerciseOrLab": true,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
       "wordCount": 1042,
       "estMinutes": 5,
       "headings": [
@@ -2617,6 +3865,22 @@
       "level": "L5",
       "docType": "project",
       "difficulty": "Senior",
+      "qualityStatus": "Needs Review",
+      "qualityReason": "Contains 8 [VERIFY WITH USER] placeholder(s) requiring owner confirmation.",
+      "qualitySignals": {
+        "wordCount": 1228,
+        "lineCount": 128,
+        "codeBlocks": 1,
+        "mermaidDiagrams": 1,
+        "urlCount": 5,
+        "headingCount": 14,
+        "hasExerciseOrLab": true,
+        "hasTroubleshootingOrMistakes": false,
+        "hasReferences": true,
+        "verifyCount": 8,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
       "wordCount": 1228,
       "estMinutes": 6,
       "headings": [
@@ -2714,6 +3978,22 @@
       "level": "L5",
       "docType": "project",
       "difficulty": "Senior",
+      "qualityStatus": "Needs Review",
+      "qualityReason": "Contains 1 [VERIFY WITH USER] placeholder(s) requiring owner confirmation.",
+      "qualitySignals": {
+        "wordCount": 766,
+        "lineCount": 44,
+        "codeBlocks": 0,
+        "mermaidDiagrams": 0,
+        "urlCount": 0,
+        "headingCount": 8,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": false,
+        "verifyCount": 1,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
       "wordCount": 766,
       "estMinutes": 4,
       "headings": [
@@ -2775,6 +4055,22 @@
       "level": "L3",
       "docType": "project",
       "difficulty": "Intermediate",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing depth (452/650w), official references.",
+      "qualitySignals": {
+        "wordCount": 452,
+        "lineCount": 49,
+        "codeBlocks": 1,
+        "mermaidDiagrams": 1,
+        "urlCount": 2,
+        "headingCount": 6,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": false,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
       "wordCount": 452,
       "estMinutes": 2,
       "headings": [
@@ -2829,6 +4125,22 @@
       "level": "L3",
       "docType": "project",
       "difficulty": "Intermediate",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing depth (439/650w), troubleshooting/mistakes.",
+      "qualitySignals": {
+        "wordCount": 439,
+        "lineCount": 50,
+        "codeBlocks": 1,
+        "mermaidDiagrams": 1,
+        "urlCount": 2,
+        "headingCount": 6,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": false,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
       "wordCount": 439,
       "estMinutes": 2,
       "headings": [
@@ -2883,6 +4195,22 @@
       "level": "L3",
       "docType": "project",
       "difficulty": "Intermediate",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing depth (460/650w), troubleshooting/mistakes, official references.",
+      "qualitySignals": {
+        "wordCount": 460,
+        "lineCount": 54,
+        "codeBlocks": 1,
+        "mermaidDiagrams": 1,
+        "urlCount": 1,
+        "headingCount": 6,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": false,
+        "hasReferences": false,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
       "wordCount": 460,
       "estMinutes": 2,
       "headings": [
@@ -2936,6 +4264,22 @@
       "level": "L5",
       "docType": "note",
       "difficulty": "Senior",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing depth (452/650w), exercises/self-check, official references.",
+      "qualitySignals": {
+        "wordCount": 452,
+        "lineCount": 35,
+        "codeBlocks": 0,
+        "mermaidDiagrams": 0,
+        "urlCount": 1,
+        "headingCount": 4,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": false,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
       "wordCount": 452,
       "estMinutes": 2,
       "headings": [
@@ -2961,7 +4305,7 @@
         }
       ],
       "urls": [
-        "https://example.com`"
+        "https://example.com"
       ],
       "needsVerification": false,
       "hasCostWarning": false,
@@ -2979,8 +4323,24 @@
       "level": "L5",
       "docType": "note",
       "difficulty": "Intermediate",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing depth (282/650w), exercises/self-check.",
+      "qualitySignals": {
+        "wordCount": 282,
+        "lineCount": 25,
+        "codeBlocks": 0,
+        "mermaidDiagrams": 0,
+        "urlCount": 13,
+        "headingCount": 2,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
       "wordCount": 282,
-      "estMinutes": 2,
+      "estMinutes": 1,
       "headings": [
         {
           "level": 2,
@@ -3024,8 +4384,24 @@
       "level": "L6",
       "docType": "note",
       "difficulty": "Architect",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing depth (297/650w), exercises/self-check.",
+      "qualitySignals": {
+        "wordCount": 297,
+        "lineCount": 32,
+        "codeBlocks": 0,
+        "mermaidDiagrams": 0,
+        "urlCount": 4,
+        "headingCount": 4,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": 18
+      },
       "wordCount": 297,
-      "estMinutes": 2,
+      "estMinutes": 1,
       "headings": [
         {
           "level": 2,
@@ -3060,50 +4436,1819 @@
       "summary": "Career Growth, Certifications & Future Cloud-Native Technologies Level 6 — Staff, Lead & Architect · Prerequisites: Level 3–5 · Estimated Time: 18 minutes 1. High-ROI Certification Roadmap (Verify Current Exams on Offici…"
     },
     {
+      "id": "22-production-troubleshooting-university__01-linux-windows-and-networking-failures",
+      "title": "Production Troubleshooting University — Linux, Windows & Networking Failures",
+      "path": "22-production-troubleshooting-university/01-linux-windows-and-networking-failures.md",
+      "file": "content/files/22-production-troubleshooting-university__01-linux-windows-and-networking-failures.md",
+      "moduleId": "22-production-troubleshooting-university",
+      "moduleName": "Production Troubleshooting University",
+      "category": "Production Troubleshooting",
+      "level": "L4",
+      "docType": "troubleshooting",
+      "difficulty": "Senior",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing exercises/self-check.",
+      "qualitySignals": {
+        "wordCount": 1471,
+        "lineCount": 220,
+        "codeBlocks": 3,
+        "mermaidDiagrams": 0,
+        "urlCount": 4,
+        "headingCount": 37,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
+      "wordCount": 1471,
+      "estMinutes": 7,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Failure 1: Linux High Load, Inode Exhaustion & Kernel OOM-Killer",
+          "id": "failure-1-linux-high-load-inode-exhaustion-kernel-oom-killer"
+        },
+        {
+          "level": 3,
+          "text": "1. Symptoms & Business Impact",
+          "id": "1-symptoms-business-impact"
+        },
+        {
+          "level": 3,
+          "text": "2. Possible Root Causes",
+          "id": "2-possible-root-causes"
+        },
+        {
+          "level": 3,
+          "text": "3. How to Identify the Problem",
+          "id": "3-how-to-identify-the-problem"
+        },
+        {
+          "level": 3,
+          "text": "4. Commands & Tools to Investigate",
+          "id": "4-commands-tools-to-investigate"
+        },
+        {
+          "level": 3,
+          "text": "5. How to Interpret Output",
+          "id": "5-how-to-interpret-output"
+        },
+        {
+          "level": 3,
+          "text": "6. Step-by-Step Diagnosis",
+          "id": "6-step-by-step-diagnosis"
+        },
+        {
+          "level": 3,
+          "text": "7. Immediate Mitigation",
+          "id": "7-immediate-mitigation"
+        },
+        {
+          "level": 3,
+          "text": "8. Permanent Resolution",
+          "id": "8-permanent-resolution"
+        },
+        {
+          "level": 3,
+          "text": "9. Preventive Controls & Alerts",
+          "id": "9-preventive-controls-alerts"
+        },
+        {
+          "level": 3,
+          "text": "10. Realistic Production Incident Scenario",
+          "id": "10-realistic-production-incident-scenario"
+        },
+        {
+          "level": 3,
+          "text": "11. RCA & Interview Questions",
+          "id": "11-rca-interview-questions"
+        },
+        {
+          "level": 2,
+          "text": "Failure 2: Windows Server Service Crash, IIS 503 & Certificate Store Failure",
+          "id": "failure-2-windows-server-service-crash-iis-503-certificate-store-failure"
+        },
+        {
+          "level": 3,
+          "text": "1. Symptoms & Business Impact",
+          "id": "1-symptoms-business-impact-1"
+        },
+        {
+          "level": 3,
+          "text": "2. Possible Root Causes",
+          "id": "2-possible-root-causes-1"
+        },
+        {
+          "level": 3,
+          "text": "3. How to Identify the Problem",
+          "id": "3-how-to-identify-the-problem-1"
+        },
+        {
+          "level": 3,
+          "text": "4. Commands & Tools to Investigate",
+          "id": "4-commands-tools-to-investigate-1"
+        },
+        {
+          "level": 3,
+          "text": "5. How to Interpret Output",
+          "id": "5-how-to-interpret-output-1"
+        },
+        {
+          "level": 3,
+          "text": "6. Step-by-Step Diagnosis",
+          "id": "6-step-by-step-diagnosis-1"
+        },
+        {
+          "level": 3,
+          "text": "7. Immediate Mitigation",
+          "id": "7-immediate-mitigation-1"
+        },
+        {
+          "level": 3,
+          "text": "8. Permanent Resolution",
+          "id": "8-permanent-resolution-1"
+        },
+        {
+          "level": 3,
+          "text": "9. Preventive Controls & Alerts",
+          "id": "9-preventive-controls-alerts-1"
+        },
+        {
+          "level": 3,
+          "text": "10. Realistic Production Incident Scenario",
+          "id": "10-realistic-production-incident-scenario-1"
+        },
+        {
+          "level": 3,
+          "text": "11. RCA & Interview Questions",
+          "id": "11-rca-interview-questions-1"
+        },
+        {
+          "level": 2,
+          "text": "Failure 3: Networking — DNS Failure, TLS Expiry, MTU Blackhole & SNAT Exhaustion",
+          "id": "failure-3-networking-dns-failure-tls-expiry-mtu-blackhole-snat-exhaustion"
+        },
+        {
+          "level": 3,
+          "text": "1. Symptoms & Business Impact",
+          "id": "1-symptoms-business-impact-2"
+        },
+        {
+          "level": 3,
+          "text": "2. Possible Root Causes",
+          "id": "2-possible-root-causes-2"
+        },
+        {
+          "level": 3,
+          "text": "3. How to Identify the Problem",
+          "id": "3-how-to-identify-the-problem-2"
+        },
+        {
+          "level": 3,
+          "text": "4. Commands & Tools to Investigate",
+          "id": "4-commands-tools-to-investigate-2"
+        },
+        {
+          "level": 3,
+          "text": "5. How to Interpret Output",
+          "id": "5-how-to-interpret-output-2"
+        },
+        {
+          "level": 3,
+          "text": "6. Step-by-Step Diagnosis",
+          "id": "6-step-by-step-diagnosis-2"
+        },
+        {
+          "level": 3,
+          "text": "7. Immediate Mitigation",
+          "id": "7-immediate-mitigation-2"
+        },
+        {
+          "level": 3,
+          "text": "8. Permanent Resolution",
+          "id": "8-permanent-resolution-2"
+        },
+        {
+          "level": 3,
+          "text": "9. Preventive Controls & Alerts",
+          "id": "9-preventive-controls-alerts-2"
+        },
+        {
+          "level": 3,
+          "text": "10. Realistic Production Incident Scenario",
+          "id": "10-realistic-production-incident-scenario-2"
+        },
+        {
+          "level": 3,
+          "text": "11. RCA & Interview Questions",
+          "id": "11-rca-interview-questions-2"
+        },
+        {
+          "level": 2,
+          "text": "Official References",
+          "id": "official-references"
+        }
+      ],
+      "urls": [
+        "https://man7.org/linux/man-pages/",
+        "https://learn.microsoft.com/en-us/azure/load-balancer/troubleshoot-outbound-connection",
+        "https://docs.openssl.org/",
+        "https://learn.microsoft.com/en-us/troubleshoot/windows-server/"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Production Troubleshooting University — Linux, Windows & Networking Failures Level 2–4 (Intermediate to Advanced) · Module 22.1 · Covers real-world OS and network outages using the 11-part Production Failure Framework . …"
+    },
+    {
+      "id": "22-production-troubleshooting-university__02-docker-and-container-runtimes",
+      "title": "Production Troubleshooting University — Docker & Container Runtimes",
+      "path": "22-production-troubleshooting-university/02-docker-and-container-runtimes.md",
+      "file": "content/files/22-production-troubleshooting-university__02-docker-and-container-runtimes.md",
+      "moduleId": "22-production-troubleshooting-university",
+      "moduleName": "Production Troubleshooting University",
+      "category": "Production Troubleshooting",
+      "level": "L4",
+      "docType": "troubleshooting",
+      "difficulty": "Senior",
+      "qualityStatus": "Complete",
+      "qualityReason": "Meets substantive standard (1063 words, exercises, troubleshooting, 3 official links).",
+      "qualitySignals": {
+        "wordCount": 1063,
+        "lineCount": 170,
+        "codeBlocks": 3,
+        "mermaidDiagrams": 0,
+        "urlCount": 3,
+        "headingCount": 38,
+        "hasExerciseOrLab": true,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
+      "wordCount": 1063,
+      "estMinutes": 5,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Failure 1: Exit Code 137 vs. 143, PID 1 Signal Swallowing & OOMKilled",
+          "id": "failure-1-exit-code-137-vs-143-pid-1-signal-swallowing-oomkilled"
+        },
+        {
+          "level": 3,
+          "text": "1. Symptoms & Business Impact",
+          "id": "1-symptoms-business-impact"
+        },
+        {
+          "level": 3,
+          "text": "2. Possible Root Causes",
+          "id": "2-possible-root-causes"
+        },
+        {
+          "level": 3,
+          "text": "3. How to Identify the Problem",
+          "id": "3-how-to-identify-the-problem"
+        },
+        {
+          "level": 3,
+          "text": "4. Commands & Tools to Investigate",
+          "id": "4-commands-tools-to-investigate"
+        },
+        {
+          "level": 3,
+          "text": "5. How to Interpret Output",
+          "id": "5-how-to-interpret-output"
+        },
+        {
+          "level": 3,
+          "text": "6. Step-by-Step Diagnosis",
+          "id": "6-step-by-step-diagnosis"
+        },
+        {
+          "level": 3,
+          "text": "7. Immediate Mitigation",
+          "id": "7-immediate-mitigation"
+        },
+        {
+          "level": 3,
+          "text": "8. Permanent Resolution",
+          "id": "8-permanent-resolution"
+        },
+        {
+          "level": 3,
+          "text": "9. Preventive Controls & Alerts",
+          "id": "9-preventive-controls-alerts"
+        },
+        {
+          "level": 3,
+          "text": "10. Realistic Production Incident Scenario",
+          "id": "10-realistic-production-incident-scenario"
+        },
+        {
+          "level": 3,
+          "text": "11. RCA & Interview Questions",
+          "id": "11-rca-interview-questions"
+        },
+        {
+          "level": 2,
+          "text": "Failure 2: ImagePullBackOff, Registry Auth, Architecture Mismatch & Disk Fill",
+          "id": "failure-2-imagepullbackoff-registry-auth-architecture-mismatch-disk-fill"
+        },
+        {
+          "level": 3,
+          "text": "1. Symptoms & Business Impact",
+          "id": "1-symptoms-business-impact-1"
+        },
+        {
+          "level": 3,
+          "text": "2. Possible Root Causes",
+          "id": "2-possible-root-causes-1"
+        },
+        {
+          "level": 3,
+          "text": "3. How to Identify the Problem",
+          "id": "3-how-to-identify-the-problem-1"
+        },
+        {
+          "level": 3,
+          "text": "4. Commands & Tools to Investigate",
+          "id": "4-commands-tools-to-investigate-1"
+        },
+        {
+          "level": 3,
+          "text": "5. How to Interpret Output",
+          "id": "5-how-to-interpret-output-1"
+        },
+        {
+          "level": 3,
+          "text": "6. Step-by-Step Diagnosis",
+          "id": "6-step-by-step-diagnosis-1"
+        },
+        {
+          "level": 3,
+          "text": "7. Immediate Mitigation",
+          "id": "7-immediate-mitigation-1"
+        },
+        {
+          "level": 3,
+          "text": "8. Permanent Resolution",
+          "id": "8-permanent-resolution-1"
+        },
+        {
+          "level": 3,
+          "text": "9. Preventive Controls & Alerts",
+          "id": "9-preventive-controls-alerts-1"
+        },
+        {
+          "level": 3,
+          "text": "10. Realistic Production Incident Scenario",
+          "id": "10-realistic-production-incident-scenario-1"
+        },
+        {
+          "level": 3,
+          "text": "11. RCA & Interview Questions",
+          "id": "11-rca-interview-questions-1"
+        },
+        {
+          "level": 2,
+          "text": "Failure 3: Non-Root Permission Denied & Read-Only Root Filesystem Errors",
+          "id": "failure-3-non-root-permission-denied-read-only-root-filesystem-errors"
+        },
+        {
+          "level": 3,
+          "text": "1. Symptoms & Business Impact",
+          "id": "1-symptoms-business-impact-2"
+        },
+        {
+          "level": 3,
+          "text": "2. Possible Root Causes",
+          "id": "2-possible-root-causes-2"
+        },
+        {
+          "level": 3,
+          "text": "3. How to Identify the Problem",
+          "id": "3-how-to-identify-the-problem-2"
+        },
+        {
+          "level": 3,
+          "text": "4. Commands & Tools to Investigate",
+          "id": "4-commands-tools-to-investigate-2"
+        },
+        {
+          "level": 3,
+          "text": "5. How to Interpret Output",
+          "id": "5-how-to-interpret-output-2"
+        },
+        {
+          "level": 3,
+          "text": "6. Step-by-Step Diagnosis",
+          "id": "6-step-by-step-diagnosis-2"
+        },
+        {
+          "level": 3,
+          "text": "7. Immediate Mitigation",
+          "id": "7-immediate-mitigation-2"
+        },
+        {
+          "level": 3,
+          "text": "8. Permanent Resolution",
+          "id": "8-permanent-resolution-2"
+        },
+        {
+          "level": 3,
+          "text": "9. Preventive Controls & Alerts",
+          "id": "9-preventive-controls-alerts-2"
+        },
+        {
+          "level": 3,
+          "text": "10. Realistic Production Incident Scenario",
+          "id": "10-realistic-production-incident-scenario-2"
+        },
+        {
+          "level": 3,
+          "text": "11. RCA & Interview Questions",
+          "id": "11-rca-interview-questions-2"
+        },
+        {
+          "level": 2,
+          "text": "Practical Self-Check Exercise",
+          "id": "practical-self-check-exercise"
+        },
+        {
+          "level": 2,
+          "text": "Official References",
+          "id": "official-references"
+        }
+      ],
+      "urls": [
+        "https://docs.docker.com/engine/containers/run/",
+        "https://kubernetes.io/docs/tasks/debug/debug-cluster/crictl/",
+        "https://docs.docker.com/build/building/best-practices/"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Production Troubleshooting University — Docker & Container Runtimes Level 2–4 · Module 22.2 · Covers Docker Engine, containerd, cgroup v2, image pulls, signals, and filesystem issues with the 11-part Production Failure F…"
+    },
+    {
+      "id": "22-production-troubleshooting-university__03-kubernetes-and-managed-clusters",
+      "title": "Production Troubleshooting University — Kubernetes & Managed Clusters (AKS / EKS / GKE)",
+      "path": "22-production-troubleshooting-university/03-kubernetes-and-managed-clusters.md",
+      "file": "content/files/22-production-troubleshooting-university__03-kubernetes-and-managed-clusters.md",
+      "moduleId": "22-production-troubleshooting-university",
+      "moduleName": "Production Troubleshooting University",
+      "category": "Production Troubleshooting",
+      "level": "L4",
+      "docType": "troubleshooting",
+      "difficulty": "Senior",
+      "qualityStatus": "Complete",
+      "qualityReason": "Meets substantive standard (1492 words, exercises, troubleshooting, 4 official links).",
+      "qualitySignals": {
+        "wordCount": 1492,
+        "lineCount": 211,
+        "codeBlocks": 3,
+        "mermaidDiagrams": 0,
+        "urlCount": 4,
+        "headingCount": 37,
+        "hasExerciseOrLab": true,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
+      "wordCount": 1492,
+      "estMinutes": 7,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Quick Triage Matrix (Symptoms → First Command → Root Layer)",
+          "id": "quick-triage-matrix-symptoms-first-command-root-layer"
+        },
+        {
+          "level": 2,
+          "text": "Failure Group A: Memory Leaks, OOMKilled, CPU Throttling & CrashLoopBackOff",
+          "id": "failure-group-a-memory-leaks-oomkilled-cpu-throttling-crashloopbackoff"
+        },
+        {
+          "level": 3,
+          "text": "1. Symptoms & Business Impact",
+          "id": "1-symptoms-business-impact"
+        },
+        {
+          "level": 3,
+          "text": "2. Possible Root Causes",
+          "id": "2-possible-root-causes"
+        },
+        {
+          "level": 3,
+          "text": "3. How to Identify the Problem",
+          "id": "3-how-to-identify-the-problem"
+        },
+        {
+          "level": 3,
+          "text": "4. Commands & Tools to Investigate",
+          "id": "4-commands-tools-to-investigate"
+        },
+        {
+          "level": 3,
+          "text": "5. How to Interpret Output",
+          "id": "5-how-to-interpret-output"
+        },
+        {
+          "level": 3,
+          "text": "6. Step-by-Step Diagnosis",
+          "id": "6-step-by-step-diagnosis"
+        },
+        {
+          "level": 3,
+          "text": "7. Immediate Mitigation",
+          "id": "7-immediate-mitigation"
+        },
+        {
+          "level": 3,
+          "text": "8. Permanent Resolution",
+          "id": "8-permanent-resolution"
+        },
+        {
+          "level": 3,
+          "text": "9. Preventive Controls & Alerts",
+          "id": "9-preventive-controls-alerts"
+        },
+        {
+          "level": 3,
+          "text": "10. Realistic Production Incident Scenario",
+          "id": "10-realistic-production-incident-scenario"
+        },
+        {
+          "level": 3,
+          "text": "11. RCA & Interview Questions",
+          "id": "11-rca-interview-questions"
+        },
+        {
+          "level": 2,
+          "text": "Failure Group B: Pending Pods, Node Pressure, Storage (PVC/CSI) & HPA Issues",
+          "id": "failure-group-b-pending-pods-node-pressure-storage-pvccsi-hpa-issues"
+        },
+        {
+          "level": 3,
+          "text": "1. Symptoms & Business Impact",
+          "id": "1-symptoms-business-impact-1"
+        },
+        {
+          "level": 3,
+          "text": "2. Possible Root Causes",
+          "id": "2-possible-root-causes-1"
+        },
+        {
+          "level": 3,
+          "text": "3. Commands & Tools to Investigate",
+          "id": "3-commands-tools-to-investigate"
+        },
+        {
+          "level": 3,
+          "text": "4. How to Interpret Output",
+          "id": "4-how-to-interpret-output"
+        },
+        {
+          "level": 3,
+          "text": "5. Step-by-Step Diagnosis",
+          "id": "5-step-by-step-diagnosis"
+        },
+        {
+          "level": 3,
+          "text": "6. Immediate Mitigation",
+          "id": "6-immediate-mitigation"
+        },
+        {
+          "level": 3,
+          "text": "7. Permanent Resolution",
+          "id": "7-permanent-resolution"
+        },
+        {
+          "level": 3,
+          "text": "8. Preventive Controls & Alerts",
+          "id": "8-preventive-controls-alerts"
+        },
+        {
+          "level": 3,
+          "text": "9. Realistic Production Incident Scenario",
+          "id": "9-realistic-production-incident-scenario"
+        },
+        {
+          "level": 3,
+          "text": "10. RCA & Interview Questions",
+          "id": "10-rca-interview-questions"
+        },
+        {
+          "level": 2,
+          "text": "Failure Group C: CoreDNS, Ingress 5xx, Cert Expiry, NetworkPolicy & Control-Plane/etcd Outages",
+          "id": "failure-group-c-coredns-ingress-5xx-cert-expiry-networkpolicy-control-planeetcd-outages"
+        },
+        {
+          "level": 3,
+          "text": "1. Symptoms & Business Impact",
+          "id": "1-symptoms-business-impact-2"
+        },
+        {
+          "level": 3,
+          "text": "2. Possible Root Causes",
+          "id": "2-possible-root-causes-2"
+        },
+        {
+          "level": 3,
+          "text": "3. Commands & Tools to Investigate",
+          "id": "3-commands-tools-to-investigate-1"
+        },
+        {
+          "level": 3,
+          "text": "4. How to Interpret Output",
+          "id": "4-how-to-interpret-output-1"
+        },
+        {
+          "level": 3,
+          "text": "5. Step-by-Step Diagnosis",
+          "id": "5-step-by-step-diagnosis-1"
+        },
+        {
+          "level": 3,
+          "text": "6. Immediate Mitigation",
+          "id": "6-immediate-mitigation-1"
+        },
+        {
+          "level": 3,
+          "text": "7. Permanent Resolution",
+          "id": "7-permanent-resolution-1"
+        },
+        {
+          "level": 3,
+          "text": "8. Preventive Controls & Alerts",
+          "id": "8-preventive-controls-alerts-1"
+        },
+        {
+          "level": 3,
+          "text": "9. Realistic Production Incident Scenario",
+          "id": "9-realistic-production-incident-scenario-1"
+        },
+        {
+          "level": 3,
+          "text": "10. RCA & Interview Questions",
+          "id": "10-rca-interview-questions-1"
+        },
+        {
+          "level": 2,
+          "text": "Practical Self-Check Exercise",
+          "id": "practical-self-check-exercise"
+        },
+        {
+          "level": 2,
+          "text": "Official References",
+          "id": "official-references"
+        }
+      ],
+      "urls": [
+        "https://kubernetes.io/docs/tasks/debug/debug-application/",
+        "https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/",
+        "https://learn.microsoft.com/en-us/troubleshoot/azure/azure-kubernetes/",
+        "https://docs.aws.amazon.com/eks/latest/userguide/troubleshooting.html"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Production Troubleshooting University — Kubernetes & Managed Clusters (AKS / EKS / GKE) Level 3–5 · Module 22.3 · Comprehensive 11-part failure playbooks for every critical Kubernetes production outage: memory leaks, OOM…"
+    },
+    {
+      "id": "22-production-troubleshooting-university__04-terraform-cicd-and-gitops-failures",
+      "title": "Production Troubleshooting University — Terraform, CI/CD & Argo CD GitOps Failures",
+      "path": "22-production-troubleshooting-university/04-terraform-cicd-and-gitops-failures.md",
+      "file": "content/files/22-production-troubleshooting-university__04-terraform-cicd-and-gitops-failures.md",
+      "moduleId": "22-production-troubleshooting-university",
+      "moduleName": "Production Troubleshooting University",
+      "category": "Production Troubleshooting",
+      "level": "L4",
+      "docType": "troubleshooting",
+      "difficulty": "Senior",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing exercises/self-check.",
+      "qualitySignals": {
+        "wordCount": 1136,
+        "lineCount": 176,
+        "codeBlocks": 3,
+        "mermaidDiagrams": 0,
+        "urlCount": 4,
+        "headingCount": 35,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
+      "wordCount": 1136,
+      "estMinutes": 5,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Failure 1: Terraform State Lock Stuck, Drift & Accidental Production Modification",
+          "id": "failure-1-terraform-state-lock-stuck-drift-accidental-production-modification"
+        },
+        {
+          "level": 3,
+          "text": "1. Symptoms & Business Impact",
+          "id": "1-symptoms-business-impact"
+        },
+        {
+          "level": 3,
+          "text": "2. Possible Root Causes",
+          "id": "2-possible-root-causes"
+        },
+        {
+          "level": 3,
+          "text": "3. How to Identify the Problem",
+          "id": "3-how-to-identify-the-problem"
+        },
+        {
+          "level": 3,
+          "text": "4. Commands & Tools to Investigate",
+          "id": "4-commands-tools-to-investigate"
+        },
+        {
+          "level": 3,
+          "text": "5. How to Interpret Output",
+          "id": "5-how-to-interpret-output"
+        },
+        {
+          "level": 3,
+          "text": "6. Step-by-Step Diagnosis",
+          "id": "6-step-by-step-diagnosis"
+        },
+        {
+          "level": 3,
+          "text": "7. Immediate Mitigation",
+          "id": "7-immediate-mitigation"
+        },
+        {
+          "level": 3,
+          "text": "8. Permanent Resolution",
+          "id": "8-permanent-resolution"
+        },
+        {
+          "level": 3,
+          "text": "9. Preventive Controls & Alerts",
+          "id": "9-preventive-controls-alerts"
+        },
+        {
+          "level": 3,
+          "text": "10. Realistic Production Incident Scenario",
+          "id": "10-realistic-production-incident-scenario"
+        },
+        {
+          "level": 3,
+          "text": "11. RCA & Interview Questions",
+          "id": "11-rca-interview-questions"
+        },
+        {
+          "level": 2,
+          "text": "Failure 2: Jenkins, GitHub Actions & Azure DevOps Pipeline Failures",
+          "id": "failure-2-jenkins-github-actions-azure-devops-pipeline-failures"
+        },
+        {
+          "level": 3,
+          "text": "1. Symptoms & Business Impact",
+          "id": "1-symptoms-business-impact-1"
+        },
+        {
+          "level": 3,
+          "text": "2. Possible Root Causes",
+          "id": "2-possible-root-causes-1"
+        },
+        {
+          "level": 3,
+          "text": "3. Commands & Tools to Investigate",
+          "id": "3-commands-tools-to-investigate"
+        },
+        {
+          "level": 3,
+          "text": "4. How to Interpret Output",
+          "id": "4-how-to-interpret-output"
+        },
+        {
+          "level": 3,
+          "text": "5. Step-by-Step Diagnosis",
+          "id": "5-step-by-step-diagnosis"
+        },
+        {
+          "level": 3,
+          "text": "6. Immediate Mitigation",
+          "id": "6-immediate-mitigation"
+        },
+        {
+          "level": 3,
+          "text": "7. Permanent Resolution",
+          "id": "7-permanent-resolution"
+        },
+        {
+          "level": 3,
+          "text": "8. Preventive Controls & Alerts",
+          "id": "8-preventive-controls-alerts"
+        },
+        {
+          "level": 3,
+          "text": "9. Realistic Production Incident Scenario",
+          "id": "9-realistic-production-incident-scenario"
+        },
+        {
+          "level": 3,
+          "text": "10. RCA & Interview Questions",
+          "id": "10-rca-interview-questions"
+        },
+        {
+          "level": 2,
+          "text": "Failure 3: Argo CD Stuck OutOfSync, Degraded, CRD Limit & Sync-Wave Deadlock",
+          "id": "failure-3-argo-cd-stuck-outofsync-degraded-crd-limit-sync-wave-deadlock"
+        },
+        {
+          "level": 3,
+          "text": "1. Symptoms & Business Impact",
+          "id": "1-symptoms-business-impact-2"
+        },
+        {
+          "level": 3,
+          "text": "2. Possible Root Causes",
+          "id": "2-possible-root-causes-2"
+        },
+        {
+          "level": 3,
+          "text": "3. Commands & Tools to Investigate",
+          "id": "3-commands-tools-to-investigate-1"
+        },
+        {
+          "level": 3,
+          "text": "4. How to Interpret Output",
+          "id": "4-how-to-interpret-output-1"
+        },
+        {
+          "level": 3,
+          "text": "5. Step-by-Step Diagnosis",
+          "id": "5-step-by-step-diagnosis-1"
+        },
+        {
+          "level": 3,
+          "text": "6. Immediate Mitigation",
+          "id": "6-immediate-mitigation-1"
+        },
+        {
+          "level": 3,
+          "text": "7. Permanent Resolution",
+          "id": "7-permanent-resolution-1"
+        },
+        {
+          "level": 3,
+          "text": "8. Preventive Controls & Alerts",
+          "id": "8-preventive-controls-alerts-1"
+        },
+        {
+          "level": 3,
+          "text": "9. Realistic Production Incident Scenario",
+          "id": "9-realistic-production-incident-scenario-1"
+        },
+        {
+          "level": 3,
+          "text": "10. RCA & Interview Questions",
+          "id": "10-rca-interview-questions-1"
+        },
+        {
+          "level": 2,
+          "text": "Official References",
+          "id": "official-references"
+        }
+      ],
+      "urls": [
+        "https://<JENKINS_URL",
+        "https://developer.hashicorp.com/terraform/language/state",
+        "https://learn.microsoft.com/en-us/azure/developer/github/connect-from-azure-openid-connect",
+        "https://argo-cd.readthedocs.io/en/stable/user-guide/sync-options/"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Production Troubleshooting University — Terraform, CI/CD & Argo CD GitOps Failures Level 3–4 · Module 22.4 · Covers Terraform state/drift/provider outages, Jenkins/GitHub Actions/Azure DevOps pipeline failures, and Argo …"
+    },
+    {
+      "id": "22-production-troubleshooting-university__05-data-messaging-iam-and-observability",
+      "title": "Production Troubleshooting University — Databases, Redis, Kafka, IAM & Observability",
+      "path": "22-production-troubleshooting-university/05-data-messaging-iam-and-observability.md",
+      "file": "content/files/22-production-troubleshooting-university__05-data-messaging-iam-and-observability.md",
+      "moduleId": "22-production-troubleshooting-university",
+      "moduleName": "Production Troubleshooting University",
+      "category": "Production Troubleshooting",
+      "level": "L4",
+      "docType": "troubleshooting",
+      "difficulty": "Senior",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing exercises/self-check.",
+      "qualitySignals": {
+        "wordCount": 1160,
+        "lineCount": 186,
+        "codeBlocks": 5,
+        "mermaidDiagrams": 0,
+        "urlCount": 4,
+        "headingCount": 39,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
+      "wordCount": 1160,
+      "estMinutes": 6,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Failure 1: PostgreSQL / SQL Connection Pool Exhaustion & Deadlocks",
+          "id": "failure-1-postgresql-sql-connection-pool-exhaustion-deadlocks"
+        },
+        {
+          "level": 3,
+          "text": "1. Symptoms & Business Impact",
+          "id": "1-symptoms-business-impact"
+        },
+        {
+          "level": 3,
+          "text": "2. Possible Root Causes",
+          "id": "2-possible-root-causes"
+        },
+        {
+          "level": 3,
+          "text": "3. Commands & Tools to Investigate",
+          "id": "3-commands-tools-to-investigate"
+        },
+        {
+          "level": 3,
+          "text": "4. How to Interpret Output",
+          "id": "4-how-to-interpret-output"
+        },
+        {
+          "level": 3,
+          "text": "5. Step-by-Step Diagnosis",
+          "id": "5-step-by-step-diagnosis"
+        },
+        {
+          "level": 3,
+          "text": "6. Immediate Mitigation",
+          "id": "6-immediate-mitigation"
+        },
+        {
+          "level": 3,
+          "text": "7. Permanent Resolution",
+          "id": "7-permanent-resolution"
+        },
+        {
+          "level": 3,
+          "text": "8. Preventive Controls & Alerts",
+          "id": "8-preventive-controls-alerts"
+        },
+        {
+          "level": 3,
+          "text": "9. Realistic Production Incident Scenario",
+          "id": "9-realistic-production-incident-scenario"
+        },
+        {
+          "level": 3,
+          "text": "10. RCA & Interview Questions",
+          "id": "10-rca-interview-questions"
+        },
+        {
+          "level": 2,
+          "text": "Failure 2: Redis Eviction Storms, Hot Keys & TLS Disconnects",
+          "id": "failure-2-redis-eviction-storms-hot-keys-tls-disconnects"
+        },
+        {
+          "level": 3,
+          "text": "1. Symptoms & Business Impact",
+          "id": "1-symptoms-business-impact-1"
+        },
+        {
+          "level": 3,
+          "text": "2. Commands & Tools to Investigate",
+          "id": "2-commands-tools-to-investigate"
+        },
+        {
+          "level": 3,
+          "text": "3. How to Interpret Output",
+          "id": "3-how-to-interpret-output"
+        },
+        {
+          "level": 3,
+          "text": "4. Immediate Mitigation & Permanent Resolution",
+          "id": "4-immediate-mitigation-permanent-resolution"
+        },
+        {
+          "level": 3,
+          "text": "5. Preventive Controls & Alerts",
+          "id": "5-preventive-controls-alerts"
+        },
+        {
+          "level": 3,
+          "text": "6. Realistic Production Incident Scenario & Interview Qs",
+          "id": "6-realistic-production-incident-scenario-interview-qs"
+        },
+        {
+          "level": 2,
+          "text": "Failure 3: Kafka (KRaft) Consumer Lag Growth & Rebalance Storms",
+          "id": "failure-3-kafka-kraft-consumer-lag-growth-rebalance-storms"
+        },
+        {
+          "level": 3,
+          "text": "1. Symptoms & Business Impact",
+          "id": "1-symptoms-business-impact-2"
+        },
+        {
+          "level": 3,
+          "text": "2. Possible Root Causes",
+          "id": "2-possible-root-causes-1"
+        },
+        {
+          "level": 3,
+          "text": "3. Commands & Tools to Investigate",
+          "id": "3-commands-tools-to-investigate-1"
+        },
+        {
+          "level": 3,
+          "text": "4. How to Interpret Output",
+          "id": "4-how-to-interpret-output-1"
+        },
+        {
+          "level": 3,
+          "text": "5. Immediate Mitigation & Permanent Resolution",
+          "id": "5-immediate-mitigation-permanent-resolution"
+        },
+        {
+          "level": 3,
+          "text": "6. Preventive Controls & Alerts",
+          "id": "6-preventive-controls-alerts"
+        },
+        {
+          "level": 3,
+          "text": "7. RCA & Interview Questions",
+          "id": "7-rca-interview-questions"
+        },
+        {
+          "level": 2,
+          "text": "Failure 4: IAM / OAuth2 / JWT / Workload Identity Failures",
+          "id": "failure-4-iam-oauth2-jwt-workload-identity-failures"
+        },
+        {
+          "level": 3,
+          "text": "1. Symptoms & Business Impact",
+          "id": "1-symptoms-business-impact-3"
+        },
+        {
+          "level": 3,
+          "text": "2. Commands & Tools to Investigate",
+          "id": "2-commands-tools-to-investigate-1"
+        },
+        {
+          "level": 3,
+          "text": "3. How to Interpret Output",
+          "id": "3-how-to-interpret-output-1"
+        },
+        {
+          "level": 3,
+          "text": "4. Permanent Resolution & Alerts",
+          "id": "4-permanent-resolution-alerts"
+        },
+        {
+          "level": 3,
+          "text": "5. Realistic Production Incident Scenario & Interview Qs",
+          "id": "5-realistic-production-incident-scenario-interview-qs"
+        },
+        {
+          "level": 2,
+          "text": "Failure 5: Monitoring, Observability & Distributed Systems Blindness",
+          "id": "failure-5-monitoring-observability-distributed-systems-blindness"
+        },
+        {
+          "level": 3,
+          "text": "1. Symptoms & Business Impact",
+          "id": "1-symptoms-business-impact-4"
+        },
+        {
+          "level": 3,
+          "text": "2. Possible Root Causes",
+          "id": "2-possible-root-causes-2"
+        },
+        {
+          "level": 3,
+          "text": "3. Commands & Tools to Investigate",
+          "id": "3-commands-tools-to-investigate-2"
+        },
+        {
+          "level": 3,
+          "text": "4. Immediate Mitigation & Permanent Resolution",
+          "id": "4-immediate-mitigation-permanent-resolution-1"
+        },
+        {
+          "level": 3,
+          "text": "5. Interview Question",
+          "id": "5-interview-question"
+        },
+        {
+          "level": 2,
+          "text": "Official References",
+          "id": "official-references"
+        }
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/current/monitoring-stats.html",
+        "https://redis.io/docs/latest/develop/use/eviction/",
+        "https://kafka.apache.org/documentation/",
+        "https://opentelemetry.io/docs/collector/troubleshooting/"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Production Troubleshooting University — Databases, Redis, Kafka, IAM & Observability Level 4–5 · Module 22.5 · Covers data-tier saturation, messaging lag, token/identity outages, and observability blindness using the 11-…"
+    },
+    {
+      "id": "23-policy-and-governance-university__01-governance-model-and-kubernetes-native-controls",
+      "title": "Governance Model & Kubernetes-Native Policy Controls",
+      "path": "23-policy-and-governance-university/01-governance-model-and-kubernetes-native-controls.md",
+      "file": "content/files/23-policy-and-governance-university__01-governance-model-and-kubernetes-native-controls.md",
+      "moduleId": "23-policy-and-governance-university",
+      "moduleName": "Policy & Governance University",
+      "category": "Policy & Governance",
+      "level": "L4",
+      "docType": "note",
+      "difficulty": "Senior",
+      "qualityStatus": "Needs Hands-On Validation",
+      "qualityReason": "References unexecuted cloud templates/commands; validate in a sandbox before production use.",
+      "qualitySignals": {
+        "wordCount": 1342,
+        "lineCount": 272,
+        "codeBlocks": 6,
+        "mermaidDiagrams": 0,
+        "urlCount": 4,
+        "headingCount": 20,
+        "hasExerciseOrLab": true,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": true,
+        "declaredMinutes": null
+      },
+      "wordCount": 1342,
+      "estMinutes": 6,
+      "headings": [
+        {
+          "level": 2,
+          "text": "0. The Governance Control Taxonomy: Preventive vs. Detective vs. Corrective",
+          "id": "0-the-governance-control-taxonomy-preventive-vs-detective-vs-corrective"
+        },
+        {
+          "level": 2,
+          "text": "1. Pod Security Standards (PSS) & Pod Security Admission (PSA)",
+          "id": "1-pod-security-standards-pss-pod-security-admission-psa"
+        },
+        {
+          "level": 3,
+          "text": "Namespace Enforcement Configuration (Audit vs. Warn vs. Enforce)",
+          "id": "namespace-enforcement-configuration-audit-vs-warn-vs-enforce"
+        },
+        {
+          "level": 3,
+          "text": "Positive vs. Negative Test Cases",
+          "id": "positive-vs-negative-test-cases"
+        },
+        {
+          "level": 3,
+          "text": "Troubleshooting PSA Rejections",
+          "id": "troubleshooting-psa-rejections"
+        },
+        {
+          "level": 2,
+          "text": "2. ResourceQuota & LimitRange",
+          "id": "2-resourcequota-limitrange"
+        },
+        {
+          "level": 3,
+          "text": "Critical Gotcha (Production Outage Classic)",
+          "id": "critical-gotcha-production-outage-classic"
+        },
+        {
+          "level": 3,
+          "text": "Positive / Negative Tests",
+          "id": "positive-negative-tests"
+        },
+        {
+          "level": 2,
+          "text": "3. Requests, Limits & QoS Classes Governance",
+          "id": "3-requests-limits-qos-classes-governance"
+        },
+        {
+          "level": 3,
+          "text": "Governance Policy Recommendations",
+          "id": "governance-policy-recommendations"
+        },
+        {
+          "level": 2,
+          "text": "4. RBAC, ServiceAccounts & Workload Identity",
+          "id": "4-rbac-serviceaccounts-workload-identity"
+        },
+        {
+          "level": 3,
+          "text": "Least-Privilege Rules",
+          "id": "least-privilege-rules"
+        },
+        {
+          "level": 3,
+          "text": "Troubleshooting RBAC",
+          "id": "troubleshooting-rbac"
+        },
+        {
+          "level": 2,
+          "text": "5. NetworkPolicy & Zero-Trust Microsegmentation",
+          "id": "5-networkpolicy-zero-trust-microsegmentation"
+        },
+        {
+          "level": 3,
+          "text": "Baseline Pattern: Default-Deny + Explicit DNS Egress + Explicit Ingress",
+          "id": "baseline-pattern-default-deny-explicit-dns-egress-explicit-ingress"
+        },
+        {
+          "level": 3,
+          "text": "Critical Trap: DNS Label & Outage",
+          "id": "critical-trap-dns-label-outage"
+        },
+        {
+          "level": 3,
+          "text": "Security Implications & Rollout/Rollback",
+          "id": "security-implications-rolloutrollback"
+        },
+        {
+          "level": 2,
+          "text": "Companion Executable Config",
+          "id": "companion-executable-config"
+        },
+        {
+          "level": 2,
+          "text": "References",
+          "id": "references"
+        },
+        {
+          "level": 2,
+          "text": "Interview Questions (Senior / Principal)",
+          "id": "interview-questions-senior-principal"
+        }
+      ],
+      "urls": [
+        "https://kubernetes.io/docs/concepts/security/pod-security-standards/",
+        "https://kubernetes.io/docs/concepts/policy/resource-quotas/",
+        "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+        "https://kubernetes.io/docs/concepts/security/rbac-good-practices/"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Governance Model & Kubernetes-Native Policy Controls Status Note: Policies and manifests in this lesson are written against current upstream Kubernetes APIs and marked Needs Hands-On Validation until you execute them aga…"
+    },
+    {
+      "id": "23-policy-and-governance-university__02-admission-opa-gatekeeper-and-kyverno",
+      "title": "Admission Controllers, OPA/Rego/Gatekeeper & Kyverno",
+      "path": "23-policy-and-governance-university/02-admission-opa-gatekeeper-and-kyverno.md",
+      "file": "content/files/23-policy-and-governance-university__02-admission-opa-gatekeeper-and-kyverno.md",
+      "moduleId": "23-policy-and-governance-university",
+      "moduleName": "Policy & Governance University",
+      "category": "Policy & Governance",
+      "level": "L4",
+      "docType": "note",
+      "difficulty": "Senior",
+      "qualityStatus": "Needs Hands-On Validation",
+      "qualityReason": "References unexecuted cloud templates/commands; validate in a sandbox before production use.",
+      "qualitySignals": {
+        "wordCount": 732,
+        "lineCount": 227,
+        "codeBlocks": 6,
+        "mermaidDiagrams": 0,
+        "urlCount": 3,
+        "headingCount": 14,
+        "hasExerciseOrLab": true,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": true,
+        "declaredMinutes": null
+      },
+      "wordCount": 732,
+      "estMinutes": 3,
+      "headings": [
+        {
+          "level": 2,
+          "text": "6. Kubernetes Admission Controllers & Webhooks",
+          "id": "6-kubernetes-admission-controllers-webhooks"
+        },
+        {
+          "level": 3,
+          "text": "Key Operational & Security Safeguards for Webhooks",
+          "id": "key-operational-security-safeguards-for-webhooks"
+        },
+        {
+          "level": 2,
+          "text": "7. OPA (Open Policy Agent), Rego & Gatekeeper",
+          "id": "7-opa-open-policy-agent-rego-gatekeeper"
+        },
+        {
+          "level": 3,
+          "text": "Core Gatekeeper Architecture",
+          "id": "core-gatekeeper-architecture"
+        },
+        {
+          "level": 3,
+          "text": "Example: Require Standard Cost & Owner Labels",
+          "id": "example-require-standard-cost-owner-labels"
+        },
+        {
+          "level": 3,
+          "text": "Positive & Negative Unit Testing with opa test / gator test",
+          "id": "positive-negative-unit-testing-with-opa-test-gator-test"
+        },
+        {
+          "level": 3,
+          "text": "Troubleshooting Gatekeeper",
+          "id": "troubleshooting-gatekeeper"
+        },
+        {
+          "level": 2,
+          "text": "8. Kyverno (Kubernetes-Native Policy Engine)",
+          "id": "8-kyverno-kubernetes-native-policy-engine"
+        },
+        {
+          "level": 3,
+          "text": "Kyverno vs. OPA Gatekeeper vs. CEL",
+          "id": "kyverno-vs-opa-gatekeeper-vs-cel"
+        },
+        {
+          "level": 3,
+          "text": "Example: Validate Non-Root + Disallow :latest",
+          "id": "example-validate-non-root-disallow-latest"
+        },
+        {
+          "level": 3,
+          "text": "Local CLI Testing (kyverno test)",
+          "id": "local-cli-testing-kyverno-test"
+        },
+        {
+          "level": 2,
+          "text": "Companion Executable Configs",
+          "id": "companion-executable-configs"
+        },
+        {
+          "level": 2,
+          "text": "References",
+          "id": "references"
+        },
+        {
+          "level": 2,
+          "text": "Interview Questions (Senior / Principal)",
+          "id": "interview-questions-senior-principal"
+        }
+      ],
+      "urls": [
+        "https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/",
+        "https://open-policy-agent.github.io/gatekeeper/website/docs/",
+        "https://kyverno.io/docs/"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Admission Controllers, OPA/Rego/Gatekeeper & Kyverno Status Note: Policies and manifests in this lesson are written against Kubernetes v1.30+, Gatekeeper v3, OPA/Rego v1, and Kyverno v1.12+, and are marked Needs Hands-On…"
+    },
+    {
+      "id": "23-policy-and-governance-university__03-cloud-and-iac-policy-as-code",
+      "title": "Cloud & IaC Policy-as-Code (Azure Policy, AWS SCPs, GCP Org Policies, Terraform)",
+      "path": "23-policy-and-governance-university/03-cloud-and-iac-policy-as-code.md",
+      "file": "content/files/23-policy-and-governance-university__03-cloud-and-iac-policy-as-code.md",
+      "moduleId": "23-policy-and-governance-university",
+      "moduleName": "Policy & Governance University",
+      "category": "Policy & Governance",
+      "level": "L4",
+      "docType": "note",
+      "difficulty": "Senior",
+      "qualityStatus": "Needs Hands-On Validation",
+      "qualityReason": "References unexecuted cloud templates/commands; validate in a sandbox before production use.",
+      "qualitySignals": {
+        "wordCount": 836,
+        "lineCount": 190,
+        "codeBlocks": 5,
+        "mermaidDiagrams": 0,
+        "urlCount": 4,
+        "headingCount": 14,
+        "hasExerciseOrLab": true,
+        "hasTroubleshootingOrMistakes": false,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": true,
+        "declaredMinutes": null
+      },
+      "wordCount": 836,
+      "estMinutes": 4,
+      "headings": [
+        {
+          "level": 2,
+          "text": "9. Azure Policy (Including Azure Policy for AKS)",
+          "id": "9-azure-policy-including-azure-policy-for-aks"
+        },
+        {
+          "level": 3,
+          "text": "Key Effects (Mapped to Control Taxonomy)",
+          "id": "key-effects-mapped-to-control-taxonomy"
+        },
+        {
+          "level": 3,
+          "text": "Example: Deny Public Network Access on Azure Storage Accounts (Custom Azure Policy Rule)",
+          "id": "example-deny-public-network-access-on-azure-storage-accounts-custom-azure-policy-rule"
+        },
+        {
+          "level": 2,
+          "text": "10. AWS Organizations & Service Control Policies (SCPs)",
+          "id": "10-aws-organizations-service-control-policies-scps"
+        },
+        {
+          "level": 3,
+          "text": "Example: Region Restriction + Prevent Leaving Org + Protect CloudTrail",
+          "id": "example-region-restriction-prevent-leaving-org-protect-cloudtrail"
+        },
+        {
+          "level": 2,
+          "text": "11. GCP Organization Policies",
+          "id": "11-gcp-organization-policies"
+        },
+        {
+          "level": 3,
+          "text": "High-Value Baseline Constraints",
+          "id": "high-value-baseline-constraints"
+        },
+        {
+          "level": 2,
+          "text": "12. Terraform IaC Policy-as-Code (Shift-Left Governance)",
+          "id": "12-terraform-iac-policy-as-code-shift-left-governance"
+        },
+        {
+          "level": 3,
+          "text": "Tooling Comparison",
+          "id": "tooling-comparison"
+        },
+        {
+          "level": 3,
+          "text": "Example: Rego Policy Blocking Public Storage & Missing Encryption (tfplan.json)",
+          "id": "example-rego-policy-blocking-public-storage-missing-encryption-tfplanjson"
+        },
+        {
+          "level": 3,
+          "text": "Positive & Negative Test Commands (See Lab 06)",
+          "id": "positive-negative-test-commands-see-lab-06"
+        },
+        {
+          "level": 2,
+          "text": "Companion Executable Config",
+          "id": "companion-executable-config"
+        },
+        {
+          "level": 2,
+          "text": "References",
+          "id": "references"
+        },
+        {
+          "level": 2,
+          "text": "Interview Questions (Senior / Principal)",
+          "id": "interview-questions-senior-principal"
+        }
+      ],
+      "urls": [
+        "https://learn.microsoft.com/en-us/azure/governance/policy/",
+        "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+        "https://cloud.google.com/resource-manager/docs/organization-policy/overview",
+        "https://www.conftest.dev/"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Cloud & IaC Policy-as-Code (Azure Policy, AWS SCPs, GCP Org Policies, Terraform) Status Note: Cloud policy snippets and Rego examples are grounded in official provider structures and marked Needs Hands-On Validation unti…"
+    },
+    {
+      "id": "23-policy-and-governance-university__04-supply-chain-secrets-cicd-and-rollout",
+      "title": "Supply Chain Security, Secrets, CI/CD Gates, Reporting & Safe Rollout",
+      "path": "23-policy-and-governance-university/04-supply-chain-secrets-cicd-and-rollout.md",
+      "file": "content/files/23-policy-and-governance-university__04-supply-chain-secrets-cicd-and-rollout.md",
+      "moduleId": "23-policy-and-governance-university",
+      "moduleName": "Policy & Governance University",
+      "category": "Policy & Governance",
+      "level": "L4",
+      "docType": "note",
+      "difficulty": "Senior",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing exercises/self-check.",
+      "qualitySignals": {
+        "wordCount": 1049,
+        "lineCount": 140,
+        "codeBlocks": 2,
+        "mermaidDiagrams": 0,
+        "urlCount": 7,
+        "headingCount": 14,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
+      "wordCount": 1049,
+      "estMinutes": 5,
+      "headings": [
+        {
+          "level": 2,
+          "text": "13. Container Image Security & Signed Artifacts",
+          "id": "13-container-image-security-signed-artifacts"
+        },
+        {
+          "level": 3,
+          "text": "Kyverno verifyImages Example (Conceptual — Verify Exact Issuer/Subject)",
+          "id": "kyverno-verifyimages-example-conceptual-verify-exact-issuersubject"
+        },
+        {
+          "level": 2,
+          "text": "14. Secrets Management & Compliance Policies",
+          "id": "14-secrets-management-compliance-policies"
+        },
+        {
+          "level": 3,
+          "text": "Non-Negotiable Rules",
+          "id": "non-negotiable-rules"
+        },
+        {
+          "level": 3,
+          "text": "Policy Check Examples",
+          "id": "policy-check-examples"
+        },
+        {
+          "level": 2,
+          "text": "15. CI/CD Quality & Security Gates",
+          "id": "15-cicd-quality-security-gates"
+        },
+        {
+          "level": 2,
+          "text": "16. Governance Reporting, Exemptions & Remediation",
+          "id": "16-governance-reporting-exemptions-remediation"
+        },
+        {
+          "level": 3,
+          "text": "Required Exemption Record Fields",
+          "id": "required-exemption-record-fields"
+        },
+        {
+          "level": 3,
+          "text": "Detective Reporting Stack",
+          "id": "detective-reporting-stack"
+        },
+        {
+          "level": 2,
+          "text": "17. Policy Rollout, Testing, Versioning & Rollback",
+          "id": "17-policy-rollout-testing-versioning-rollback"
+        },
+        {
+          "level": 3,
+          "text": "Safe 5-Stage Policy Lifecycle (Zero-Outage Governance)",
+          "id": "safe-5-stage-policy-lifecycle-zero-outage-governance"
+        },
+        {
+          "level": 3,
+          "text": "Versioning & Emergency Rollback",
+          "id": "versioning-emergency-rollback"
+        },
+        {
+          "level": 2,
+          "text": "References",
+          "id": "references"
+        },
+        {
+          "level": 2,
+          "text": "Interview Questions (Senior / Principal)",
+          "id": "interview-questions-senior-principal"
+        }
+      ],
+      "urls": [
+        "https://github.com/my-org/*/.github/workflows/release.yml@refs/heads/main",
+        "https://token.actions.githubusercontent.com",
+        "https://rekor.sigstore.dev",
+        "https://docs.sigstore.dev/",
+        "https://kyverno.io/docs/writing-policies/verify-images/",
+        "https://csrc.nist.gov/projects/ssdf",
+        "https://secrets-store-csi-driver.sigs.k8s.io/"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Supply Chain Security, Secrets, CI/CD Gates, Reporting & Safe Rollout Status Note: All workflows and controls in this lesson are written for modern DevSecOps practices (CycloneDX/SPDX SBOMs, Sigstore Cosign, keyless OIDC…"
+    },
+    {
+      "id": "24-production-engineering-scenarios__01-k8s-and-platform-incidents",
+      "title": "Production Engineering Scenarios: Kubernetes & Platform Incidents (Scenarios 1–6)",
+      "path": "24-production-engineering-scenarios/01-k8s-and-platform-incidents.md",
+      "file": "content/files/24-production-engineering-scenarios__01-k8s-and-platform-incidents.md",
+      "moduleId": "24-production-engineering-scenarios",
+      "moduleName": "Production Engineering Scenarios",
+      "category": "Incident Scenarios",
+      "level": "L5",
+      "docType": "troubleshooting",
+      "difficulty": "Architect",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing exercises/self-check, official references.",
+      "qualitySignals": {
+        "wordCount": 1688,
+        "lineCount": 113,
+        "codeBlocks": 0,
+        "mermaidDiagrams": 0,
+        "urlCount": 0,
+        "headingCount": 6,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
+      "wordCount": 1688,
+      "estMinutes": 8,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Scenario 1: Multi-Service Memory Leak After a Minor Platform Release",
+          "id": "scenario-1-multi-service-memory-leak-after-a-minor-platform-release"
+        },
+        {
+          "level": 2,
+          "text": "Scenario 2: Works in CI & Staging, Fails Immediately in Production",
+          "id": "scenario-2-works-in-ci-staging-fails-immediately-in-production"
+        },
+        {
+          "level": 2,
+          "text": "Scenario 3: Cluster Shows Plenty of Free CPU, Yet Pods Are Stuck Pending",
+          "id": "scenario-3-cluster-shows-plenty-of-free-cpu-yet-pods-are-stuck-pending"
+        },
+        {
+          "level": 2,
+          "text": "Scenario 4: A New Security Policy Unexpectedly Blocks Production Deployments",
+          "id": "scenario-4-a-new-security-policy-unexpectedly-blocks-production-deployments"
+        },
+        {
+          "level": 2,
+          "text": "Scenario 5: Expired TLS Certificate Causes Customer-Facing Outage",
+          "id": "scenario-5-expired-tls-certificate-causes-customer-facing-outage"
+        },
+        {
+          "level": 2,
+          "text": "Scenario 6: Unexpected AKS Cloud Cost Spike (+65% in One Week)",
+          "id": "scenario-6-unexpected-aks-cloud-cost-spike-65-in-one-week"
+        }
+      ],
+      "urls": [],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Production Engineering Scenarios: Kubernetes & Platform Incidents (Scenarios 1–6) Each scenario walks through the exact Principal-level decision loop expected in real outages and L4/L5 technical interviews: Investigation…"
+    },
+    {
+      "id": "24-production-engineering-scenarios__02-iac-security-data-and-gitops-incidents",
+      "title": "Production Engineering Scenarios: IaC, Security, Data & GitOps (Scenarios 7–12)",
+      "path": "24-production-engineering-scenarios/02-iac-security-data-and-gitops-incidents.md",
+      "file": "content/files/24-production-engineering-scenarios__02-iac-security-data-and-gitops-incidents.md",
+      "moduleId": "24-production-engineering-scenarios",
+      "moduleName": "Production Engineering Scenarios",
+      "category": "Incident Scenarios",
+      "level": "L5",
+      "docType": "troubleshooting",
+      "difficulty": "Architect",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing exercises/self-check, troubleshooting/mistakes, official references.",
+      "qualitySignals": {
+        "wordCount": 1753,
+        "lineCount": 113,
+        "codeBlocks": 0,
+        "mermaidDiagrams": 0,
+        "urlCount": 0,
+        "headingCount": 6,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": false,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
+      "wordCount": 1753,
+      "estMinutes": 8,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Scenario 7: Terraform Plans to Accidentally Destroy/Replace Production Resources",
+          "id": "scenario-7-terraform-plans-to-accidentally-destroyreplace-production-resources"
+        },
+        {
+          "level": 2,
+          "text": "Scenario 8: Compromised Container Image Detected in CI/CD Pipeline",
+          "id": "scenario-8-compromised-container-image-detected-in-cicd-pipeline"
+        },
+        {
+          "level": 2,
+          "text": "Scenario 9: Intermittent Cross-Service Latency Spikes (p99 Jumps 80ms → 4.5s)",
+          "id": "scenario-9-intermittent-cross-service-latency-spikes-p99-jumps-80ms-45s"
+        },
+        {
+          "level": 2,
+          "text": "Scenario 10: Database Connection Pool Exhaustion",
+          "id": "scenario-10-database-connection-pool-exhaustion"
+        },
+        {
+          "level": 2,
+          "text": "Scenario 11: Argo CD Application Permanently Stuck OutOfSync",
+          "id": "scenario-11-argo-cd-application-permanently-stuck-outofsync"
+        },
+        {
+          "level": 2,
+          "text": "Scenario 12: Kafka Consumer Lag Climbing Continuously",
+          "id": "scenario-12-kafka-consumer-lag-climbing-continuously"
+        }
+      ],
+      "urls": [],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Production Engineering Scenarios: IaC, Security, Data & GitOps (Scenarios 7–12) Companion to Part 1 — covers Investigation → Decisions & Trade-offs → Immediate Mitigation → Permanent Recovery → Prevention for Terraform, …"
+    },
+    {
       "id": "interview-preparation__README",
-      "title": "Global DevOps & Cloud Engineering Interview Preparation Knowledge Base",
+      "title": "Global DevOps & Cloud Engineering Knowledge Base (`interview-preparation/`)",
       "path": "interview-preparation/README.md",
       "file": "content/files/interview-preparation__README.md",
       "moduleId": "governance",
       "moduleName": "Audit, Licenses & Provenance",
       "category": "Governance",
       "level": "L0",
-      "docType": "note",
+      "docType": "governance",
       "difficulty": "Beginner",
-      "wordCount": 483,
+      "qualityStatus": "Complete",
+      "qualityReason": "Governance document (459 words, 5 sections).",
+      "qualitySignals": {
+        "wordCount": 459,
+        "lineCount": 62,
+        "codeBlocks": 0,
+        "mermaidDiagrams": 0,
+        "urlCount": 0,
+        "headingCount": 5,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 2,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
+      "wordCount": 459,
       "estMinutes": 2,
       "headings": [
         {
           "level": 2,
-          "text": "Quick Navigation",
-          "id": "quick-navigation"
-        },
-        {
-          "level": 3,
-          "text": "Governance",
-          "id": "governance"
-        },
-        {
-          "level": 3,
-          "text": "Phase 1 — Completed Foundation & Flagship Modules",
-          "id": "phase-1-completed-foundation-flagship-modules"
-        },
-        {
-          "level": 3,
-          "text": "Queued Modules (Tracked Honestly in CONTENT-STATUS.md)",
-          "id": "queued-modules-tracked-honestly-in-content-statusmd"
+          "text": "Governance & Audit",
+          "id": "governance-audit"
         },
         {
           "level": 2,
-          "text": "How to Use This System",
-          "id": "how-to-use-this-system"
+          "text": "Complete Module Directory (All 31 Folders)",
+          "id": "complete-module-directory-all-31-folders"
+        },
+        {
+          "level": 3,
+          "text": "Beginner Entry (Levels L0–L1)",
+          "id": "beginner-entry-levels-l0l1"
+        },
+        {
+          "level": 3,
+          "text": "Core DevOps & Cloud (Levels L2–L3)",
+          "id": "core-devops-cloud-levels-l2l3"
+        },
+        {
+          "level": 3,
+          "text": "Advanced, Senior & Architect (Levels L4–L6)",
+          "id": "advanced-senior-architect-levels-l4l6"
         }
       ],
       "urls": [],
       "needsVerification": true,
       "hasCostWarning": false,
       "isLocalFree": false,
-      "summary": "Global DevOps & Cloud Engineering Interview Preparation Knowledge Base Owner: Pogiri Sai Venkata Narasimha Rao Profile: Senior DevOps Engineer DevSecOps Azure Cloud & AI Platform Engineer (4.5+ years) Target Roles: Senio…"
+      "summary": "Global DevOps & Cloud Engineering Knowledge Base (interview-preparation/) Single Source of Truth for Status: Do not maintain manual status labels here. Always read ../CONTENT-STATUS.md (auto-generated from curriculum-man…"
     },
     {
       "id": "cheat-sheets__README",
@@ -3116,8 +6261,24 @@
       "level": "L1",
       "docType": "cheat-sheet",
       "difficulty": "Intermediate",
+      "qualityStatus": "Complete",
+      "qualityReason": "Reference command sheet (8 code blocks across 8 topics).",
+      "qualitySignals": {
+        "wordCount": 44,
+        "lineCount": 93,
+        "codeBlocks": 8,
+        "mermaidDiagrams": 0,
+        "urlCount": 0,
+        "headingCount": 8,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
       "wordCount": 44,
-      "estMinutes": 2,
+      "estMinutes": 1,
       "headings": [
         {
           "level": 2,
@@ -3177,6 +6338,22 @@
       "level": "L0",
       "docType": "glossary",
       "difficulty": "Beginner",
+      "qualityStatus": "Complete",
+      "qualityReason": "Plain-English glossary (519 words).",
+      "qualitySignals": {
+        "wordCount": 519,
+        "lineCount": 33,
+        "codeBlocks": 0,
+        "mermaidDiagrams": 0,
+        "urlCount": 0,
+        "headingCount": 0,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
       "wordCount": 519,
       "estMinutes": 2,
       "headings": [],
@@ -3197,8 +6374,24 @@
       "level": "L2",
       "docType": "lab",
       "difficulty": "Senior",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing depth (207/650w).",
+      "qualitySignals": {
+        "wordCount": 207,
+        "lineCount": 105,
+        "codeBlocks": 8,
+        "mermaidDiagrams": 1,
+        "urlCount": 1,
+        "headingCount": 13,
+        "hasExerciseOrLab": true,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
       "wordCount": 207,
-      "estMinutes": 2,
+      "estMinutes": 1,
       "headings": [
         {
           "level": 2,
@@ -3285,8 +6478,24 @@
       "level": "L2",
       "docType": "lab",
       "difficulty": "Intermediate",
+      "qualityStatus": "Needs Hands-On Validation",
+      "qualityReason": "References unexecuted cloud templates/commands; validate in a sandbox before production use.",
+      "qualitySignals": {
+        "wordCount": 203,
+        "lineCount": 105,
+        "codeBlocks": 5,
+        "mermaidDiagrams": 0,
+        "urlCount": 2,
+        "headingCount": 8,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": false,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": true,
+        "declaredMinutes": null
+      },
       "wordCount": 203,
-      "estMinutes": 2,
+      "estMinutes": 1,
       "headings": [
         {
           "level": 2,
@@ -3349,8 +6558,24 @@
       "level": "L2",
       "docType": "lab",
       "difficulty": "Intermediate",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing depth (160/650w), exercises/self-check.",
+      "qualitySignals": {
+        "wordCount": 160,
+        "lineCount": 95,
+        "codeBlocks": 5,
+        "mermaidDiagrams": 1,
+        "urlCount": 3,
+        "headingCount": 9,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": null
+      },
       "wordCount": 160,
-      "estMinutes": 2,
+      "estMinutes": 1,
       "headings": [
         {
           "level": 2,
@@ -3409,6 +6634,336 @@
       "summary": "Lab 03 — Local OpenTelemetry, Prometheus & Grafana Observability Stack Cost Warning: Free / Local Only — runs entirely inside Docker Compose on your laptop. 1. Objective Understand how metrics, logs, and traces flow thro…"
     },
     {
+      "id": "labs__04-k8s-failure-injection-and-debug-lab",
+      "title": "Lab 04 — Kubernetes Failure Injection & Diagnostic Lab (`kind`, $0 Local Cost)",
+      "path": "labs/04-k8s-failure-injection-and-debug-lab.md",
+      "file": "content/files/labs__04-k8s-failure-injection-and-debug-lab.md",
+      "moduleId": "labs",
+      "moduleName": "Practical Hands-On Labs",
+      "category": "Practical Labs",
+      "level": "L2",
+      "docType": "lab",
+      "difficulty": "Intermediate",
+      "qualityStatus": "Needs Hands-On Validation",
+      "qualityReason": "References unexecuted cloud templates/commands; validate in a sandbox before production use.",
+      "qualitySignals": {
+        "wordCount": 299,
+        "lineCount": 169,
+        "codeBlocks": 5,
+        "mermaidDiagrams": 0,
+        "urlCount": 0,
+        "headingCount": 8,
+        "hasExerciseOrLab": true,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": true,
+        "declaredMinutes": null
+      },
+      "wordCount": 299,
+      "estMinutes": 1,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Learning Goals",
+          "id": "learning-goals"
+        },
+        {
+          "level": 2,
+          "text": "Prerequisites",
+          "id": "prerequisites"
+        },
+        {
+          "level": 2,
+          "text": "1. Setup Local Cluster",
+          "id": "1-setup-local-cluster"
+        },
+        {
+          "level": 2,
+          "text": "2. Deploy Deliberately Broken Workloads",
+          "id": "2-deploy-deliberately-broken-workloads"
+        },
+        {
+          "level": 2,
+          "text": "3. Diagnostic Exercises (Investigate Before Fixing!)",
+          "id": "3-diagnostic-exercises-investigate-before-fixing"
+        },
+        {
+          "level": 2,
+          "text": "4. Fix & Verify",
+          "id": "4-fix-verify"
+        },
+        {
+          "level": 2,
+          "text": "5. Cleanup",
+          "id": "5-cleanup"
+        },
+        {
+          "level": 2,
+          "text": "Optional Advanced Challenge",
+          "id": "optional-advanced-challenge"
+        }
+      ],
+      "urls": [],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Lab 04 — Kubernetes Failure Injection & Diagnostic Lab (kind, $0 Local Cost) Status: Needs Hands-On Validation — designed for a free local kind cluster on Linux, macOS, or Windows (WSL2). No cloud account required. Learn…"
+    },
+    {
+      "id": "labs__05-kyverno-and-opa-policy-lab",
+      "title": "Lab 05 — Kyverno & OPA Policy-as-Code Lab (`kind` + CLI, $0 Local Cost)",
+      "path": "labs/05-kyverno-and-opa-policy-lab.md",
+      "file": "content/files/labs__05-kyverno-and-opa-policy-lab.md",
+      "moduleId": "labs",
+      "moduleName": "Practical Hands-On Labs",
+      "category": "Practical Labs",
+      "level": "L2",
+      "docType": "lab",
+      "difficulty": "Intermediate",
+      "qualityStatus": "Needs Hands-On Validation",
+      "qualityReason": "References unexecuted cloud templates/commands; validate in a sandbox before production use.",
+      "qualitySignals": {
+        "wordCount": 307,
+        "lineCount": 115,
+        "codeBlocks": 9,
+        "mermaidDiagrams": 0,
+        "urlCount": 1,
+        "headingCount": 11,
+        "hasExerciseOrLab": true,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": true,
+        "declaredMinutes": null
+      },
+      "wordCount": 307,
+      "estMinutes": 1,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Learning Goals",
+          "id": "learning-goals"
+        },
+        {
+          "level": 2,
+          "text": "Prerequisites",
+          "id": "prerequisites"
+        },
+        {
+          "level": 2,
+          "text": "1. Create Local Cluster & Test Native PSA",
+          "id": "1-create-local-cluster-test-native-psa"
+        },
+        {
+          "level": 3,
+          "text": "Negative Test (Must Fail)",
+          "id": "negative-test-must-fail"
+        },
+        {
+          "level": 3,
+          "text": "Positive Test (Must Pass)",
+          "id": "positive-test-must-pass"
+        },
+        {
+          "level": 2,
+          "text": "2. Install Kyverno & Roll Out Audit → Enforce",
+          "id": "2-install-kyverno-roll-out-audit-enforce"
+        },
+        {
+          "level": 2,
+          "text": "3. Promote to Enforce & Verify Blocking",
+          "id": "3-promote-to-enforce-verify-blocking"
+        },
+        {
+          "level": 2,
+          "text": "4. Practice Safe Emergency Rollback",
+          "id": "4-practice-safe-emergency-rollback"
+        },
+        {
+          "level": 2,
+          "text": "5. Verification Checklist",
+          "id": "5-verification-checklist"
+        },
+        {
+          "level": 2,
+          "text": "6. Cleanup",
+          "id": "6-cleanup"
+        },
+        {
+          "level": 2,
+          "text": "Optional Advanced Challenge",
+          "id": "optional-advanced-challenge"
+        }
+      ],
+      "urls": [
+        "https://kyverno.github.io/kyverno/"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Lab 05 — Kyverno & OPA Policy-as-Code Lab (kind + CLI, $0 Local Cost) Status: Needs Hands-On Validation — runs 100% locally with free open-source tools. No paid cloud subscription required. Learning Goals 1. Test Kuberne…"
+    },
+    {
+      "id": "labs__06-local-terraform-opa-policy-lab",
+      "title": "Lab 06 — Local Terraform IaC Policy-as-Code Lab (`conftest` & `trivy`, $0 Cost)",
+      "path": "labs/06-local-terraform-opa-policy-lab.md",
+      "file": "content/files/labs__06-local-terraform-opa-policy-lab.md",
+      "moduleId": "labs",
+      "moduleName": "Practical Hands-On Labs",
+      "category": "Practical Labs",
+      "level": "L2",
+      "docType": "lab",
+      "difficulty": "Intermediate",
+      "qualityStatus": "Needs Hands-On Validation",
+      "qualityReason": "References unexecuted cloud templates/commands; validate in a sandbox before production use.",
+      "qualitySignals": {
+        "wordCount": 274,
+        "lineCount": 111,
+        "codeBlocks": 6,
+        "mermaidDiagrams": 0,
+        "urlCount": 0,
+        "headingCount": 8,
+        "hasExerciseOrLab": true,
+        "hasTroubleshootingOrMistakes": false,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": true,
+        "declaredMinutes": null
+      },
+      "wordCount": 274,
+      "estMinutes": 1,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Learning Goals",
+          "id": "learning-goals"
+        },
+        {
+          "level": 2,
+          "text": "Prerequisites",
+          "id": "prerequisites"
+        },
+        {
+          "level": 2,
+          "text": "1. Create a Workspace with Deliberately Broken vs. Compliant Terraform",
+          "id": "1-create-a-workspace-with-deliberately-broken-vs-compliant-terraform"
+        },
+        {
+          "level": 2,
+          "text": "2. Static Scan with Trivy (No Cloud Login Required!)",
+          "id": "2-static-scan-with-trivy-no-cloud-login-required"
+        },
+        {
+          "level": 2,
+          "text": "3. Simulate tfplan.json Negative & Positive Tests with Conftest",
+          "id": "3-simulate-tfplanjson-negative-positive-tests-with-conftest"
+        },
+        {
+          "level": 2,
+          "text": "4. Diagnostic Exercise: Add a Destroy-Protection Rule",
+          "id": "4-diagnostic-exercise-add-a-destroy-protection-rule"
+        },
+        {
+          "level": 2,
+          "text": "5. Cleanup",
+          "id": "5-cleanup"
+        },
+        {
+          "level": 2,
+          "text": "Optional Advanced Challenge",
+          "id": "optional-advanced-challenge"
+        }
+      ],
+      "urls": [],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Lab 06 — Local Terraform IaC Policy-as-Code Lab (conftest & trivy, $0 Cost) Status: Needs Hands-On Validation — runs completely offline with zero Azure/AWS/GCP credentials or billing! Learning Goals 1. Run static IaC mis…"
+    },
+    {
+      "id": "labs__07-docker-postgres-redis-troubleshooting-lab",
+      "title": "Lab 07 — Local Docker, PostgreSQL & Redis Troubleshooting Lab ($0 Cost)",
+      "path": "labs/07-docker-postgres-redis-troubleshooting-lab.md",
+      "file": "content/files/labs__07-docker-postgres-redis-troubleshooting-lab.md",
+      "moduleId": "labs",
+      "moduleName": "Practical Hands-On Labs",
+      "category": "Practical Labs",
+      "level": "L2",
+      "docType": "lab",
+      "difficulty": "Senior",
+      "qualityStatus": "Needs Hands-On Validation",
+      "qualityReason": "References unexecuted cloud templates/commands; validate in a sandbox before production use.",
+      "qualitySignals": {
+        "wordCount": 287,
+        "lineCount": 89,
+        "codeBlocks": 6,
+        "mermaidDiagrams": 0,
+        "urlCount": 0,
+        "headingCount": 9,
+        "hasExerciseOrLab": true,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": false,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": true,
+        "declaredMinutes": null
+      },
+      "wordCount": 287,
+      "estMinutes": 1,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Learning Goals",
+          "id": "learning-goals"
+        },
+        {
+          "level": 2,
+          "text": "Prerequisites",
+          "id": "prerequisites"
+        },
+        {
+          "level": 2,
+          "text": "1. Launch Intentionally Constrained Local Stack",
+          "id": "1-launch-intentionally-constrained-local-stack"
+        },
+        {
+          "level": 2,
+          "text": "2. Exercise A — PostgreSQL Connection Exhaustion",
+          "id": "2-exercise-a-postgresql-connection-exhaustion"
+        },
+        {
+          "level": 3,
+          "text": "Diagnose (Using Superuser Slot if Reserved or After Freeing 1 Slot)",
+          "id": "diagnose-using-superuser-slot-if-reserved-or-after-freeing-1-slot"
+        },
+        {
+          "level": 2,
+          "text": "3. Exercise B — Redis Memory Pressure & Eviction Observation",
+          "id": "3-exercise-b-redis-memory-pressure-eviction-observation"
+        },
+        {
+          "level": 2,
+          "text": "4. Verification Checklist",
+          "id": "4-verification-checklist"
+        },
+        {
+          "level": 2,
+          "text": "5. Cleanup",
+          "id": "5-cleanup"
+        },
+        {
+          "level": 2,
+          "text": "Optional Advanced Challenge",
+          "id": "optional-advanced-challenge"
+        }
+      ],
+      "urls": [],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Lab 07 — Local Docker, PostgreSQL & Redis Troubleshooting Lab ($0 Cost) Status: Needs Hands-On Validation — runs locally via Docker Compose in < 1 minute. Zero cloud account required. Learning Goals 1. Reproduce and diag…"
+    },
+    {
       "id": "level-0-it-fundamentals__01-computers-os-and-apps",
       "title": "Lesson 0.1 — Computers, Hardware, Operating Systems & Applications",
       "path": "level-0-it-fundamentals/01-computers-os-and-apps.md",
@@ -3419,6 +6974,22 @@
       "level": "L0",
       "docType": "note",
       "difficulty": "Beginner",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing depth (502/650w).",
+      "qualitySignals": {
+        "wordCount": 502,
+        "lineCount": 58,
+        "codeBlocks": 1,
+        "mermaidDiagrams": 1,
+        "urlCount": 2,
+        "headingCount": 8,
+        "hasExerciseOrLab": true,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": 12
+      },
       "wordCount": 502,
       "estMinutes": 2,
       "headings": [
@@ -3483,6 +7054,22 @@
       "level": "L0",
       "docType": "note",
       "difficulty": "Beginner",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing depth (428/650w), troubleshooting/mistakes.",
+      "qualitySignals": {
+        "wordCount": 428,
+        "lineCount": 57,
+        "codeBlocks": 1,
+        "mermaidDiagrams": 1,
+        "urlCount": 2,
+        "headingCount": 8,
+        "hasExerciseOrLab": true,
+        "hasTroubleshootingOrMistakes": false,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": 14
+      },
       "wordCount": 428,
       "estMinutes": 2,
       "headings": [
@@ -3547,6 +7134,22 @@
       "level": "L0",
       "docType": "note",
       "difficulty": "Beginner",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing depth (434/650w).",
+      "qualitySignals": {
+        "wordCount": 434,
+        "lineCount": 50,
+        "codeBlocks": 1,
+        "mermaidDiagrams": 1,
+        "urlCount": 2,
+        "headingCount": 7,
+        "hasExerciseOrLab": true,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": 14
+      },
       "wordCount": 434,
       "estMinutes": 2,
       "headings": [
@@ -3606,8 +7209,24 @@
       "level": "L1",
       "docType": "note",
       "difficulty": "Beginner",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing depth (313/650w), exercises/self-check.",
+      "qualitySignals": {
+        "wordCount": 313,
+        "lineCount": 62,
+        "codeBlocks": 2,
+        "mermaidDiagrams": 1,
+        "urlCount": 3,
+        "headingCount": 7,
+        "hasExerciseOrLab": false,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": 15
+      },
       "wordCount": 313,
-      "estMinutes": 2,
+      "estMinutes": 1,
       "headings": [
         {
           "level": 2,
@@ -3666,6 +7285,22 @@
       "level": "L1",
       "docType": "note",
       "difficulty": "Beginner",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing depth (422/650w).",
+      "qualitySignals": {
+        "wordCount": 422,
+        "lineCount": 60,
+        "codeBlocks": 1,
+        "mermaidDiagrams": 0,
+        "urlCount": 3,
+        "headingCount": 6,
+        "hasExerciseOrLab": true,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": 18
+      },
       "wordCount": 422,
       "estMinutes": 2,
       "headings": [
@@ -3721,8 +7356,24 @@
       "level": "L1",
       "docType": "note",
       "difficulty": "Beginner",
+      "qualityStatus": "Partial",
+      "qualityReason": "Missing depth (252/650w).",
+      "qualitySignals": {
+        "wordCount": 252,
+        "lineCount": 68,
+        "codeBlocks": 4,
+        "mermaidDiagrams": 0,
+        "urlCount": 2,
+        "headingCount": 6,
+        "hasExerciseOrLab": true,
+        "hasTroubleshootingOrMistakes": true,
+        "hasReferences": true,
+        "verifyCount": 0,
+        "flagsHandsOnValidation": false,
+        "declaredMinutes": 12
+      },
       "wordCount": 252,
-      "estMinutes": 2,
+      "estMinutes": 1,
       "headings": [
         {
           "level": 2,
@@ -3763,6 +7414,197 @@
       "hasCostWarning": false,
       "isLocalFree": false,
       "summary": "Lesson 1.3 — JSON, YAML & SQL Basics for DevOps Level 1 — Technical Foundations · Prerequisites: Level 0 · Estimated Time: 12 minutes Learning Objectives 1. Read and write valid JSON (used by APIs, cloud IAM policies, RE…"
+    }
+  ],
+  "configFiles": [
+    {
+      "path": "04-kubernetes-and-containers/fastapi-ai-agent-manifests.yaml",
+      "moduleId": "04-kubernetes-and-containers",
+      "moduleName": "Docker, Kubernetes & AKS",
+      "language": "yaml",
+      "lineCount": 212,
+      "sizeBytes": 5047,
+      "qualityStatus": "Needs Hands-On Validation"
+    },
+    {
+      "path": "05-infrastructure-as-code/terraform-aks-pack/envs/dev.tfvars",
+      "moduleId": "05-infrastructure-as-code",
+      "moduleName": "Infrastructure as Code",
+      "language": "hcl",
+      "lineCount": 58,
+      "sizeBytes": 1913,
+      "qualityStatus": "Needs Hands-On Validation"
+    },
+    {
+      "path": "05-infrastructure-as-code/terraform-aks-pack/envs/prod.tfvars",
+      "moduleId": "05-infrastructure-as-code",
+      "moduleName": "Infrastructure as Code",
+      "language": "hcl",
+      "lineCount": 69,
+      "sizeBytes": 2232,
+      "qualityStatus": "Needs Hands-On Validation"
+    },
+    {
+      "path": "05-infrastructure-as-code/terraform-aks-pack/keyvault.tf",
+      "moduleId": "05-infrastructure-as-code",
+      "moduleName": "Infrastructure as Code",
+      "language": "hcl",
+      "lineCount": 43,
+      "sizeBytes": 1880,
+      "qualityStatus": "Needs Hands-On Validation"
+    },
+    {
+      "path": "05-infrastructure-as-code/terraform-aks-pack/main.tf",
+      "moduleId": "05-infrastructure-as-code",
+      "moduleName": "Infrastructure as Code",
+      "language": "hcl",
+      "lineCount": 146,
+      "sizeBytes": 5021,
+      "qualityStatus": "Needs Hands-On Validation"
+    },
+    {
+      "path": "05-infrastructure-as-code/terraform-aks-pack/network.tf",
+      "moduleId": "05-infrastructure-as-code",
+      "moduleName": "Infrastructure as Code",
+      "language": "hcl",
+      "lineCount": 94,
+      "sizeBytes": 3743,
+      "qualityStatus": "Needs Hands-On Validation"
+    },
+    {
+      "path": "05-infrastructure-as-code/terraform-aks-pack/outputs.tf",
+      "moduleId": "05-infrastructure-as-code",
+      "moduleName": "Infrastructure as Code",
+      "language": "hcl",
+      "lineCount": 29,
+      "sizeBytes": 673,
+      "qualityStatus": "Needs Hands-On Validation"
+    },
+    {
+      "path": "05-infrastructure-as-code/terraform-aks-pack/variables.tf",
+      "moduleId": "05-infrastructure-as-code",
+      "moduleName": "Infrastructure as Code",
+      "language": "hcl",
+      "lineCount": 109,
+      "sizeBytes": 2359,
+      "qualityStatus": "Needs Hands-On Validation"
+    },
+    {
+      "path": "06-cicd-engineering/Jenkinsfile.java21-gitops",
+      "moduleId": "06-cicd-engineering",
+      "moduleName": "CI/CD Engineering",
+      "language": "groovy",
+      "lineCount": 142,
+      "sizeBytes": 5648,
+      "qualityStatus": "Needs Hands-On Validation"
+    },
+    {
+      "path": "06-cicd-engineering/jenkins-shared-lib-example.groovy",
+      "moduleId": "06-cicd-engineering",
+      "moduleName": "CI/CD Engineering",
+      "language": "groovy",
+      "lineCount": 54,
+      "sizeBytes": 2084,
+      "qualityStatus": "Needs Hands-On Validation"
+    },
+    {
+      "path": "07-gitops-and-argocd/argocd-appproject-applicationset.yaml",
+      "moduleId": "07-gitops-and-argocd",
+      "moduleName": "GitOps & Argo CD",
+      "language": "yaml",
+      "lineCount": 94,
+      "sizeBytes": 2793,
+      "qualityStatus": "Needs Hands-On Validation"
+    },
+    {
+      "path": "08-devsecops-and-security/github-actions-supply-chain-oidc.yml",
+      "moduleId": "08-devsecops-and-security",
+      "moduleName": "DevSecOps & Cloud Security",
+      "language": "yaml",
+      "lineCount": 156,
+      "sizeBytes": 5349,
+      "qualityStatus": "Needs Hands-On Validation"
+    },
+    {
+      "path": "08-devsecops-and-security/kyverno-verify-images.yaml",
+      "moduleId": "08-devsecops-and-security",
+      "moduleName": "DevSecOps & Cloud Security",
+      "language": "yaml",
+      "lineCount": 51,
+      "sizeBytes": 2072,
+      "qualityStatus": "Needs Hands-On Validation"
+    },
+    {
+      "path": "10-api-management-and-microservices/apim-ai-gateway-policy.xml",
+      "moduleId": "10-api-management-and-microservices",
+      "moduleName": "API Management & Microservices",
+      "language": "xml",
+      "lineCount": 175,
+      "sizeBytes": 9626,
+      "qualityStatus": "Needs Hands-On Validation"
+    },
+    {
+      "path": "12-programming-and-automation/aks-health-check.sh",
+      "moduleId": "12-programming-and-automation",
+      "moduleName": "Programming & Automation",
+      "language": "bash",
+      "lineCount": 33,
+      "sizeBytes": 1321,
+      "qualityStatus": "Needs Hands-On Validation"
+    },
+    {
+      "path": "12-programming-and-automation/pod_restart_report.py",
+      "moduleId": "12-programming-and-automation",
+      "moduleName": "Programming & Automation",
+      "language": "python",
+      "lineCount": 57,
+      "sizeBytes": 2054,
+      "qualityStatus": "Needs Hands-On Validation"
+    },
+    {
+      "path": "12-programming-and-automation/windows-service-audit.ps1",
+      "moduleId": "12-programming-and-automation",
+      "moduleName": "Programming & Automation",
+      "language": "powershell",
+      "lineCount": 54,
+      "sizeBytes": 1721,
+      "qualityStatus": "Needs Hands-On Validation"
+    },
+    {
+      "path": "23-policy-and-governance-university/gatekeeper-required-labels.yaml",
+      "moduleId": "23-policy-and-governance-university",
+      "moduleName": "Policy & Governance University",
+      "language": "yaml",
+      "lineCount": 54,
+      "sizeBytes": 1503,
+      "qualityStatus": "Needs Hands-On Validation"
+    },
+    {
+      "path": "23-policy-and-governance-university/k8s-zero-trust-namespace-baseline.yaml",
+      "moduleId": "23-policy-and-governance-university",
+      "moduleName": "Policy & Governance University",
+      "language": "yaml",
+      "lineCount": 96,
+      "sizeBytes": 2160,
+      "qualityStatus": "Needs Hands-On Validation"
+    },
+    {
+      "path": "23-policy-and-governance-university/kyverno-disallow-latest-and-root.yaml",
+      "moduleId": "23-policy-and-governance-university",
+      "moduleName": "Policy & Governance University",
+      "language": "yaml",
+      "lineCount": 48,
+      "sizeBytes": 1440,
+      "qualityStatus": "Needs Hands-On Validation"
+    },
+    {
+      "path": "23-policy-and-governance-university/terraform-deny-public-storage.rego",
+      "moduleId": "23-policy-and-governance-university",
+      "moduleName": "Policy & Governance University",
+      "language": "text",
+      "lineCount": 49,
+      "sizeBytes": 1560,
+      "qualityStatus": "Needs Hands-On Validation"
     }
   ]
 }

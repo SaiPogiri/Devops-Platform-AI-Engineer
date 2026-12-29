@@ -148,8 +148,29 @@ export function exportProgressJson(progress: UserProgress): void {
 }
 
 export function parseImportedProgress(text: string): UserProgress {
-  const parsed = JSON.parse(text) as { progress?: unknown } | UserProgress;
+  const parsed: unknown = JSON.parse(text);
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    throw new Error('Backup file must be a JSON object.');
+  }
+  const envelope = parsed as Record<string, unknown>;
   const candidate =
-    parsed && typeof parsed === 'object' && 'progress' in parsed ? parsed.progress : parsed;
+    'progress' in envelope && envelope.progress && typeof envelope.progress === 'object'
+      ? (envelope.progress as Record<string, unknown>)
+      : envelope;
+  const recognizedKeys = [
+    'completedDocIds',
+    'inProgressDocIds',
+    'bookmarkedDocIds',
+    'bookmarkedQuestionIds',
+    'questionScores',
+    'quizScores',
+    'labStatuses',
+    'personalNotes',
+    'studyDates',
+  ];
+  const hasRecognized = recognizedKeys.some((key) => key in candidate);
+  if (!hasRecognized) {
+    throw new Error('File does not contain valid Cloud & DevOps University progress fields.');
+  }
   return sanitizeProgress(candidate);
 }

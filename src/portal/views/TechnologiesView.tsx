@@ -11,8 +11,8 @@ export function TechnologiesView({ manifest, onNavigate }: TechnologiesViewProps
 
   return (
     <div className="min-w-0 space-y-6">
-      <div className="border-b border-slate-200 dark:border-slate-800 pb-6">
-        <p className="text-xs font-medium text-sky-600 dark:text-sky-400">Technologies</p>
+      <div className="border-b border-slate-900/10 dark:border-white/[0.08] pb-6">
+        <p className="text-xs font-medium text-teal-600 dark:text-teal-400">Technologies</p>
         <h1 className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
           Browse by engineering domain
         </h1>
@@ -43,14 +43,19 @@ export function TechnologiesView({ manifest, onNavigate }: TechnologiesViewProps
               <h2 className="mt-2 font-display text-lg font-semibold text-slate-900 dark:text-white">{cat}</h2>
               <ul className="mt-2.5 flex-1 space-y-1 text-xs text-slate-600 dark:text-slate-400">
                 {mods.map((m) => (
-                  <li key={m.id}>{m.name}</li>
+                  <li key={m.id} className="flex items-center justify-between gap-2">
+                    <span className="truncate">{m.name}</span>
+                    <span className="shrink-0 font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                      {m.qualityStatus}
+                    </span>
+                  </li>
                 ))}
               </ul>
               {firstDoc && (
                 <button
                   type="button"
                   onClick={() => onNavigate('courses', firstDoc)}
-                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-sky-600 dark:text-sky-400 hover:underline"
+                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-teal-600 dark:text-teal-400 hover:underline"
                 >
                   Explore lessons
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

@@ -69,10 +69,10 @@ export function InteractiveVisualizers() {
   const activeReq = REQUEST_STEPS[reqIdx];
 
   return (
-    <section className="min-w-0 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-4 sm:p-6 space-y-5">
+    <section className="min-w-0 rounded-xl glass-panel p-4 sm:p-6 space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-xs font-medium text-sky-600 dark:text-sky-400">Interactive Architecture Labs</p>
+          <p className="text-xs font-medium text-teal-600 dark:text-teal-400">Interactive Architecture Labs</p>
           <h2 className="mt-1 font-display text-lg font-semibold text-slate-900 dark:text-white">
             Explore how systems actually work
           </h2>
@@ -111,8 +111,8 @@ export function InteractiveVisualizers() {
                 onClick={() => setReqIdx(i)}
                 className={`min-h-[48px] rounded-lg border px-3 py-2 text-left text-xs font-medium transition-colors ${
                   i === reqIdx
-                    ? 'border-sky-500 bg-sky-500/15 text-sky-700 dark:text-sky-300'
-                    : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/50 text-slate-700 dark:text-slate-300 hover:border-sky-500/40'
+                    ? 'border-teal-500 bg-teal-500/15 text-teal-700 dark:text-teal-300'
+                    : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/50 text-slate-700 dark:text-slate-300 hover:border-teal-500/40'
                 }`}
               >
                 {s.title}
@@ -121,7 +121,7 @@ export function InteractiveVisualizers() {
           </div>
 
           <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-4 sm:p-5 space-y-2.5">
-            <div className="flex flex-wrap items-center gap-2 text-xs text-sky-600 dark:text-sky-400 font-mono">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-teal-600 dark:text-teal-400 font-mono">
               <span>{activeReq.layer}</span>
               <span>·</span>
               <span>{activeReq.protocol}</span>
@@ -182,7 +182,7 @@ export function InteractiveVisualizers() {
                   layer.tone === 'good'
                     ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200'
                     : layer.tone === 'change'
-                      ? 'border-sky-500/40 bg-sky-500/10 text-sky-800 dark:text-sky-200'
+                      ? 'border-teal-500/40 bg-teal-500/10 text-teal-800 dark:text-teal-200'
                       : 'border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-200'
                 }`}
               >
@@ -207,7 +207,7 @@ export function InteractiveVisualizers() {
                 onClick={() => setGitOpsIdx(i)}
                 className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium ${
                   i === gitOpsIdx
-                    ? 'border-sky-500 bg-sky-500/15 text-sky-700 dark:text-sky-300'
+                    ? 'border-teal-500 bg-teal-500/15 text-teal-700 dark:text-teal-300'
                     : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300'
                 }`}
               >

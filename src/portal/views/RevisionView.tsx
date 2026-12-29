@@ -45,8 +45,8 @@ export function RevisionView({ manifest, progress, onNavigate }: RevisionViewPro
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-slate-200 dark:border-slate-800 pb-6">
-        <p className="text-xs font-medium text-sky-600 dark:text-sky-400">Revision Center</p>
+      <div className="border-b border-slate-900/10 dark:border-white/[0.08] pb-6">
+        <p className="text-xs font-medium text-teal-600 dark:text-teal-400">Revision Center</p>
         <h1 className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
           Last-minute recall, cheat sheets &amp; weak spots
         </h1>
@@ -68,7 +68,7 @@ export function RevisionView({ manifest, progress, onNavigate }: RevisionViewPro
             <button
               type="button"
               onClick={() => onNavigate('practice')}
-              className="text-xs font-medium text-sky-600 dark:text-sky-400 hover:underline"
+              className="text-xs font-medium text-teal-600 dark:text-teal-400 hover:underline"
             >
               Full practice mode
             </button>
@@ -84,7 +84,7 @@ export function RevisionView({ manifest, progress, onNavigate }: RevisionViewPro
               return (
                 <article
                   key={q.id}
-                  className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-5"
+                  className="rounded-xl glass-panel p-5"
                 >
                   <div className="flex items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
                     <span>{q.topic} · {q.level}</span>
@@ -94,7 +94,7 @@ export function RevisionView({ manifest, progress, onNavigate }: RevisionViewPro
                     {q.question}
                   </p>
                   {open && (
-                    <p className="mt-3 border-t border-slate-200 dark:border-slate-800 pt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                    <p className="mt-3 border-t border-slate-900/10 dark:border-white/[0.08] pt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                       {q.shortAnswer}
                     </p>
                   )}
@@ -102,7 +102,7 @@ export function RevisionView({ manifest, progress, onNavigate }: RevisionViewPro
                     <button
                       type="button"
                       onClick={() => toggleReveal(q.id)}
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-sky-600 dark:text-sky-400 hover:underline"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-teal-600 dark:text-teal-400 hover:underline"
                     >
                       {open ? (
                         <>
@@ -134,7 +134,7 @@ export function RevisionView({ manifest, progress, onNavigate }: RevisionViewPro
           <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-white">
             Cheat sheets, glossary &amp; saved notes
           </h2>
-          <div className="divide-y divide-slate-200 dark:divide-slate-800 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70">
+          <div className="divide-y divide-slate-900/10 dark:divide-white/[0.08] rounded-xl glass-panel">
             {quickDocs.map((doc) => (
               <button
                 key={doc.id}
@@ -148,7 +148,7 @@ export function RevisionView({ manifest, progress, onNavigate }: RevisionViewPro
                   </p>
                   <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 inline-flex items-center gap-1.5">
                     {progress.bookmarkedDocIds.includes(doc.id) && (
-                      <Bookmark className="h-3 w-3 text-sky-500" aria-hidden="true" />
+                      <Bookmark className="h-3 w-3 text-teal-500" aria-hidden="true" />
                     )}
                     {doc.docType} · {doc.estMinutes}m
                   </p>

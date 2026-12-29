@@ -1,0 +1,141 @@
+// Declarative Jenkinsfile: Java 21 / Maven -> Parallel Security Gates -> ACR -> GitOps Tag Bump
+// Replace <PLACEHOLDER> values with Jenkins Credentials IDs and environment parameters.
+pipeline {
+    agent {
+        kubernetes {
+            label 'java21-docker-builder'
+        }
+    }
+
+    options {
+        timestamps()
+        disableConcurrentBuilds()
+        timeout(time: 45, unit: 'MINUTES')
+        buildDiscarder(logRotator(numToKeepStr: '30'))
+    }
+
+    environment {
+        APP_NAME      = 'claims-api'
+        ACR_SERVER    = '<ACR_NAME>.azurecr.io'
+        IMAGE_REPO    = "${ACR_SERVER}/${APP_NAME}"
+        IMAGE_TAG     = "${env.BRANCH_NAME}-${env.BUILD_NUMBER}-${env.GIT_COMMIT?.take(7) ?: 'local'}"
+        GITOPS_REPO   = 'https://github.com/<ORG>/<GITOPS_REPO>.git'
+        SONAR_PROJECT = 'healthcare-claims-api'
+    }
+
+    stages {
+        stage('Checkout & Metadata') {
+            steps {
+                checkout scm
+                sh 'java -version && mvn -version'
+            }
+        }
+
+        stage('Build & Unit Tests (Java 21)') {
+            steps {
+                sh 'mvn -B clean verify -DskipITs=false'
+            }
+            post {
+                always {
+                    junit allowEmptyResults: true, testResults: '**/target/surefire-reports/*.xml'
+                }
+            }
+        }
+
+        stage('Parallel Security Gates') {
+            parallel {
+                stage('SonarQube SAST & Quality Gate') {
+                    steps {
+                        withSonarQubeEnv('SonarQube-Prod') {
+                            sh """
+                                mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+                                  -Dsonar.projectKey=${SONAR_PROJECT}
+                            """
+                        }
+                        timeout(time: 10, unit: 'MINUTES') {
+                            waitForQualityGate abortPipeline: true
+                        }
+                    }
+                }
+
+                stage('Fortify SAST') {
+                    steps {
+                        withCredentials([string(credentialsId: 'fortify-ssc-token', variable: 'FORTIFY_TOKEN')]) {
+                            sh """
+                                sourceanalyzer -b ${APP_NAME} -clean
+                                sourceanalyzer -b ${APP_NAME} -source 21 target/classes src/main/java
+                                sourceanalyzer -b ${APP_NAME} -scan -f ${APP_NAME}.fpr
+                                fortifyclient -url https://<FORTIFY_SSC_HOST>/ssc -authtoken "$FORTIFY_TOKEN" \
+                                  uploadFPR -file ${APP_NAME}.fpr -application ${APP_NAME} -applicationVersion main
+                            """
+                        }
+                    }
+                }
+
+                stage('Black Duck SCA') {
+                    steps {
+                        withCredentials([string(credentialsId: 'blackduck-api-token', variable: 'BD_TOKEN')]) {
+                            sh """
+                                detect --blackduck.url=https://<BLACKDUCK_HOST> \
+                                       --blackduck.api.token="$BD_TOKEN" \
+                                       --detect.project.name=${APP_NAME} \
+                                       --detect.project.version.name=main \
+                                       --detect.policy.check.fail.on.severities=BLOCKER,CRITICAL
+                            """
+                        }
+                    }
+                }
+            }
+        }
+
+        stage('Container Build & Trivy Scan') {
+            steps {
+                sh """
+                    docker build --pull -t ${IMAGE_REPO}:${IMAGE_TAG} .
+                    trivy image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 ${IMAGE_REPO}:${IMAGE_TAG}
+                    trivy image --format cyclonedx --output sbom-${APP_NAME}.cdx.json ${IMAGE_REPO}:${IMAGE_TAG}
+                """
+            }
+            post {
+                always {
+                    archiveArtifacts artifacts: "sbom-${APP_NAME}.cdx.json", allowEmptyArchive: true
+                }
+            }
+        }
+
+        stage('Push to ACR') {
+            when { branch 'main' }
+            steps {
+                withCredentials([usernamePassword(credentialsId: 'acr-sp-or-token', usernameVariable: 'ACR_USER', passwordVariable: 'ACR_PASS')]) {
+                    sh """
+                        echo "$ACR_PASS" | docker login ${ACR_SERVER} -u "$ACR_USER" --password-stdin
+                        docker push ${IMAGE_REPO}:${IMAGE_TAG}
+                    """
+                }
+            }
+        }
+
+        stage('GitOps Tag Bump (Argo CD)') {
+            when { branch 'main' }
+            steps {
+                withCredentials([usernamePassword(credentialsId: 'gitops-bot-token', usernameVariable: 'GIT_USER', passwordVariable: 'GIT_PASS')]) {
+                    sh """
+                        rm -rf gitops && git clone --depth 1 https://${GIT_USER}:${GIT_PASS}@github.com/<ORG>/<GITOPS_REPO>.git gitops
+                        cd gitops
+                        sed -i 's|newTag:.*|newTag: "${IMAGE_TAG}"|' apps/${APP_NAME}/overlays/prod/kustomization.yaml
+                        git config user.name "jenkins-gitops-bot"
+                        git config user.email "ci-bot@example.org"
+                        git commit -am "chore(${APP_NAME}): bump image to ${IMAGE_TAG} [skip ci]"
+                        git push origin main
+                    """
+                }
+            }
+        }
+    }
+
+    post {
+        always {
+            cleanWs()
+        }
+    }
+}

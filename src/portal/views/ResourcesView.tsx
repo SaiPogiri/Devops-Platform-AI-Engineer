@@ -9,8 +9,8 @@ interface ResourcesViewProps {
 export function ResourcesView({ onNavigate }: ResourcesViewProps) {
   return (
     <div className="min-w-0 space-y-8">
-      <div className="border-b border-slate-200 dark:border-slate-800 pb-6">
-        <p className="text-xs font-medium text-sky-600 dark:text-sky-400">Curated Resources &amp; Provenance</p>
+      <div className="border-b border-slate-900/10 dark:border-white/[0.08] pb-6">
+        <p className="text-xs font-medium text-teal-600 dark:text-teal-400">Curated Resources &amp; Provenance</p>
         <h1 className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
           Open-source library, official docs &amp; global careers
         </h1>
@@ -32,10 +32,10 @@ export function ResourcesView({ onNavigate }: ResourcesViewProps) {
             key={item.docId}
             type="button"
             onClick={() => onNavigate('courses', item.docId)}
-            className="flex min-h-[48px] items-center justify-between gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 px-4 py-3 text-left text-xs font-medium text-slate-900 dark:text-white hover:border-sky-500/50"
+            className="flex min-h-[48px] items-center justify-between gap-2 rounded-xl glass-panel px-4 py-3 text-left text-xs font-medium text-slate-900 dark:text-white hover:border-teal-500/50"
           >
             <span className="inline-flex items-center gap-2">
-              <BookOpen className="h-4 w-4 text-sky-500 shrink-0" aria-hidden="true" />
+              <BookOpen className="h-4 w-4 text-teal-500 shrink-0" aria-hidden="true" />
               {item.label}
             </span>
           </button>
@@ -43,7 +43,7 @@ export function ResourcesView({ onNavigate }: ResourcesViewProps) {
       </div>
 
       {/* Audited Open-Source GitHub Repositories */}
-      <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-4 sm:p-6 space-y-4">
+      <section className="rounded-xl glass-panel p-4 sm:p-6 space-y-4">
         <div className="flex items-center gap-2">
           <ShieldCheck className="h-5 w-5 text-emerald-500 shrink-0" aria-hidden="true" />
           <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-white">
@@ -53,7 +53,7 @@ export function ResourcesView({ onNavigate }: ResourcesViewProps) {
 
         <div className="w-full max-w-full overflow-x-auto">
           <table className="w-full min-w-[600px] border-collapse text-left text-xs">
-            <thead className="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+            <thead className="border-b border-slate-900/10 dark:border-white/[0.08] text-slate-500 dark:text-slate-400">
               <tr>
                 <th className="py-2.5 pr-4 font-semibold">Repository</th>
                 <th className="py-2.5 pr-4 font-semibold">Topics</th>
@@ -61,7 +61,7 @@ export function ResourcesView({ onNavigate }: ResourcesViewProps) {
                 <th className="py-2.5 font-semibold">Reuse Policy</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+            <tbody className="divide-y divide-slate-900/10 dark:divide-white/[0.08]">
               {OPEN_SOURCE_LIBRARY.map((repo) => (
                 <tr key={repo.url}>
                   <td className="py-3 pr-4">
@@ -69,7 +69,7 @@ export function ResourcesView({ onNavigate }: ResourcesViewProps) {
                       href={repo.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-mono font-medium text-sky-600 dark:text-sky-400 hover:underline"
+                      className="inline-flex items-center gap-1 font-mono font-medium text-teal-600 dark:text-teal-400 hover:underline"
                     >
                       {repo.name}
                       <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
@@ -97,10 +97,10 @@ export function ResourcesView({ onNavigate }: ResourcesViewProps) {
               href={portal.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-h-[48px] items-center justify-between gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 px-4 py-3 text-xs font-medium text-slate-800 dark:text-slate-200 hover:border-sky-500/50"
+              className="flex min-h-[48px] items-center justify-between gap-2 rounded-xl glass-panel px-4 py-3 text-xs font-medium text-slate-800 dark:text-slate-200 hover:border-teal-500/50"
             >
               <span>{portal.name}</span>
-              <ExternalLink className="h-3.5 w-3.5 text-sky-500 shrink-0" aria-hidden="true" />
+              <ExternalLink className="h-3.5 w-3.5 text-teal-500 shrink-0" aria-hidden="true" />
             </a>
           ))}
         </div>
@@ -109,7 +109,7 @@ export function ResourcesView({ onNavigate }: ResourcesViewProps) {
       {/* Global Markets */}
       <section className="space-y-3">
         <div className="flex items-center gap-2">
-          <Globe className="h-5 w-5 text-sky-500 shrink-0" aria-hidden="true" />
+          <Globe className="h-5 w-5 text-teal-500 shrink-0" aria-hidden="true" />
           <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-white">
             Global Career Markets &amp; Official Immigration Portals
           </h2>
@@ -118,7 +118,7 @@ export function ResourcesView({ onNavigate }: ResourcesViewProps) {
           {GLOBAL_MARKETS.map((m) => (
             <div
               key={m.country}
-              className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-4 space-y-1.5"
+              className="rounded-xl glass-panel p-4 space-y-1.5"
             >
               <div className="flex items-center justify-between gap-2">
                 <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-white">{m.country}</h3>
@@ -126,7 +126,7 @@ export function ResourcesView({ onNavigate }: ResourcesViewProps) {
                   href={m.visaUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[11px] font-medium text-sky-600 dark:text-sky-400 hover:underline"
+                  className="inline-flex items-center gap-1 text-[11px] font-medium text-teal-600 dark:text-teal-400 hover:underline"
                 >
                   Official visa portal
                   <ExternalLink className="h-3 w-3" aria-hidden="true" />
