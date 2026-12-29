@@ -1,0 +1,33 @@
+{
+  "name": "sai-pogiri-devops-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "icons:generate": "node scripts/generate-pwa-icons.mjs",
+    "index:content": "node scripts/generate-content-index.mjs",
+    "dev": "npm run index:content && vite --host 0.0.0.0 --port 3000",
+    "build": "npm run index:content && tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 3000",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "highlight.js": "^11.13.0",
+    "lucide-react": "^0.544.0",
+    "mermaid": "^13.0.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "vite-plugin-pwa": "^2.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.13",
+    "@types/react": "^19.1.12",
+    "@types/react-dom": "^19.1.9",
+    "@vitejs/plugin-react": "^5.0.2",
+    "tailwindcss": "^4.1.13",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.5"
+  }
+}

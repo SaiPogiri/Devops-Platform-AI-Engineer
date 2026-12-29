@@ -1,0 +1,483 @@
+import { useCallback, useEffect, useState } from 'react';
+import {
+  Activity,
+  BookOpen,
+  Briefcase,
+  Cpu,
+  FileText,
+  FlaskConical,
+  HelpCircle,
+  LayoutDashboard,
+  Menu,
+  Moon,
+  RotateCcw,
+  Search,
+  Settings,
+  Sun,
+  Wrench,
+  X,
+} from 'lucide-react';
+import { loadManifest, loadSearchIndex } from './portal/contentLoader';
+import { navigateTo, parseHash } from './portal/router';
+import {
+  EMPTY_PROGRESS,
+  localProgressAdapter,
+  recordActivityDate,
+} from './portal/storage';
+import type {
+  ContentManifest,
+  LabStatus,
+  PortalRoute,
+  QuestionEvaluation,
+  SearchEntry,
+  UserProgress,
+} from './portal/types';
+import { GlobalSearchModal } from './portal/components/GlobalSearchModal';
+import { OfflineIndicator, PWAInstallButton } from './portal/components/PWAInstallButton';
+import { DashboardView } from './portal/views/DashboardView';
+import { LabsView } from './portal/views/LabsView';
+import { LearnView } from './portal/views/LearnView';
+import { PracticeView } from './portal/views/PracticeView';
+import { ProgressView } from './portal/views/ProgressView';
+import { ProjectsView } from './portal/views/ProjectsView';
+import { ResumePortalView } from './portal/views/ResumePortalView';
+import { RevisionView } from './portal/views/RevisionView';
+import { SettingsView } from './portal/views/SettingsView';
+
+const NAV_ITEMS: { id: PortalRoute; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
+  { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { id: 'learn', label: 'Learn', icon: BookOpen },
+  { id: 'practice', label: 'Interview Practice', icon: HelpCircle },
+  { id: 'troubleshooting', label: 'Troubleshooting', icon: Wrench },
+  { id: 'labs', label: 'Practical Labs', icon: FlaskConical },
+  { id: 'system-design', label: 'System Design', icon: Cpu },
+  { id: 'resume', label: 'My Resume', icon: FileText },
+  { id: 'projects', label: 'Project Deep Dive', icon: Briefcase },
+  { id: 'revision', label: 'Revision Center', icon: RotateCcw },
+  { id: 'progress', label: 'Progress', icon: Activity },
+  { id: 'settings', label: 'Settings', icon: Settings },
+];
+
+export default function App() {
+  const [manifest, setManifest] = useState<ContentManifest | null>(null);
+  const [searchIndex, setSearchIndex] = useState<SearchEntry[]>([]);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [progress, setProgress] = useState<UserProgress>(() => localProgressAdapter.load());
+  const [routeState, setRouteState] = useState(() => parseHash(window.location.hash));
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  const isDark = progress.theme === 'dark';
+
+  // Sync dark class & theme-color meta tag
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', isDark);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', isDark ? '#0B1120' : '#F4F6FA');
+  }, [isDark]);
+
+  // Persist local progress whenever updated
+  useEffect(() => {
+    localProgressAdapter.save(progress);
+  }, [progress]);
+
+  // Load dynamic manifest + search index
+  useEffect(() => {
+    Promise.all([loadManifest(), loadSearchIndex()])
+      .then(([m, idx]) => {
+        setManifest(m);
+        setSearchIndex(idx);
+      })
+      .catch((err) => {
+        setLoadError(err instanceof Error ? err.message : 'Unable to load knowledge base.');
+      });
+  }, []);
+
+  // Listen to hash route changes
+  useEffect(() => {
+    const onHash = () => setRouteState(parseHash(window.location.hash));
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  // Keyboard shortcut Ctrl/Cmd + K for global search
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  const handleNavigate = useCallback((route: PortalRoute, param?: string) => {
+    navigateTo(route, param);
+    setRouteState({ route, param });
+    setMobileMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleMarkVisited = useCallback((docId: string) => {
+    setProgress((prev) => {
+      const nextRecent = [docId, ...prev.recentDocIds.filter((id) => id !== docId)].slice(0, 12);
+      const nextInProgress =
+        prev.completedDocIds.includes(docId) || prev.inProgressDocIds.includes(docId)
+          ? prev.inProgressDocIds
+          : [...prev.inProgressDocIds, docId];
+      if (
+        prev.lastActiveDocId === docId &&
+        prev.recentDocIds[0] === docId &&
+        prev.inProgressDocIds === nextInProgress
+      ) {
+        return prev;
+      }
+      return {
+        ...prev,
+        lastActiveDocId: docId,
+        recentDocIds: nextRecent,
+        inProgressDocIds: nextInProgress,
+        studyDates: recordActivityDate(prev.studyDates),
+      };
+    });
+  }, []);
+
+  const handleToggleComplete = useCallback((docId: string) => {
+    setProgress((prev) => {
+      const isDone = prev.completedDocIds.includes(docId);
+      return {
+        ...prev,
+        completedDocIds: isDone
+          ? prev.completedDocIds.filter((id) => id !== docId)
+          : [...prev.completedDocIds, docId],
+        studyDates: recordActivityDate(prev.studyDates),
+      };
+    });
+  }, []);
+
+  const handleToggleDocBookmark = useCallback((docId: string) => {
+    setProgress((prev) => ({
+      ...prev,
+      bookmarkedDocIds: prev.bookmarkedDocIds.includes(docId)
+        ? prev.bookmarkedDocIds.filter((id) => id !== docId)
+        : [...prev.bookmarkedDocIds, docId],
+    }));
+  }, []);
+
+  const handleSaveNote = useCallback((docId: string, text: string) => {
+    setProgress((prev) => ({
+      ...prev,
+      personalNotes: { ...prev.personalNotes, [docId]: text },
+    }));
+  }, []);
+
+  const handleToggleQuestionBookmark = useCallback((questionId: string) => {
+    setProgress((prev) => ({
+      ...prev,
+      bookmarkedQuestionIds: prev.bookmarkedQuestionIds.includes(questionId)
+        ? prev.bookmarkedQuestionIds.filter((id) => id !== questionId)
+        : [...prev.bookmarkedQuestionIds, questionId],
+    }));
+  }, []);
+
+  const handleSaveQuestionScore = useCallback(
+    (questionId: string, evaluation: QuestionEvaluation) => {
+      setProgress((prev) => ({
+        ...prev,
+        questionScores: { ...prev.questionScores, [questionId]: evaluation },
+        studyDates: recordActivityDate(prev.studyDates),
+      }));
+    },
+    []
+  );
+
+  const handleUpdateLabStatus = useCallback((docId: string, status: LabStatus) => {
+    setProgress((prev) => ({
+      ...prev,
+      labStatuses: { ...prev.labStatuses, [docId]: status },
+      studyDates: recordActivityDate(prev.studyDates),
+    }));
+  }, []);
+
+  const troubleshootingDocId = manifest?.docs.find(
+    (d) => d.moduleId === '16-production-troubleshooting'
+  )?.id;
+  const systemDesignDocId = manifest?.docs.find(
+    (d) => d.moduleId === '15-system-design-and-architecture'
+  )?.id;
+
+  const activeNavLabel =
+    NAV_ITEMS.find((item) => item.id === routeState.route)?.label ?? 'Dashboard';
+
+  return (
+    <div className="min-h-[100dvh] overflow-x-clip bg-[#F4F6FA] text-[#0F172A] dark:bg-[#0B1120] dark:text-[#E2E8F0]">
+      {/* Desktop Sidebar */}
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-slate-200 dark:border-slate-800/90 bg-white/90 dark:bg-[#0D1526]/95 backdrop-blur-md lg:flex">
+        <div className="flex h-14 items-center border-b border-slate-200 dark:border-slate-800/90 px-5">
+          <button
+            type="button"
+            onClick={() => handleNavigate('dashboard')}
+            className="font-display text-base font-semibold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0"
+          >
+            DevOps Prep Portal
+          </button>
+        </div>
+
+        <nav aria-label="Portal navigation" className="flex-1 overflow-y-auto px-3 py-4 space-y-1">
+          {NAV_ITEMS.map((item) => {
+            const Icon = item.icon;
+            const active = routeState.route === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => handleNavigate(item.id)}
+                className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
+                  active
+                    ? 'bg-sky-500/15 text-sky-700 dark:text-sky-300'
+                    : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                {item.label}
+              </button>
+            );
+          })}
+        </nav>
+
+        <div className="border-t border-slate-200 dark:border-slate-800/90 p-4 text-[11px] text-slate-500 dark:text-slate-500">
+          Offline-ready · Local browser storage
+        </div>
+      </aside>
+
+      {/* Mobile Navigation Drawer */}
+      {mobileMenuOpen && (
+        <div
+          className="fixed inset-0 z-50 flex lg:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile navigation menu"
+        >
+          <div
+            className="fixed inset-0 bg-slate-950/70 backdrop-blur-xs"
+            onClick={() => setMobileMenuOpen(false)}
+          />
+          <div className="relative z-10 flex w-72 max-w-[82vw] flex-col bg-white dark:bg-[#0D1526] border-r border-slate-200 dark:border-slate-800">
+            <div className="flex h-14 items-center justify-between border-b border-slate-200 dark:border-slate-800 px-5">
+              <span className="font-display text-base font-semibold text-slate-900 dark:text-white">
+                DevOps Prep Portal
+              </span>
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                aria-label="Close navigation menu"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-md text-slate-500"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-1">
+              {NAV_ITEMS.map((item) => {
+                const Icon = item.icon;
+                const active = routeState.route === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => handleNavigate(item.id)}
+                    className={`flex min-h-[44px] w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium ${
+                      active
+                        ? 'bg-sky-500/15 text-sky-700 dark:text-sky-300'
+                        : 'text-slate-600 dark:text-slate-300'
+                    }`}
+                  >
+                    <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    {item.label}
+                  </button>
+                );
+              })}
+            </nav>
+          </div>
+        </div>
+      )}
+
+      {/* Main Content Shell */}
+      <div className="flex min-h-[100dvh] min-w-0 flex-col overflow-x-clip lg:pl-64">
+        <header className="glass-surface sticky top-0 z-30 flex h-14 items-center justify-between gap-2 sm:gap-4 border-b border-slate-200 dark:border-slate-800/90 px-3 sm:px-6">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(true)}
+              aria-label="Open navigation menu"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-slate-600 dark:text-slate-300 lg:hidden"
+            >
+              <Menu className="h-5 w-5" />
+            </button>
+            <span className="truncate text-sm font-medium text-slate-700 dark:text-slate-200">
+              {activeNavLabel}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              className="inline-flex min-h-[36px] items-center gap-2 rounded-lg border border-slate-300 dark:border-slate-700/80 bg-white/80 dark:bg-slate-900/70 px-3 py-1.5 text-xs text-slate-500 dark:text-slate-400 hover:border-sky-500/50 hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
+            >
+              <Search className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="hidden sm:inline">Search knowledge base…</span>
+              <kbd className="hidden sm:inline rounded bg-slate-200 dark:bg-slate-800 px-1.5 py-0.5 font-mono text-[10px]">
+                ⌘K
+              </kbd>
+            </button>
+
+            <PWAInstallButton />
+
+            <button
+              type="button"
+              onClick={() =>
+                setProgress((prev) => ({
+                  ...prev,
+                  theme: prev.theme === 'dark' ? 'light' : 'dark',
+                }))
+              }
+              aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 dark:border-slate-700/80 bg-white/80 dark:bg-slate-900/70 text-slate-700 dark:text-slate-200 hover:border-sky-500/50"
+            >
+              {isDark ? (
+                <Sun className="h-4 w-4 text-amber-400" aria-hidden="true" />
+              ) : (
+                <Moon className="h-4 w-4 text-slate-700" aria-hidden="true" />
+              )}
+            </button>
+          </div>
+        </header>
+
+        <main className="mx-auto w-full min-w-0 max-w-[1280px] flex-1 px-3.5 py-5 pb-20 sm:px-6 sm:py-8 lg:px-8">
+          {loadError && (
+            <div className="rounded-xl border border-red-500/40 bg-red-500/10 p-6 text-sm text-red-700 dark:text-red-300">
+              {loadError}
+            </div>
+          )}
+
+          {!manifest && !loadError && (
+            <div className="space-y-4 py-12">
+              <div className="h-8 w-64 animate-pulse rounded bg-slate-200 dark:bg-slate-800" />
+              <div className="h-28 w-full animate-pulse rounded-xl bg-slate-200 dark:bg-slate-800" />
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {[1, 2, 3, 4].map((n) => (
+                  <div key={n} className="h-24 animate-pulse rounded-xl bg-slate-200 dark:bg-slate-800" />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {manifest && (
+            <>
+              {routeState.route === 'dashboard' && (
+                <DashboardView
+                  manifest={manifest}
+                  progress={progress}
+                  onNavigate={handleNavigate}
+                />
+              )}
+              {routeState.route === 'learn' && (
+                <LearnView
+                  manifest={manifest}
+                  activeDocId={routeState.param}
+                  progress={progress}
+                  isDark={isDark}
+                  onNavigate={handleNavigate}
+                  onToggleComplete={handleToggleComplete}
+                  onMarkVisited={handleMarkVisited}
+                  onToggleBookmark={handleToggleDocBookmark}
+                  onSaveNote={handleSaveNote}
+                />
+              )}
+              {routeState.route === 'practice' && (
+                <PracticeView
+                  initialQuestionId={routeState.param}
+                  progress={progress}
+                  onToggleBookmark={handleToggleQuestionBookmark}
+                  onSaveScore={handleSaveQuestionScore}
+                />
+              )}
+              {routeState.route === 'troubleshooting' && (
+                <LearnView
+                  manifest={manifest}
+                  activeDocId={routeState.param ?? troubleshootingDocId}
+                  progress={progress}
+                  isDark={isDark}
+                  onNavigate={handleNavigate}
+                  onToggleComplete={handleToggleComplete}
+                  onMarkVisited={handleMarkVisited}
+                  onToggleBookmark={handleToggleDocBookmark}
+                  onSaveNote={handleSaveNote}
+                />
+              )}
+              {routeState.route === 'labs' && (
+                <LabsView
+                  manifest={manifest}
+                  progress={progress}
+                  onNavigate={handleNavigate}
+                  onUpdateLabStatus={handleUpdateLabStatus}
+                />
+              )}
+              {routeState.route === 'system-design' && (
+                <LearnView
+                  manifest={manifest}
+                  activeDocId={routeState.param ?? systemDesignDocId}
+                  progress={progress}
+                  isDark={isDark}
+                  onNavigate={handleNavigate}
+                  onToggleComplete={handleToggleComplete}
+                  onMarkVisited={handleMarkVisited}
+                  onToggleBookmark={handleToggleDocBookmark}
+                  onSaveNote={handleSaveNote}
+                />
+              )}
+              {routeState.route === 'resume' && <ResumePortalView />}
+              {routeState.route === 'projects' && (
+                <ProjectsView manifest={manifest} onNavigate={handleNavigate} />
+              )}
+              {routeState.route === 'revision' && (
+                <RevisionView
+                  manifest={manifest}
+                  progress={progress}
+                  onNavigate={handleNavigate}
+                />
+              )}
+              {routeState.route === 'progress' && (
+                <ProgressView manifest={manifest} progress={progress} />
+              )}
+              {routeState.route === 'settings' && (
+                <SettingsView
+                  progress={progress}
+                  onUpdateTheme={(theme) => setProgress((prev) => ({ ...prev, theme }))}
+                  onUpdateDailyGoal={(dailyGoalMinutes) =>
+                    setProgress((prev) => ({ ...prev, dailyGoalMinutes }))
+                  }
+                  onImportProgress={(next) => setProgress(next)}
+                  onResetProgress={() => {
+                    localProgressAdapter.clear();
+                    setProgress({ ...EMPTY_PROGRESS, theme: progress.theme });
+                  }}
+                />
+              )}
+            </>
+          )}
+        </main>
+      </div>
+
+      <GlobalSearchModal
+        open={searchOpen}
+        onClose={() => setSearchOpen(false)}
+        searchIndex={searchIndex}
+        onNavigate={handleNavigate}
+      />
+
+      <OfflineIndicator />
+    </div>
+  );
+}

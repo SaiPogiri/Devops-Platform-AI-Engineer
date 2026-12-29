@@ -1,0 +1,1970 @@
+{
+  "generatedAt": "2026-12-29T08:57:39.536Z",
+  "totalDocs": 27,
+  "availableModules": 11,
+  "totalModules": 26,
+  "modules": [
+    {
+      "id": "00-start-here",
+      "name": "Start Here & Roadmap",
+      "category": "Foundation",
+      "difficulty": "Beginner",
+      "description": "Audit, resume mapping, skills gap analysis, 7-phase roadmap, strategy, priority matrix, and global market overview.",
+      "docCount": 8,
+      "estMinutes": 23,
+      "status": "available",
+      "docIds": [
+        "00-start-here__Global-Job-Market-Skills",
+        "00-start-here__Interview-Preparation-Strategy",
+        "00-start-here__Learning-Roadmap",
+        "00-start-here__Progress-Tracker",
+        "00-start-here__README",
+        "00-start-here__Resume-Mapping",
+        "00-start-here__Skills-Gap-Analysis",
+        "00-start-here__Technology-Priority-Matrix"
+      ]
+    },
+    {
+      "id": "01-linux-and-os",
+      "name": "Linux & Operating Systems",
+      "category": "Linux",
+      "difficulty": "Intermediate",
+      "description": "Linux internals, systemd, performance troubleshooting, Bash, Windows Server, and PowerShell.",
+      "docCount": 0,
+      "estMinutes": 0,
+      "status": "planned",
+      "docIds": []
+    },
+    {
+      "id": "02-networking",
+      "name": "Networking",
+      "category": "Networking",
+      "difficulty": "Intermediate",
+      "description": "TCP/IP, DNS, TLS, CIDR, Azure networking, Application Gateway, WAF, packet analysis, and Kubernetes networking.",
+      "docCount": 0,
+      "estMinutes": 0,
+      "status": "planned",
+      "docIds": []
+    },
+    {
+      "id": "03-azure-cloud",
+      "name": "Azure Cloud",
+      "category": "Azure",
+      "difficulty": "Senior",
+      "description": "Fundamentals to architect level: Landing Zones, Well-Architected Framework, Private Link, DR, and Cost Management.",
+      "docCount": 0,
+      "estMinutes": 0,
+      "status": "planned",
+      "docIds": []
+    },
+    {
+      "id": "04-kubernetes-and-containers",
+      "name": "Kubernetes & AKS",
+      "category": "Kubernetes and AKS",
+      "difficulty": "Senior",
+      "description": "Docker, Kubernetes internals, AKS architecture, Azure CNI Overlay, Workload Identity, GPU node pools, and troubleshooting.",
+      "docCount": 1,
+      "estMinutes": 3,
+      "status": "available",
+      "docIds": [
+        "04-kubernetes-and-containers__aks-production-troubleshooting"
+      ]
+    },
+    {
+      "id": "05-infrastructure-as-code",
+      "name": "Infrastructure as Code",
+      "category": "Terraform",
+      "difficulty": "Senior",
+      "description": "Terraform state, locking, modules, testing, drift detection, ARM Templates, and Azure Bicep.",
+      "docCount": 0,
+      "estMinutes": 0,
+      "status": "planned",
+      "docIds": []
+    },
+    {
+      "id": "06-cicd-engineering",
+      "name": "CI/CD Engineering",
+      "category": "CI/CD",
+      "difficulty": "Intermediate",
+      "description": "Jenkins declarative/scripted pipelines, GitHub Actions, Azure DevOps, build optimization, and supply chain scanning.",
+      "docCount": 0,
+      "estMinutes": 0,
+      "status": "planned",
+      "docIds": []
+    },
+    {
+      "id": "07-gitops-and-argocd",
+      "name": "GitOps & Argo CD",
+      "category": "Argo CD",
+      "difficulty": "Senior",
+      "description": "Pull-based GitOps, Argo CD architecture, AppProjects, ApplicationSets, drift, rollbacks, Helm, and Kustomize.",
+      "docCount": 0,
+      "estMinutes": 0,
+      "status": "planned",
+      "docIds": []
+    },
+    {
+      "id": "08-devsecops-and-security",
+      "name": "DevSecOps & Cloud Security",
+      "category": "DevSecOps",
+      "difficulty": "Senior",
+      "description": "SAST, DAST, SCA, Trivy, Checkov, SBOM, Zero Trust, HIPAA safeguards, and supply chain signing.",
+      "docCount": 2,
+      "estMinutes": 8,
+      "status": "available",
+      "docIds": [
+        "08-devsecops-and-security__README",
+        "08-devsecops-and-security__defender-for-containers-and-runtime"
+      ]
+    },
+    {
+      "id": "09-identity-and-access-management",
+      "name": "Identity & Access Management",
+      "category": "IAM",
+      "difficulty": "Senior",
+      "description": "Microsoft Entra ID, Active Directory, Keycloak/RHBK 26, OAuth2/OIDC/PKCE, JWT, and Workload Identity.",
+      "docCount": 0,
+      "estMinutes": 0,
+      "status": "planned",
+      "docIds": []
+    },
+    {
+      "id": "10-api-management-and-microservices",
+      "name": "API Management & Microservices",
+      "category": "API Management",
+      "difficulty": "Senior",
+      "description": "Azure APIM, JWT validation, rate limiting, resilience patterns, Kafka/KRaft, Redis, and Java 8 to 21 modernization.",
+      "docCount": 0,
+      "estMinutes": 0,
+      "status": "planned",
+      "docIds": []
+    },
+    {
+      "id": "11-sre-and-observability",
+      "name": "SRE & Observability",
+      "category": "SRE",
+      "difficulty": "Senior",
+      "description": "SLIs/SLOs, error budgets, burn-rate alerts, OpenTelemetry, Prometheus, Grafana, Azure Monitor, and postmortems.",
+      "docCount": 0,
+      "estMinutes": 0,
+      "status": "planned",
+      "docIds": []
+    },
+    {
+      "id": "12-programming-and-automation",
+      "name": "Programming & Automation",
+      "category": "Programming",
+      "difficulty": "Intermediate",
+      "description": "Python, Bash, PowerShell, Groovy, REST API automation, JSON/YAML parsing, and interview coding tasks.",
+      "docCount": 0,
+      "estMinutes": 0,
+      "status": "planned",
+      "docIds": []
+    },
+    {
+      "id": "13-ai-platform-genai-mlops",
+      "name": "AI Platform, GenAI & MLOps",
+      "category": "AI Platform Engineering",
+      "difficulty": "Architect",
+      "description": "LLMs, RAG, agents, MCP, GPU AKS, Azure AI Foundry vs Bedrock vs Vertex AI, MLflow, and LLMOps.",
+      "docCount": 0,
+      "estMinutes": 0,
+      "status": "planned",
+      "docIds": []
+    },
+    {
+      "id": "14-aws-and-gcp-platforms",
+      "name": "AWS & GCP Platforms",
+      "category": "AWS & GCP",
+      "difficulty": "Senior",
+      "description": "AWS & GCP core services, AKS vs EKS vs GKE, and Terraform multi-cloud portability.",
+      "docCount": 0,
+      "estMinutes": 0,
+      "status": "planned",
+      "docIds": []
+    },
+    {
+      "id": "15-system-design-and-architecture",
+      "name": "System Design & Architecture",
+      "category": "System Design",
+      "difficulty": "Architect",
+      "description": "Production AKS platform, multi-region DR, zero-trust cloud, GitOps, observability, and Kafka blueprints.",
+      "docCount": 1,
+      "estMinutes": 2,
+      "status": "available",
+      "docIds": [
+        "15-system-design-and-architecture__README"
+      ]
+    },
+    {
+      "id": "16-production-troubleshooting",
+      "name": "Production Troubleshooting",
+      "category": "Production Troubleshooting",
+      "difficulty": "Senior",
+      "description": "Real-world incident playbooks with symptoms, investigation sequences, exact commands, and prevention.",
+      "docCount": 1,
+      "estMinutes": 5,
+      "status": "available",
+      "docIds": [
+        "16-production-troubleshooting__README"
+      ]
+    },
+    {
+      "id": "17-wipro-project-deep-dive",
+      "name": "Wipro Healthcare Deep Dive",
+      "category": "Wipro Project Deep Dive",
+      "difficulty": "Senior",
+      "description": "Elevator pitches, sanitized architecture diagram, migrations, HIPAA security, AI platform, and 4-engineer leadership.",
+      "docCount": 1,
+      "estMinutes": 6,
+      "status": "available",
+      "docIds": [
+        "17-wipro-project-deep-dive__README"
+      ]
+    },
+    {
+      "id": "18-personal-projects",
+      "name": "Personal Projects (AI-Assisted)",
+      "category": "Personal Projects",
+      "difficulty": "Intermediate",
+      "description": "Spotin, Vochr, and AquaV deep dives honestly framed around architecture guidance, CI/CD, security, and testing.",
+      "docCount": 3,
+      "estMinutes": 6,
+      "status": "available",
+      "docIds": [
+        "18-personal-projects__aquav__README",
+        "18-personal-projects__spotin__README",
+        "18-personal-projects__vochr__README"
+      ]
+    },
+    {
+      "id": "19-interview-question-bank",
+      "name": "Interview Question Bank",
+      "category": "Interview Practice",
+      "difficulty": "Senior",
+      "description": "Standalone Markdown question banks from Fresher to Architect (interactive simulator already live).",
+      "docCount": 0,
+      "estMinutes": 0,
+      "status": "planned",
+      "docIds": []
+    },
+    {
+      "id": "20-global-interview-preparation",
+      "name": "Global Interview Preparation",
+      "category": "Global Interview Preparation",
+      "difficulty": "Intermediate",
+      "description": "Hiring patterns across 13+ countries and official visa portals.",
+      "docCount": 0,
+      "estMinutes": 0,
+      "status": "planned",
+      "docIds": []
+    },
+    {
+      "id": "21-career-growth-and-future-tech",
+      "name": "Career Growth & Future Tech",
+      "category": "Future Technologies",
+      "difficulty": "Architect",
+      "description": "Certifications, Backstage, Crossplane, eBPF/Cilium, Istio, Kyverno, and FinOps.",
+      "docCount": 0,
+      "estMinutes": 0,
+      "status": "planned",
+      "docIds": []
+    },
+    {
+      "id": "labs",
+      "name": "Practical Hands-On Labs",
+      "category": "Practical Labs",
+      "difficulty": "Intermediate",
+      "description": "Reproducible local-first and guarded cloud labs with cost warnings, validation, and cleanup steps.",
+      "docCount": 3,
+      "estMinutes": 6,
+      "status": "available",
+      "docIds": [
+        "labs__01-aks-local-troubleshooting-lab",
+        "labs__02-terraform-azure-aks-module-lab",
+        "labs__03-otel-prometheus-grafana-local-lab"
+      ]
+    },
+    {
+      "id": "cheat-sheets",
+      "name": "Command Cheat Sheets",
+      "category": "Revision",
+      "difficulty": "Intermediate",
+      "description": "High-signal kubectl, Azure CLI, Terraform, Argo CD, Linux perf, TLS, Docker, Redis, and Kafka references.",
+      "docCount": 1,
+      "estMinutes": 2,
+      "status": "available",
+      "docIds": [
+        "cheat-sheets__README"
+      ]
+    },
+    {
+      "id": "glossary",
+      "name": "Engineering Glossary",
+      "category": "Revision",
+      "difficulty": "Beginner",
+      "description": "Plain-English definitions of core DevOps, Cloud, Security, SRE, and AI Platform acronyms.",
+      "docCount": 1,
+      "estMinutes": 2,
+      "status": "available",
+      "docIds": [
+        "glossary__README"
+      ]
+    },
+    {
+      "id": "governance",
+      "name": "Repository Audit & Governance",
+      "category": "Governance",
+      "difficulty": "Beginner",
+      "description": "Audit report, honest content status tracker, official source index, and 20-part quality standard.",
+      "docCount": 5,
+      "estMinutes": 14,
+      "status": "available",
+      "docIds": [
+        "00-REPOSITORY-AUDIT",
+        "CONTENT-STATUS",
+        "SOURCE-INDEX",
+        "QUALITY-STANDARD",
+        "interview-preparation__README"
+      ]
+    }
+  ],
+  "docs": [
+    {
+      "id": "00-REPOSITORY-AUDIT",
+      "title": "00 — Repository Audit Report",
+      "path": "00-REPOSITORY-AUDIT.md",
+      "file": "content/files/00-REPOSITORY-AUDIT.md",
+      "moduleId": "governance",
+      "moduleName": "Repository Audit & Governance",
+      "category": "Governance",
+      "docType": "governance",
+      "difficulty": "Beginner",
+      "wordCount": 819,
+      "estMinutes": 4,
+      "headings": [
+        {
+          "level": 2,
+          "text": "1. Existing Repository Structure",
+          "id": "1-existing-repository-structure"
+        },
+        {
+          "level": 3,
+          "text": "Existing Application & Framework Assessment",
+          "id": "existing-application-framework-assessment"
+        },
+        {
+          "level": 2,
+          "text": "2. Existing Topic Coverage",
+          "id": "2-existing-topic-coverage"
+        },
+        {
+          "level": 2,
+          "text": "3. Documentation Quality & Risks Identified",
+          "id": "3-documentation-quality-risks-identified"
+        },
+        {
+          "level": 2,
+          "text": "4. Recommended Improvements",
+          "id": "4-recommended-improvements"
+        },
+        {
+          "level": 2,
+          "text": "5. Proposed Final Folder Structure",
+          "id": "5-proposed-final-folder-structure"
+        },
+        {
+          "level": 2,
+          "text": "6. Execution Strategy",
+          "id": "6-execution-strategy"
+        }
+      ],
+      "urls": [],
+      "needsVerification": true,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "00 — Repository Audit Report Audit Date: 2026-12-29 Repository: SaiPogiri/Devops-Platform-AI-Engineer Owner: Pogiri Sai Venkata Narasimha Rao — Senior DevOps Engineer DevSecOps Azure Cloud & AI Platform Engineer Primary …"
+    },
+    {
+      "id": "CONTENT-STATUS",
+      "title": "Content Status Tracker",
+      "path": "CONTENT-STATUS.md",
+      "file": "content/files/CONTENT-STATUS.md",
+      "moduleId": "governance",
+      "moduleName": "Repository Audit & Governance",
+      "category": "Governance",
+      "docType": "governance",
+      "difficulty": "Beginner",
+      "wordCount": 711,
+      "estMinutes": 3,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Status Legend",
+          "id": "status-legend"
+        },
+        {
+          "level": 2,
+          "text": "Governance & Root Documentation",
+          "id": "governance-root-documentation"
+        },
+        {
+          "level": 2,
+          "text": "Module Status (interview-preparation/)",
+          "id": "module-status-interview-preparation"
+        },
+        {
+          "level": 2,
+          "text": "Application Integration Status",
+          "id": "application-integration-status"
+        },
+        {
+          "level": 2,
+          "text": "Exact Next Task to Resume",
+          "id": "exact-next-task-to-resume"
+        }
+      ],
+      "urls": [],
+      "needsVerification": true,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Content Status Tracker Integrity Rule: A topic is never marked Completed simply because a file exists. Status reflects actual technical depth, diagram coverage, runnable examples, official URLs, and honesty against the r…"
+    },
+    {
+      "id": "SOURCE-INDEX",
+      "title": "Official Source Index",
+      "path": "SOURCE-INDEX.md",
+      "file": "content/files/SOURCE-INDEX.md",
+      "moduleId": "governance",
+      "moduleName": "Repository Audit & Governance",
+      "category": "Governance",
+      "docType": "governance",
+      "difficulty": "Beginner",
+      "wordCount": 664,
+      "estMinutes": 3,
+      "headings": [
+        {
+          "level": 2,
+          "text": "1. Cloud Platforms",
+          "id": "1-cloud-platforms"
+        },
+        {
+          "level": 3,
+          "text": "Microsoft Azure & Microsoft Learn",
+          "id": "microsoft-azure-microsoft-learn"
+        },
+        {
+          "level": 3,
+          "text": "Amazon Web Services (AWS)",
+          "id": "amazon-web-services-aws"
+        },
+        {
+          "level": 3,
+          "text": "Google Cloud (GCP)",
+          "id": "google-cloud-gcp"
+        },
+        {
+          "level": 2,
+          "text": "2. Containers, Kubernetes & CNCF",
+          "id": "2-containers-kubernetes-cncf"
+        },
+        {
+          "level": 2,
+          "text": "3. Infrastructure as Code & CI/CD",
+          "id": "3-infrastructure-as-code-cicd"
+        },
+        {
+          "level": 2,
+          "text": "4. Security, Identity & Compliance",
+          "id": "4-security-identity-compliance"
+        },
+        {
+          "level": 2,
+          "text": "5. Observability, Reliability, Messaging & Programming",
+          "id": "5-observability-reliability-messaging-programming"
+        },
+        {
+          "level": 2,
+          "text": "6. Deprecated or Superseded Features (Flagged for Interviews)",
+          "id": "6-deprecated-or-superseded-features-flagged-for-interviews"
+        },
+        {
+          "level": 2,
+          "text": "7. Official Visa / Work Authorization Portals (Global Market Reference)",
+          "id": "7-official-visa-work-authorization-portals-global-market-reference"
+        }
+      ],
+      "urls": [
+        "https://learn.microsoft.com/en-us/azure/",
+        "https://learn.microsoft.com/en-us/azure/aks/",
+        "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks/baseline-aks",
+        "https://learn.microsoft.com/en-us/azure/aks/workload-identity-overview",
+        "https://learn.microsoft.com/en-us/azure/aks/csi-secrets-store-driver",
+        "https://learn.microsoft.com/en-us/azure/aks/gpu-cluster",
+        "https://learn.microsoft.com/en-us/azure/container-registry/",
+        "https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-containers-introduction",
+        "https://learn.microsoft.com/en-us/azure/key-vault/",
+        "https://learn.microsoft.com/en-us/azure/api-management/",
+        "https://learn.microsoft.com/en-us/azure/application-gateway/",
+        "https://learn.microsoft.com/en-us/azure/traffic-manager/",
+        "https://learn.microsoft.com/en-us/azure/frontdoor/",
+        "https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/",
+        "https://learn.microsoft.com/en-us/azure/backup/",
+        "https://learn.microsoft.com/en-us/azure/azure-monitor/",
+        "https://learn.microsoft.com/en-us/azure/ai-foundry/",
+        "https://learn.microsoft.com/en-us/azure/search/",
+        "https://learn.microsoft.com/en-us/entra/identity/",
+        "https://learn.microsoft.com/en-us/azure/well-architected/",
+        "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/",
+        "https://learn.microsoft.com/en-us/azure/devops/",
+        "https://learn.microsoft.com/en-us/credentials/browse/",
+        "https://docs.aws.amazon.com/",
+        "https://docs.aws.amazon.com/eks/",
+        "https://docs.aws.amazon.com/wellarchitected/",
+        "https://docs.aws.amazon.com/bedrock/",
+        "https://cloud.google.com/docs",
+        "https://cloud.google.com/kubernetes-engine/docs",
+        "https://cloud.google.com/vertex-ai/docs",
+        "https://www.cloudskillsboost.google/",
+        "https://kubernetes.io/docs/home/",
+        "https://kubernetes.io/docs/tasks/debug/",
+        "https://kubernetes.io/docs/concepts/security/pod-security-standards/",
+        "https://gateway-api.sigs.k8s.io/",
+        "https://docs.docker.com/",
+        "https://helm.sh/docs/",
+        "https://argo-cd.readthedocs.io/en/stable/",
+        "https://www.cncf.io/projects/",
+        "https://docs.cilium.io/",
+        "https://kyverno.io/docs/",
+        "https://kyverno.io/docs/writing-policies/verify-images/",
+        "https://open-policy-agent.github.io/gatekeeper/website/docs/",
+        "https://docs.crossplane.io/",
+        "https://backstage.io/docs/overview/what-is-backstage/",
+        "https://developer.hashicorp.com/terraform/docs",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs",
+        "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/",
+        "https://www.jenkins.io/doc/",
+        "https://docs.github.com/en/actions",
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/",
+        "https://www.keycloak.org/documentation",
+        "https://docs.redhat.com/en/documentation/red_hat_build_of_keycloak/",
+        "https://trivy.dev/",
+        "https://trivy.dev/latest/docs/supply-chain/sbom/",
+        "https://docs.sigstore.dev/",
+        "https://www.checkov.io/",
+        "https://docs.sonarsource.com/sonarqube-server/latest/",
+        "https://www.hhs.gov/hipaa/for-professionals/security/index.html",
+        "https://prometheus.io/docs/introduction/overview/",
+        "https://grafana.com/docs/",
+        "https://opentelemetry.io/docs/",
+        "https://sre.google/books/",
+        "https://kafka.apache.org/documentation/",
+        "https://redis.io/docs/latest/",
+        "https://docs.python.org/3/",
+        "https://fastapi.tiangolo.com/",
+        "https://mlflow.org/docs/latest/index.html",
+        "https://www.uscis.gov/working-in-the-united-states",
+        "https://www.gov.uk/skilled-worker-visa",
+        "https://www.make-it-in-germany.com/en/visa-residence",
+        "https://ind.nl/en/residence-permits/work",
+        "https://www.irishimmigration.ie/",
+        "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada.html",
+        "https://immi.homeaffairs.gov.au/visas/working-in-australia",
+        "https://www.mom.gov.sg/passes-and-permits",
+        "https://icp.gov.ae/en/",
+        "https://www.hrsd.gov.sa/en",
+        "https://portal.moi.gov.qa/"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Official Source Index Rule: Official vendor and standards documentation take precedence over blog posts. Do not add unverified URLs, fabricated article titles, or invented certification requirements. Last verified catalo…"
+    },
+    {
+      "id": "QUALITY-STANDARD",
+      "title": "Knowledge Base Quality Standard",
+      "path": "QUALITY-STANDARD.md",
+      "file": "content/files/QUALITY-STANDARD.md",
+      "moduleId": "governance",
+      "moduleName": "Repository Audit & Governance",
+      "category": "Governance",
+      "docType": "governance",
+      "difficulty": "Beginner",
+      "wordCount": 485,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "1. Mandatory 20-Section Topic Structure",
+          "id": "1-mandatory-20-section-topic-structure"
+        },
+        {
+          "level": 2,
+          "text": "2. Interview Answer Format",
+          "id": "2-interview-answer-format"
+        },
+        {
+          "level": 2,
+          "text": "3. Truthfulness & [VERIFY WITH USER] Policy",
+          "id": "3-truthfulness-verify-with-user-policy"
+        },
+        {
+          "level": 2,
+          "text": "4. Hands-On Lab Safety Rules",
+          "id": "4-hands-on-lab-safety-rules"
+        }
+      ],
+      "urls": [],
+      "needsVerification": true,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Knowledge Base Quality Standard Every deep-dive technical topic in interview-preparation/ follows these engineering documentation standards. --- 1. Mandatory 20-Section Topic Structure 1. What is it? — Plain-English defi…"
+    },
+    {
+      "id": "00-start-here__Global-Job-Market-Skills",
+      "title": "Global Job Market Skills & Interview Expectations",
+      "path": "00-start-here/Global-Job-Market-Skills.md",
+      "file": "content/files/00-start-here__Global-Job-Market-Skills.md",
+      "moduleId": "00-start-here",
+      "moduleName": "Start Here & Roadmap",
+      "category": "Foundation",
+      "docType": "note",
+      "difficulty": "Beginner",
+      "wordCount": 628,
+      "estMinutes": 3,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Common Global Role Titles Mapped to Your Profile",
+          "id": "common-global-role-titles-mapped-to-your-profile"
+        },
+        {
+          "level": 2,
+          "text": "Regional Market Overview",
+          "id": "regional-market-overview"
+        },
+        {
+          "level": 2,
+          "text": "Universal Terminology to Know Before Recruiter Screens",
+          "id": "universal-terminology-to-know-before-recruiter-screens"
+        }
+      ],
+      "urls": [
+        "https://icp.gov.ae/en/",
+        "https://www.hrsd.gov.sa/en",
+        "https://portal.moi.gov.qa/",
+        "https://www.make-it-in-germany.com/en/visa-residence",
+        "https://ind.nl/en/residence-permits/work",
+        "https://www.irishimmigration.ie/",
+        "https://www.gov.uk/skilled-worker-visa",
+        "https://www.uscis.gov/working-in-the-united-states",
+        "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada.html",
+        "https://www.mom.gov.sg/passes-and-permits",
+        "https://immi.homeaffairs.gov.au/visas/working-in-australia"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Global Job Market Skills & Interview Expectations Accuracy Note: Hiring loops vary dramatically by company size (startup vs bank vs Big Tech vs consulting). Do not memorize guessed salary ranges or unofficial visa rules.…"
+    },
+    {
+      "id": "00-start-here__Interview-Preparation-Strategy",
+      "title": "Interview Preparation Strategy",
+      "path": "00-start-here/Interview-Preparation-Strategy.md",
+      "file": "content/files/00-start-here__Interview-Preparation-Strategy.md",
+      "moduleId": "00-start-here",
+      "moduleName": "Start Here & Roadmap",
+      "category": "Foundation",
+      "docType": "note",
+      "difficulty": "Beginner",
+      "wordCount": 545,
+      "estMinutes": 3,
+      "headings": [
+        {
+          "level": 2,
+          "text": "1. The 5-Layer Answer Framework (Senior Signal)",
+          "id": "1-the-5-layer-answer-framework-senior-signal"
+        },
+        {
+          "level": 2,
+          "text": "2. Answering Honesty & Ownership Questions",
+          "id": "2-answering-honesty-ownership-questions"
+        },
+        {
+          "level": 2,
+          "text": "3. Handling Live Troubleshooting Rounds",
+          "id": "3-handling-live-troubleshooting-rounds"
+        },
+        {
+          "level": 2,
+          "text": "4. Surviving System Design & Trade-Off Rounds",
+          "id": "4-surviving-system-design-trade-off-rounds"
+        },
+        {
+          "level": 2,
+          "text": "5. Behavioral & Leadership Stories (Leading 4 Engineers)",
+          "id": "5-behavioral-leadership-stories-leading-4-engineers"
+        }
+      ],
+      "urls": [],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Interview Preparation Strategy 1. The 5-Layer Answer Framework (Senior Signal) Avoid reciting Wikipedia definitions. Structure every spoken answer like an engineer who owns production: 1. Direct headline (15 seconds): Pl…"
+    },
+    {
+      "id": "00-start-here__Learning-Roadmap",
+      "title": "7-Phase Learning Roadmap (4.5+ Years → Senior / Lead / Architect)",
+      "path": "00-start-here/Learning-Roadmap.md",
+      "file": "content/files/00-start-here__Learning-Roadmap.md",
+      "moduleId": "00-start-here",
+      "moduleName": "Start Here & Roadmap",
+      "category": "Foundation",
+      "docType": "note",
+      "difficulty": "Beginner",
+      "wordCount": 878,
+      "estMinutes": 4,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Phase Overview",
+          "id": "phase-overview"
+        },
+        {
+          "level": 2,
+          "text": "Detailed Weekly Plan",
+          "id": "detailed-weekly-plan"
+        },
+        {
+          "level": 3,
+          "text": "Phase 1 — Fundamentals (Weeks 1–2)",
+          "id": "phase-1-fundamentals-weeks-12"
+        },
+        {
+          "level": 3,
+          "text": "Phase 2 — Resume Core Mastery (Weeks 3–6)",
+          "id": "phase-2-resume-core-mastery-weeks-36"
+        },
+        {
+          "level": 3,
+          "text": "Phase 3 — DevSecOps & Identity (Weeks 7–8)",
+          "id": "phase-3-devsecops-identity-weeks-78"
+        },
+        {
+          "level": 3,
+          "text": "Phase 4 — SRE & Observability (Weeks 9–10)",
+          "id": "phase-4-sre-observability-weeks-910"
+        },
+        {
+          "level": 3,
+          "text": "Phase 5 — System Design, Coding & Leadership (Weeks 11–13)",
+          "id": "phase-5-system-design-coding-leadership-weeks-1113"
+        },
+        {
+          "level": 3,
+          "text": "Phase 6 — Multi-Cloud (Weeks 14–15)",
+          "id": "phase-6-multi-cloud-weeks-1415"
+        },
+        {
+          "level": 3,
+          "text": "Phase 7 — Platform Engineering & AI Infrastructure (Weeks 16–18)",
+          "id": "phase-7-platform-engineering-ai-infrastructure-weeks-1618"
+        },
+        {
+          "level": 2,
+          "text": "Ongoing Revision Cadence",
+          "id": "ongoing-revision-cadence"
+        }
+      ],
+      "urls": [],
+      "needsVerification": true,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "7-Phase Learning Roadmap (4.5+ Years → Senior / Lead / Architect) Designed for a working Senior DevOps Engineer targeting 60–90 minutes on weekdays and 2–3 hours on weekends . Adjust pace around live interview loops. ---…"
+    },
+    {
+      "id": "00-start-here__Progress-Tracker",
+      "title": "Progress Tracker",
+      "path": "00-start-here/Progress-Tracker.md",
+      "file": "content/files/00-start-here__Progress-Tracker.md",
+      "moduleId": "00-start-here",
+      "moduleName": "Start Here & Roadmap",
+      "category": "Foundation",
+      "docType": "note",
+      "difficulty": "Beginner",
+      "wordCount": 339,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Master Module Checklist",
+          "id": "master-module-checklist"
+        },
+        {
+          "level": 2,
+          "text": "Resume Verification Checklist",
+          "id": "resume-verification-checklist"
+        },
+        {
+          "level": 2,
+          "text": "Mock Interview Log",
+          "id": "mock-interview-log"
+        }
+      ],
+      "urls": [],
+      "needsVerification": true,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Progress Tracker Use this file alongside the Prep Hub interactive dashboard inside the web app (localStorage backed). Master Module Checklist - [x] 00 Start Here (Audit, Roadmap, Resume Map, Strategy, Priority Matrix, Gl…"
+    },
+    {
+      "id": "00-start-here__README",
+      "title": "00 — Start Here",
+      "path": "00-start-here/README.md",
+      "file": "content/files/00-start-here__README.md",
+      "moduleId": "00-start-here",
+      "moduleName": "Start Here & Roadmap",
+      "category": "Foundation",
+      "docType": "note",
+      "difficulty": "Beginner",
+      "wordCount": 178,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Recommended Reading Order",
+          "id": "recommended-reading-order"
+        },
+        {
+          "level": 2,
+          "text": "Your Immediate Anchor Points",
+          "id": "your-immediate-anchor-points"
+        }
+      ],
+      "urls": [],
+      "needsVerification": true,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "00 — Start Here Welcome to your structured DevOps, Cloud, DevSecOps, SRE, and AI Platform Engineering interview preparation hub. Recommended Reading Order 1. Resume-Mapping.md — Exact classification of every skill on you…"
+    },
+    {
+      "id": "00-start-here__Resume-Mapping",
+      "title": "Resume-to-Topic Mapping & Experience Classification",
+      "path": "00-start-here/Resume-Mapping.md",
+      "file": "content/files/00-start-here__Resume-Mapping.md",
+      "moduleId": "00-start-here",
+      "moduleName": "Start Here & Roadmap",
+      "category": "Foundation",
+      "docType": "note",
+      "difficulty": "Beginner",
+      "wordCount": 1067,
+      "estMinutes": 5,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Experience Classification Legend",
+          "id": "experience-classification-legend"
+        },
+        {
+          "level": 2,
+          "text": "1. Professional Experience (Wipro Limited)",
+          "id": "1-professional-experience-wipro-limited"
+        },
+        {
+          "level": 2,
+          "text": "2. Independent Prototypes (Strictly Separated From Employment)",
+          "id": "2-independent-prototypes-strictly-separated-from-employment"
+        },
+        {
+          "level": 2,
+          "text": "3. Master [VERIFY WITH USER] Checklist",
+          "id": "3-master-verify-with-user-checklist"
+        }
+      ],
+      "urls": [],
+      "needsVerification": true,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Resume-to-Topic Mapping & Experience Classification Source of Truth: /public/assets/aistudio/Sai Pogiri DevOps Resume 31e6089a.pdf Professional Role: Senior DevOps Engineer (Jan 2026 – Present) / Project Engineer – DevOp…"
+    },
+    {
+      "id": "00-start-here__Skills-Gap-Analysis",
+      "title": "Skills Gap Analysis (4.5+ Years → Global Senior / Lead Target)",
+      "path": "00-start-here/Skills-Gap-Analysis.md",
+      "file": "content/files/00-start-here__Skills-Gap-Analysis.md",
+      "moduleId": "00-start-here",
+      "moduleName": "Start Here & Roadmap",
+      "category": "Foundation",
+      "docType": "note",
+      "difficulty": "Beginner",
+      "wordCount": 517,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "How to Read This Analysis",
+          "id": "how-to-read-this-analysis"
+        },
+        {
+          "level": 2,
+          "text": "Role-by-Role Readiness Matrix",
+          "id": "role-by-role-readiness-matrix"
+        },
+        {
+          "level": 2,
+          "text": "Top 7 Highest-ROI Gaps (Ordered by Interview Frequency)",
+          "id": "top-7-highest-roi-gaps-ordered-by-interview-frequency"
+        }
+      ],
+      "urls": [],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Skills Gap Analysis (4.5+ Years → Global Senior / Lead Target) How to Read This Analysis Your existing resume already gives you a very strong enterprise Azure + AKS + Regulated Healthcare + DevSecOps + GitOps + Leadershi…"
+    },
+    {
+      "id": "00-start-here__Technology-Priority-Matrix",
+      "title": "Technology Priority Matrix",
+      "path": "00-start-here/Technology-Priority-Matrix.md",
+      "file": "content/files/00-start-here__Technology-Priority-Matrix.md",
+      "moduleId": "00-start-here",
+      "moduleName": "Start Here & Roadmap",
+      "category": "Foundation",
+      "docType": "note",
+      "difficulty": "Beginner",
+      "wordCount": 487,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Classification Tiers",
+          "id": "classification-tiers"
+        },
+        {
+          "level": 3,
+          "text": "1. Must Learn Now (High Interview ROI · Direct Resume Anchor)",
+          "id": "1-must-learn-now-high-interview-roi-direct-resume-anchor"
+        },
+        {
+          "level": 3,
+          "text": "2. Learn Next (Career Multipliers · 3–6 Months)",
+          "id": "2-learn-next-career-multipliers-36-months"
+        },
+        {
+          "level": 3,
+          "text": "3. Valuable Specialization (Role-Dependent)",
+          "id": "3-valuable-specialization-role-dependent"
+        },
+        {
+          "level": 3,
+          "text": "4. Optional / Context-Specific",
+          "id": "4-optional-context-specific"
+        },
+        {
+          "level": 3,
+          "text": "5. Low Priority (Do Not Sink Study Weeks Here Now)",
+          "id": "5-low-priority-do-not-sink-study-weeks-here-now"
+        }
+      ],
+      "urls": [],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Technology Priority Matrix Prioritized specifically for 4.5+ yrs Azure DevOps / DevSecOps / Platform Engineering targeting Senior, Lead, and Global Multinational roles. Classification Tiers 1. Must Learn Now (High Interv…"
+    },
+    {
+      "id": "04-kubernetes-and-containers__aks-production-troubleshooting",
+      "title": "04 — AKS Architecture & Production Troubleshooting (Flagship Guide)",
+      "path": "04-kubernetes-and-containers/aks-production-troubleshooting.md",
+      "file": "content/files/04-kubernetes-and-containers__aks-production-troubleshooting.md",
+      "moduleId": "04-kubernetes-and-containers",
+      "moduleName": "Kubernetes & AKS",
+      "category": "Kubernetes and AKS",
+      "docType": "note",
+      "difficulty": "Senior",
+      "wordCount": 696,
+      "estMinutes": 3,
+      "headings": [
+        {
+          "level": 2,
+          "text": "1. What is AKS?",
+          "id": "1-what-is-aks"
+        },
+        {
+          "level": 2,
+          "text": "2. Why It Exists & Problem Solved",
+          "id": "2-why-it-exists-problem-solved"
+        },
+        {
+          "level": 2,
+          "text": "3. Core Architecture & Components",
+          "id": "3-core-architecture-components"
+        },
+        {
+          "level": 2,
+          "text": "4. Key Terminology & Current Standards",
+          "id": "4-key-terminology-current-standards"
+        },
+        {
+          "level": 2,
+          "text": "5. Production Diagnostic Flowchart",
+          "id": "5-production-diagnostic-flowchart"
+        },
+        {
+          "level": 2,
+          "text": "6. Exact Troubleshooting Runbooks",
+          "id": "6-exact-troubleshooting-runbooks"
+        },
+        {
+          "level": 3,
+          "text": "Runbook A: CrashLoopBackOff / OOMKilled (Exit Code 137)",
+          "id": "runbook-a-crashloopbackoff-oomkilled-exit-code-137"
+        },
+        {
+          "level": 3,
+          "text": "Runbook B: ImagePullBackOff / ErrImagePull",
+          "id": "runbook-b-imagepullbackoff-errimagepull"
+        },
+        {
+          "level": 3,
+          "text": "Runbook C: Pending Pods",
+          "id": "runbook-c-pending-pods"
+        },
+        {
+          "level": 3,
+          "text": "Runbook D: CoreDNS / Service Discovery Failures",
+          "id": "runbook-d-coredns-service-discovery-failures"
+        },
+        {
+          "level": 3,
+          "text": "Runbook E: Workload Identity / Key Vault CSI Failures",
+          "id": "runbook-e-workload-identity-key-vault-csi-failures"
+        },
+        {
+          "level": 2,
+          "text": "7. Valid Example: Hardened Workload with Workload Identity + Probes",
+          "id": "7-valid-example-hardened-workload-with-workload-identity-probes"
+        },
+        {
+          "level": 2,
+          "text": "8. Common Mistakes & Interview Counter-Questions",
+          "id": "8-common-mistakes-interview-counter-questions"
+        },
+        {
+          "level": 2,
+          "text": "9. Official Documentation",
+          "id": "9-official-documentation"
+        }
+      ],
+      "urls": [
+        "https://learn.microsoft.com/en-us/azure/aks/",
+        "https://learn.microsoft.com/en-us/azure/aks/workload-identity-overview",
+        "https://learn.microsoft.com/en-us/azure/aks/csi-secrets-store-driver",
+        "https://learn.microsoft.com/en-us/azure/aks/gpu-cluster",
+        "https://kubernetes.io/docs/tasks/debug/"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "04 — AKS Architecture & Production Troubleshooting (Flagship Guide) Module Status: Partially Completed flagship deep dive. Full Docker internals and general Kubernetes workload chapters will follow in Phase 2. --- 1. Wha…"
+    },
+    {
+      "id": "08-devsecops-and-security__README",
+      "title": "08 — DevSecOps & Supply Chain Security",
+      "path": "08-devsecops-and-security/README.md",
+      "file": "content/files/08-devsecops-and-security__README.md",
+      "moduleId": "08-devsecops-and-security",
+      "moduleName": "DevSecOps & Cloud Security",
+      "category": "DevSecOps",
+      "docType": "note",
+      "difficulty": "Senior",
+      "wordCount": 1253,
+      "estMinutes": 6,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Module Files",
+          "id": "module-files"
+        },
+        {
+          "level": 2,
+          "text": "1. What Is It & Why Does It Exist?",
+          "id": "1-what-is-it-why-does-it-exist"
+        },
+        {
+          "level": 2,
+          "text": "2. End-to-End Supply Chain Architecture",
+          "id": "2-end-to-end-supply-chain-architecture"
+        },
+        {
+          "level": 3,
+          "text": "How Keyless Signing Works Internally (No Private Keys!)",
+          "id": "how-keyless-signing-works-internally-no-private-keys"
+        },
+        {
+          "level": 2,
+          "text": "3. Comparison Matrix: SAST vs SCA vs Container vs IaC Scanners",
+          "id": "3-comparison-matrix-sast-vs-sca-vs-container-vs-iac-scanners"
+        },
+        {
+          "level": 2,
+          "text": "4. Essential Copy-Paste Commands",
+          "id": "4-essential-copy-paste-commands"
+        },
+        {
+          "level": 2,
+          "text": "5. Production Best Practices & Security Checklist",
+          "id": "5-production-best-practices-security-checklist"
+        },
+        {
+          "level": 2,
+          "text": "6. Common Mistakes & Troubleshooting",
+          "id": "6-common-mistakes-troubleshooting"
+        },
+        {
+          "level": 2,
+          "text": "7. Interview Q&A (Level 1 → Level 6)",
+          "id": "7-interview-qa-level-1-level-6"
+        },
+        {
+          "level": 3,
+          "text": "Q1 (Level 2 — Practical): Why did you run SonarQube, Fortify, and Black Duck together at Wipro?",
+          "id": "q1-level-2-practical-why-did-you-run-sonarqube-fortify-and-black-duck-together-at-wipro"
+        },
+        {
+          "level": 3,
+          "text": "Q2 (Level 4 — Architecture): Explain Sigstore Cosign keyless signing vs traditional GPG/private-key signing.",
+          "id": "q2-level-4-architecture-explain-sigstore-cosign-keyless-signing-vs-traditional-gpgprivate-key-signing"
+        },
+        {
+          "level": 3,
+          "text": "Q3 (Level 5 — Scenario): An urgent zero-day CVE hits an OpenSSL library. How do you know which of 100+ microservices are impacted in 5 minutes?",
+          "id": "q3-level-5-scenario-an-urgent-zero-day-cve-hits-an-openssl-library-how-do-you-know-which-of-100-microservices-are-impacted-in-5-minutes"
+        },
+        {
+          "level": 3,
+          "text": "Q4 (Level 6 — Trade-off): Kyverno vs OPA Gatekeeper — which would you pick for AKS?",
+          "id": "q4-level-6-trade-off-kyverno-vs-opa-gatekeeper-which-would-you-pick-for-aks"
+        },
+        {
+          "level": 2,
+          "text": "8. Verified Official Documentation",
+          "id": "8-verified-official-documentation"
+        }
+      ],
+      "urls": [
+        "https://github.com/<org",
+        "https://token.actions.githubusercontent.com",
+        "https://trivy.dev/",
+        "https://trivy.dev/latest/docs/supply-chain/sbom/",
+        "https://www.checkov.io/",
+        "https://kyverno.io/docs/writing-policies/verify-images/",
+        "https://github.com/marketplace/actions/azure-login",
+        "https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-containers-introduction",
+        "https://docs.sigstore.dev/",
+        "https://owasp.org/www-project-top-ten/"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "08 — DevSecOps & Supply Chain Security Module 1 of 8 (Verified 2026): Complete beginner-to-architect guide covering container & IaC scanning (Trivy, Checkov), SBOM generation (CycloneDX, SPDX), keyless artifact signing (…"
+    },
+    {
+      "id": "08-devsecops-and-security__defender-for-containers-and-runtime",
+      "title": "Microsoft Defender for Containers & AKS Runtime Security",
+      "path": "08-devsecops-and-security/defender-for-containers-and-runtime.md",
+      "file": "content/files/08-devsecops-and-security__defender-for-containers-and-runtime.md",
+      "moduleId": "08-devsecops-and-security",
+      "moduleName": "DevSecOps & Cloud Security",
+      "category": "DevSecOps",
+      "docType": "note",
+      "difficulty": "Senior",
+      "wordCount": 224,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "1. Architecture Components",
+          "id": "1-architecture-components"
+        },
+        {
+          "level": 2,
+          "text": "2. Key Runtime Threat Detections on AKS",
+          "id": "2-key-runtime-threat-detections-on-aks"
+        },
+        {
+          "level": 2,
+          "text": "3. Enabling via Azure CLI (Guardrail: incurs Defender plan cost)",
+          "id": "3-enabling-via-azure-cli-guardrail-incurs-defender-plan-cost"
+        },
+        {
+          "level": 2,
+          "text": "4. Runtime Triage KQL Queries (Log Analytics)",
+          "id": "4-runtime-triage-kql-queries-log-analytics"
+        },
+        {
+          "level": 2,
+          "text": "5. Admission Control vs Runtime Detection (Interview Distinction)",
+          "id": "5-admission-control-vs-runtime-detection-interview-distinction"
+        },
+        {
+          "level": 2,
+          "text": "6. Official References",
+          "id": "6-official-references"
+        }
+      ],
+      "urls": [
+        "https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-containers-introduction",
+        "https://learn.microsoft.com/en-us/azure/defender-for-cloud/containers-architecture",
+        "https://learn.microsoft.com/en-us/azure/defender-for-cloud/alerts-reference"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Microsoft Defender for Containers & AKS Runtime Security 1. Architecture Components Microsoft Defender for Containers protects the entire container lifecycle across AKS, ACR, and multi-cloud clusters (EKS/GKE via Azure A…"
+    },
+    {
+      "id": "15-system-design-and-architecture__README",
+      "title": "15 — System Design & Architecture Blueprints",
+      "path": "15-system-design-and-architecture/README.md",
+      "file": "content/files/15-system-design-and-architecture__README.md",
+      "moduleId": "15-system-design-and-architecture",
+      "moduleName": "System Design & Architecture",
+      "category": "System Design",
+      "docType": "system-design",
+      "difficulty": "Architect",
+      "wordCount": 452,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Blueprint 01 — Production AKS Platform for 100+ Microservices",
+          "id": "blueprint-01-production-aks-platform-for-100-microservices"
+        },
+        {
+          "level": 3,
+          "text": "1. Requirements",
+          "id": "1-requirements"
+        },
+        {
+          "level": 3,
+          "text": "2. Assumptions",
+          "id": "2-assumptions"
+        },
+        {
+          "level": 3,
+          "text": "3. Architecture Diagram",
+          "id": "3-architecture-diagram"
+        },
+        {
+          "level": 3,
+          "text": "4. Key Component Decisions",
+          "id": "4-key-component-decisions"
+        },
+        {
+          "level": 3,
+          "text": "5. Security, Reliability, Scalability & Cost",
+          "id": "5-security-reliability-scalability-cost"
+        },
+        {
+          "level": 3,
+          "text": "6. Failure Scenarios & Trade-Offs",
+          "id": "6-failure-scenarios-trade-offs"
+        },
+        {
+          "level": 2,
+          "text": "Blueprint 02 — Multi-Region Disaster Recovery (RTO / RPO Driven)",
+          "id": "blueprint-02-multi-region-disaster-recovery-rto-rpo-driven"
+        },
+        {
+          "level": 3,
+          "text": "Critical Reality Check",
+          "id": "critical-reality-check"
+        },
+        {
+          "level": 2,
+          "text": "Queued Blueprints (Next Phase)",
+          "id": "queued-blueprints-next-phase"
+        }
+      ],
+      "urls": [],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "15 — System Design & Architecture Blueprints Interview Structure (12-Point Framework): Requirements → Assumptions → Architecture Diagram → Components → Security → Reliability → Scalability → Cost → Monitoring → Failure S…"
+    },
+    {
+      "id": "16-production-troubleshooting__README",
+      "title": "16 — Production Troubleshooting & Incident Playbooks",
+      "path": "16-production-troubleshooting/README.md",
+      "file": "content/files/16-production-troubleshooting__README.md",
+      "moduleId": "16-production-troubleshooting",
+      "moduleName": "Production Troubleshooting",
+      "category": "Production Troubleshooting",
+      "docType": "troubleshooting",
+      "difficulty": "Senior",
+      "wordCount": 1042,
+      "estMinutes": 5,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Master Index of Scenarios",
+          "id": "master-index-of-scenarios"
+        },
+        {
+          "level": 2,
+          "text": "1. Ingress / Application Gateway Returns 502 or 503",
+          "id": "1-ingress-application-gateway-returns-502-or-503"
+        },
+        {
+          "level": 2,
+          "text": "2. AKS Node Becomes NotReady or Shows DiskPressure",
+          "id": "2-aks-node-becomes-notready-or-shows-diskpressure"
+        },
+        {
+          "level": 2,
+          "text": "3. TLS / SSL Certificate Expires in Production",
+          "id": "3-tls-ssl-certificate-expires-in-production"
+        },
+        {
+          "level": 2,
+          "text": "4. Terraform State Becomes Locked or Inconsistent",
+          "id": "4-terraform-state-becomes-locked-or-inconsistent"
+        },
+        {
+          "level": 2,
+          "text": "5. Argo CD Reports OutOfSync or Degraded Sync",
+          "id": "5-argo-cd-reports-outofsync-or-degraded-sync"
+        },
+        {
+          "level": 2,
+          "text": "6. Jenkins Agent Disconnects Mid-Pipeline",
+          "id": "6-jenkins-agent-disconnects-mid-pipeline"
+        },
+        {
+          "level": 2,
+          "text": "7. Application Cannot Connect to Azure Cache for Redis",
+          "id": "7-application-cannot-connect-to-azure-cache-for-redis"
+        },
+        {
+          "level": 2,
+          "text": "8. Kafka Consumer Lag Spikes Rapidly",
+          "id": "8-kafka-consumer-lag-spikes-rapidly"
+        },
+        {
+          "level": 2,
+          "text": "9. Azure Region Unavailable / Failover Decision",
+          "id": "9-azure-region-unavailable-failover-decision"
+        },
+        {
+          "level": 2,
+          "text": "10. Sudden Cloud Cost Spike",
+          "id": "10-sudden-cloud-cost-spike"
+        }
+      ],
+      "urls": [],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "16 — Production Troubleshooting & Incident Playbooks Interview Rule: Never answer \"I would check the logs.\" Always state blast radius → signal → hypothesis → exact command/metric → mitigation → prevention . --- Master In…"
+    },
+    {
+      "id": "17-wipro-project-deep-dive__README",
+      "title": "17 — Wipro Healthcare Platform Deep Dive",
+      "path": "17-wipro-project-deep-dive/README.md",
+      "file": "content/files/17-wipro-project-deep-dive__README.md",
+      "moduleId": "17-wipro-project-deep-dive",
+      "moduleName": "Wipro Healthcare Deep Dive",
+      "category": "Wipro Project Deep Dive",
+      "docType": "project",
+      "difficulty": "Senior",
+      "wordCount": 1228,
+      "estMinutes": 6,
+      "headings": [
+        {
+          "level": 2,
+          "text": "1. Platform Overview",
+          "id": "1-platform-overview"
+        },
+        {
+          "level": 2,
+          "text": "2. Elevator Pitches (Rehearse Until Natural)",
+          "id": "2-elevator-pitches-rehearse-until-natural"
+        },
+        {
+          "level": 3,
+          "text": "30-Second Introduction",
+          "id": "30-second-introduction"
+        },
+        {
+          "level": 3,
+          "text": "1-Minute Introduction",
+          "id": "1-minute-introduction"
+        },
+        {
+          "level": 3,
+          "text": "3-Minute Introduction Structure",
+          "id": "3-minute-introduction-structure"
+        },
+        {
+          "level": 3,
+          "text": "5-Minute Walkthrough Cue Points",
+          "id": "5-minute-walkthrough-cue-points"
+        },
+        {
+          "level": 2,
+          "text": "3. Reference Architecture Diagram (Generalized / Sanitized)",
+          "id": "3-reference-architecture-diagram-generalized-sanitized"
+        },
+        {
+          "level": 2,
+          "text": "4. Deep-Dive Walkthrough Checklists",
+          "id": "4-deep-dive-walkthrough-checklists"
+        },
+        {
+          "level": 3,
+          "text": "A. Zero-Downtime Migrations (High-Value Interview Topics)",
+          "id": "a-zero-downtime-migrations-high-value-interview-topics"
+        },
+        {
+          "level": 3,
+          "text": "B. CI/CD & GitOps Walkthrough",
+          "id": "b-cicd-gitops-walkthrough"
+        },
+        {
+          "level": 3,
+          "text": "C. Security & HIPAA Controls Walkthrough",
+          "id": "c-security-hipaa-controls-walkthrough"
+        },
+        {
+          "level": 3,
+          "text": "D. AI Platform & APIM Walkthrough",
+          "id": "d-ai-platform-apim-walkthrough"
+        },
+        {
+          "level": 2,
+          "text": "5. Difficult Interview Counter-Questions to Practice",
+          "id": "5-difficult-interview-counter-questions-to-practice"
+        },
+        {
+          "level": 2,
+          "text": "6. Official References",
+          "id": "6-official-references"
+        }
+      ],
+      "urls": [
+        "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks/baseline-aks",
+        "https://learn.microsoft.com/en-us/azure/aks/workload-identity-overview",
+        "https://docs.redhat.com/en/documentation/red_hat_build_of_keycloak/",
+        "https://kafka.apache.org/documentation/",
+        "https://www.hhs.gov/hipaa/for-professionals/security/index.html"
+      ],
+      "needsVerification": true,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "17 — Wipro Healthcare Platform Deep Dive Truthfulness Guardrail: Every claim below comes directly from /public/assets/aistudio/Sai Pogiri DevOps Resume 31e6089a.pdf. Never share client-confidential hostnames, IPs, creden…"
+    },
+    {
+      "id": "18-personal-projects__aquav__README",
+      "title": "18.3 — AquaV (Independent AI-Assisted Prototype)",
+      "path": "18-personal-projects/aquav/README.md",
+      "file": "content/files/18-personal-projects__aquav__README.md",
+      "moduleId": "18-personal-projects",
+      "moduleName": "Personal Projects (AI-Assisted)",
+      "category": "Personal Projects",
+      "docType": "project",
+      "difficulty": "Intermediate",
+      "wordCount": 452,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "1. Business Problem",
+          "id": "1-business-problem"
+        },
+        {
+          "level": 2,
+          "text": "2. Architecture Diagram",
+          "id": "2-architecture-diagram"
+        },
+        {
+          "level": 2,
+          "text": "3. Technology Stack",
+          "id": "3-technology-stack"
+        },
+        {
+          "level": 2,
+          "text": "4. Key Capabilities & Engineering Notes",
+          "id": "4-key-capabilities-engineering-notes"
+        },
+        {
+          "level": 2,
+          "text": "5. Limitations & Honest Next Steps",
+          "id": "5-limitations-honest-next-steps"
+        },
+        {
+          "level": 2,
+          "text": "6. Likely Interview Questions",
+          "id": "6-likely-interview-questions"
+        }
+      ],
+      "urls": [
+        "https://saipogiri.github.io/vizag-aqua",
+        "https://github.com/SaiPogiri/Vizag-Aqua"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "18.3 — AquaV (Independent AI-Assisted Prototype) Honest Ownership Framing: AquaV is a product-ready local-first personal prototype (next step: connect DB only), NOT a commercial employment project. Code is AI-generated (…"
+    },
+    {
+      "id": "18-personal-projects__spotin__README",
+      "title": "18.1 — Spotin (Independent AI-Assisted Prototype)",
+      "path": "18-personal-projects/spotin/README.md",
+      "file": "content/files/18-personal-projects__spotin__README.md",
+      "moduleId": "18-personal-projects",
+      "moduleName": "Personal Projects (AI-Assisted)",
+      "category": "Personal Projects",
+      "docType": "project",
+      "difficulty": "Intermediate",
+      "wordCount": 439,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "1. Business Problem",
+          "id": "1-business-problem"
+        },
+        {
+          "level": 2,
+          "text": "2. Architecture Diagram",
+          "id": "2-architecture-diagram"
+        },
+        {
+          "level": 2,
+          "text": "3. Technology Stack",
+          "id": "3-technology-stack"
+        },
+        {
+          "level": 2,
+          "text": "4. What Shows Strong DevOps / Engineering Thinking",
+          "id": "4-what-shows-strong-devops-engineering-thinking"
+        },
+        {
+          "level": 2,
+          "text": "5. Limitations & Honest Future Improvements",
+          "id": "5-limitations-honest-future-improvements"
+        },
+        {
+          "level": 2,
+          "text": "6. Likely Interview Questions",
+          "id": "6-likely-interview-questions"
+        }
+      ],
+      "urls": [
+        "https://spotin.spotinmyapps.workers.dev",
+        "https://github.com/SaiPogiri/spotin"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "18.1 — Spotin (Independent AI-Assisted Prototype) Honest Ownership Framing: Spotin is an open-source personal prototype , NOT a commercial employment project. Application code was written by AI tools (Google AI Studio / …"
+    },
+    {
+      "id": "18-personal-projects__vochr__README",
+      "title": "18.2 — Vochr (Independent AI-Assisted Prototype)",
+      "path": "18-personal-projects/vochr/README.md",
+      "file": "content/files/18-personal-projects__vochr__README.md",
+      "moduleId": "18-personal-projects",
+      "moduleName": "Personal Projects (AI-Assisted)",
+      "category": "Personal Projects",
+      "docType": "project",
+      "difficulty": "Intermediate",
+      "wordCount": 460,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "1. Business Problem",
+          "id": "1-business-problem"
+        },
+        {
+          "level": 2,
+          "text": "2. Architecture Diagram",
+          "id": "2-architecture-diagram"
+        },
+        {
+          "level": 2,
+          "text": "3. Technology Stack",
+          "id": "3-technology-stack"
+        },
+        {
+          "level": 2,
+          "text": "4. What Shows Strong Platform / Security / AI Engineering Thinking",
+          "id": "4-what-shows-strong-platform-security-ai-engineering-thinking"
+        },
+        {
+          "level": 2,
+          "text": "5. Limitations & Honest Future Improvements",
+          "id": "5-limitations-honest-future-improvements"
+        },
+        {
+          "level": 2,
+          "text": "6. Likely Interview Questions",
+          "id": "6-likely-interview-questions"
+        }
+      ],
+      "urls": [
+        "https://vochr-coupon-corner.vercel.app"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "18.2 — Vochr (Independent AI-Assisted Prototype) Honest Ownership Framing: Vochr is a live personal prototype (private repo, available on request), NOT a commercial employment project. Application code was AI-generated. …"
+    },
+    {
+      "id": "interview-preparation__README",
+      "title": "Global DevOps & Cloud Engineering Interview Preparation Knowledge Base",
+      "path": "interview-preparation/README.md",
+      "file": "content/files/interview-preparation__README.md",
+      "moduleId": "governance",
+      "moduleName": "Repository Audit & Governance",
+      "category": "Governance",
+      "docType": "note",
+      "difficulty": "Beginner",
+      "wordCount": 483,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Quick Navigation",
+          "id": "quick-navigation"
+        },
+        {
+          "level": 3,
+          "text": "Governance",
+          "id": "governance"
+        },
+        {
+          "level": 3,
+          "text": "Phase 1 — Completed Foundation & Flagship Modules",
+          "id": "phase-1-completed-foundation-flagship-modules"
+        },
+        {
+          "level": 3,
+          "text": "Queued Modules (Tracked Honestly in CONTENT-STATUS.md)",
+          "id": "queued-modules-tracked-honestly-in-content-statusmd"
+        },
+        {
+          "level": 2,
+          "text": "How to Use This System",
+          "id": "how-to-use-this-system"
+        }
+      ],
+      "urls": [],
+      "needsVerification": true,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Global DevOps & Cloud Engineering Interview Preparation Knowledge Base Owner: Pogiri Sai Venkata Narasimha Rao Profile: Senior DevOps Engineer DevSecOps Azure Cloud & AI Platform Engineer (4.5+ years) Target Roles: Senio…"
+    },
+    {
+      "id": "cheat-sheets__README",
+      "title": "DevOps, Cloud & Kubernetes Command Cheat Sheets",
+      "path": "cheat-sheets/README.md",
+      "file": "content/files/cheat-sheets__README.md",
+      "moduleId": "cheat-sheets",
+      "moduleName": "Command Cheat Sheets",
+      "category": "Revision",
+      "docType": "cheat-sheet",
+      "difficulty": "Intermediate",
+      "wordCount": 44,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Kubernetes (kubectl)",
+          "id": "kubernetes-kubectl"
+        },
+        {
+          "level": 2,
+          "text": "Azure CLI (az)",
+          "id": "azure-cli-az"
+        },
+        {
+          "level": 2,
+          "text": "Terraform",
+          "id": "terraform"
+        },
+        {
+          "level": 2,
+          "text": "Argo CD",
+          "id": "argo-cd"
+        },
+        {
+          "level": 2,
+          "text": "Linux Performance & Networking",
+          "id": "linux-performance-networking"
+        },
+        {
+          "level": 2,
+          "text": "TLS / Certificates (openssl)",
+          "id": "tls-certificates-openssl"
+        },
+        {
+          "level": 2,
+          "text": "Docker",
+          "id": "docker"
+        },
+        {
+          "level": 2,
+          "text": "Redis & Kafka Quick Checks",
+          "id": "redis-kafka-quick-checks"
+        }
+      ],
+      "urls": [],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "DevOps, Cloud & Kubernetes Command Cheat Sheets High-signal daily commands for troubleshooting rounds and rapid last-minute revision. Always replace <PLACEHOLDER values. --- Kubernetes (kubectl) Azure CLI (az) Terraform …"
+    },
+    {
+      "id": "glossary__README",
+      "title": "DevOps, Cloud, Security & AI Platform Glossary",
+      "path": "glossary/README.md",
+      "file": "content/files/glossary__README.md",
+      "moduleId": "glossary",
+      "moduleName": "Engineering Glossary",
+      "category": "Revision",
+      "docType": "glossary",
+      "difficulty": "Beginner",
+      "wordCount": 519,
+      "estMinutes": 2,
+      "headings": [],
+      "urls": [],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "DevOps, Cloud, Security & AI Platform Glossary Plain-English definitions tailored for fast interview recall. Term Concise Definition Why Interviewers Ask :--- :--- :--- ACR Azure Container Registry — private managed Dock…"
+    },
+    {
+      "id": "labs__01-aks-local-troubleshooting-lab",
+      "title": "Lab 01 — Local Kubernetes Troubleshooting Drill (`CrashLoopBackOff`, `OOMKilled`, `Pending`, `DNS`)",
+      "path": "labs/01-aks-local-troubleshooting-lab.md",
+      "file": "content/files/labs__01-aks-local-troubleshooting-lab.md",
+      "moduleId": "labs",
+      "moduleName": "Practical Hands-On Labs",
+      "category": "Practical Labs",
+      "docType": "lab",
+      "difficulty": "Senior",
+      "wordCount": 207,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "1. Objective",
+          "id": "1-objective"
+        },
+        {
+          "level": 2,
+          "text": "2. Prerequisites",
+          "id": "2-prerequisites"
+        },
+        {
+          "level": 2,
+          "text": "3. Architecture",
+          "id": "3-architecture"
+        },
+        {
+          "level": 2,
+          "text": "4. Step-by-Step Implementation",
+          "id": "4-step-by-step-implementation"
+        },
+        {
+          "level": 3,
+          "text": "Create cluster & namespace",
+          "id": "create-cluster-namespace"
+        },
+        {
+          "level": 3,
+          "text": "Scenario A — Trigger OOMKilled (Exit Code 137)",
+          "id": "scenario-a-trigger-oomkilled-exit-code-137"
+        },
+        {
+          "level": 3,
+          "text": "Scenario B — Trigger Pending (Unschedulable Request)",
+          "id": "scenario-b-trigger-pending-unschedulable-request"
+        },
+        {
+          "level": 3,
+          "text": "Scenario C — Trigger ImagePullBackOff",
+          "id": "scenario-c-trigger-imagepullbackoff"
+        },
+        {
+          "level": 3,
+          "text": "Apply & observe",
+          "id": "apply-observe"
+        },
+        {
+          "level": 2,
+          "text": "5. Expected Output & Validation",
+          "id": "5-expected-output-validation"
+        },
+        {
+          "level": 2,
+          "text": "6. Troubleshooting Notes",
+          "id": "6-troubleshooting-notes"
+        },
+        {
+          "level": 2,
+          "text": "7. Cleanup",
+          "id": "7-cleanup"
+        },
+        {
+          "level": 2,
+          "text": "8. Related Interview Questions",
+          "id": "8-related-interview-questions"
+        }
+      ],
+      "urls": [
+        "https://kind.sigs.k8s.io/"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": true,
+      "summary": "Lab 01 — Local Kubernetes Troubleshooting Drill (CrashLoopBackOff, OOMKilled, Pending, DNS) Cost Warning: Free / Local Only — runs inside Docker via kind (or k3d). Zero Azure spend. 1. Objective Reproduce and diagnose th…"
+    },
+    {
+      "id": "labs__02-terraform-azure-aks-module-lab",
+      "title": "Lab 02 — Terraform Azure AKS Module & Drift Drill",
+      "path": "labs/02-terraform-azure-aks-module-lab.md",
+      "file": "content/files/labs__02-terraform-azure-aks-module-lab.md",
+      "moduleId": "labs",
+      "moduleName": "Practical Hands-On Labs",
+      "category": "Practical Labs",
+      "docType": "lab",
+      "difficulty": "Intermediate",
+      "wordCount": 203,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "1. Objective",
+          "id": "1-objective"
+        },
+        {
+          "level": 2,
+          "text": "2. Prerequisites",
+          "id": "2-prerequisites"
+        },
+        {
+          "level": 2,
+          "text": "3. Recommended Directory Layout",
+          "id": "3-recommended-directory-layout"
+        },
+        {
+          "level": 2,
+          "text": "4. Configuration Examples (Placeholders Used)",
+          "id": "4-configuration-examples-placeholders-used"
+        },
+        {
+          "level": 2,
+          "text": "5. Validation Commands (Free / Offline)",
+          "id": "5-validation-commands-free-offline"
+        },
+        {
+          "level": 2,
+          "text": "6. Drift Check & Cleanup (Paid Sandbox Only)",
+          "id": "6-drift-check-cleanup-paid-sandbox-only"
+        },
+        {
+          "level": 2,
+          "text": "7. Security & Interview Notes",
+          "id": "7-security-interview-notes"
+        },
+        {
+          "level": 2,
+          "text": "8. Official Documentation",
+          "id": "8-official-documentation"
+        }
+      ],
+      "urls": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs",
+        "https://developer.hashicorp.com/terraform/language/backend/azurerm"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": true,
+      "isLocalFree": true,
+      "summary": "Lab 02 — Terraform Azure AKS Module & Drift Drill CLOUD COST WARNING: Running terraform apply on Azure creates billable resources (AKS nodes, Load Balancer, Storage Account, ACR). Run terraform fmt, validate, plan, and t…"
+    },
+    {
+      "id": "labs__03-otel-prometheus-grafana-local-lab",
+      "title": "Lab 03 — Local OpenTelemetry, Prometheus & Grafana Observability Stack",
+      "path": "labs/03-otel-prometheus-grafana-local-lab.md",
+      "file": "content/files/labs__03-otel-prometheus-grafana-local-lab.md",
+      "moduleId": "labs",
+      "moduleName": "Practical Hands-On Labs",
+      "category": "Practical Labs",
+      "docType": "lab",
+      "difficulty": "Intermediate",
+      "wordCount": 160,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "1. Objective",
+          "id": "1-objective"
+        },
+        {
+          "level": 2,
+          "text": "2. Prerequisites",
+          "id": "2-prerequisites"
+        },
+        {
+          "level": 2,
+          "text": "3. Architecture",
+          "id": "3-architecture"
+        },
+        {
+          "level": 2,
+          "text": "4. Minimal Collector Config (otel-collector-config.yaml)",
+          "id": "4-minimal-collector-config-otel-collector-configyaml"
+        },
+        {
+          "level": 2,
+          "text": "5. Minimal docker-compose.yaml",
+          "id": "5-minimal-docker-composeyaml"
+        },
+        {
+          "level": 2,
+          "text": "6. Validation",
+          "id": "6-validation"
+        },
+        {
+          "level": 2,
+          "text": "7. Key SRE Interview Takeaways",
+          "id": "7-key-sre-interview-takeaways"
+        },
+        {
+          "level": 2,
+          "text": "8. Cleanup",
+          "id": "8-cleanup"
+        },
+        {
+          "level": 2,
+          "text": "9. Official Documentation",
+          "id": "9-official-documentation"
+        }
+      ],
+      "urls": [
+        "https://opentelemetry.io/docs/collector/",
+        "https://prometheus.io/docs/introduction/overview/",
+        "https://grafana.com/docs/"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": true,
+      "summary": "Lab 03 — Local OpenTelemetry, Prometheus & Grafana Observability Stack Cost Warning: Free / Local Only — runs entirely inside Docker Compose on your laptop. 1. Objective Understand how metrics, logs, and traces flow thro…"
+    }
+  ]
+}

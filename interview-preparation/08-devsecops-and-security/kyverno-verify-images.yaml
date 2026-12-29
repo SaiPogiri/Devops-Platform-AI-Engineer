@@ -1,0 +1,50 @@
+# Kyverno Admission Policy — Verify Keyless Cosign Signatures from GitHub Actions
+# Rollout Tip: Deploy with `validationFailureAction: Audit` first, review PolicyReports,
+# then flip to `Enforce` so existing unsigned workloads are not abruptly blocked.
+#
+# Note: Newer Kyverno releases also support CEL-based `ImageValidatingPolicy` with the
+# same core `attestors` / `keyless` (`issuer` + `subject`) verification semantics.
+
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: verify-acr-cosign-keyless
+  annotations:
+    policies.kyverno.io/title: Verify ACR Image Signatures (Cosign Keyless)
+    policies.kyverno.io/category: Software Supply Chain Security
+    policies.kyverno.io/severity: high
+    policies.kyverno.io/description: >-
+      Ensures only container images signed keylessly by approved GitHub Actions
+      workflows on the main branch can run inside AKS, and mutates mutable tags
+      to immutable @sha256 digests to prevent TOCTOU tampering.
+spec:
+  validationFailureAction: Audit   # Change to 'Enforce' after validating PolicyReports
+  background: false
+  webhookTimeoutSeconds: 15
+  rules:
+    - name: verify-github-oidc-signature
+      match:
+        any:
+          - resources:
+              kinds:
+                - Pod
+      exclude:
+        any:
+          - resources:
+              namespaces:
+                - kube-system
+                - kyverno
+                - gatekeeper-system
+      verifyImages:
+        - imageReferences:
+            - "<your-acr>.azurecr.io/*"
+          mutateDigest: true       # Rewrite :tag -> @sha256:... at admission time
+          verifyDigest: true
+          attestors:
+            - entries:
+                - keyless:
+                    # Pin exact repo + workflow path + branch — avoid broad org wildcards!
+                    subject: "https://github.com/<your-org>/<your-repo>/.github/workflows/supply-chain.yml@refs/heads/main"
+                    issuer: "https://token.actions.githubusercontent.com"
+                    rekor:
+                      url: https://rekor.sigstore.dev
