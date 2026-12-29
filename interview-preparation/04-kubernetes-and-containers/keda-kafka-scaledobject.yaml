@@ -1,0 +1,35 @@
+# Reference sample — Needs Hands-On Validation before production use.
+# Scale Kafka consumers on topic lag without exceeding topic partition count!
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: claims-consumer-scaler
+  namespace: prod-events
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: claims-consumer
+  pollingInterval: 15
+  cooldownPeriod: 300
+  minReplicaCount: 1        # Set 0 only if cold-start lag is acceptable
+  maxReplicaCount: 6        # Match Kafka topic partition count (never exceed!)
+  advanced:
+    horizontalPodAutoscalerConfig:
+      behavior:
+        scaleDown:
+          stabilizationWindowSeconds: 300
+          policies:
+            - type: Percent
+              value: 50
+              periodSeconds: 60
+  triggers:
+    - type: kafka
+      metadata:
+        bootstrapServers: kafka-broker.prod-events.svc.cluster.local:9092
+        consumerGroup: claims-processor-v1
+        topic: claims.submitted
+        lagThreshold: "500"
+        offsetResetPolicy: latest
+      authenticationRef:
+        name: kafka-mtls-trigger-auth

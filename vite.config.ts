@@ -16,10 +16,10 @@ export default defineConfig({
       includeAssets: ['icon.svg', 'apple-touch-icon.png', 'offline.html'],
       manifest: {
         id: base,
-        name: 'Cloud & DevOps University',
-        short_name: 'CloudDevOpsU',
+        name: 'DevOps Hub',
+        short_name: 'DevOps',
         description:
-          'Offline-ready DevOps, Cloud, Production Troubleshooting, Policy Governance, DevSecOps, SRE, and AI Platform learning university.',
+          'Offline-ready DevOps, Cloud, Troubleshooting, Policy, DevSecOps, SRE, and AI Platform learning & interview hub.',
         theme_color: '#06090F',
         background_color: '#06090F',
         display: 'standalone',
@@ -47,7 +47,11 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2,webmanifest}'],
+        globPatterns: [
+          '**/*.{js,css,html,ico,png,svg,woff,woff2,webmanifest}',
+          'content/manifest.json',
+          'content/search-index.json',
+        ],
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         navigateFallback: `${base}index.html`,
         navigateFallbackDenylist: [/\.(?:pdf|png|jpg|jpeg|svg|json|md)$/i],

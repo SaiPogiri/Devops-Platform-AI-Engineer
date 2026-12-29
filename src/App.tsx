@@ -263,9 +263,16 @@ export default function App() {
           <button
             type="button"
             onClick={() => handleNavigate('home')}
-            className="font-display text-sm font-semibold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2.5 font-display text-sm font-semibold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0"
           >
-            Cloud &amp; DevOps University
+            <img
+              src={`${import.meta.env.BASE_URL}pwa-192x192.png`}
+              alt=""
+              width={26}
+              height={26}
+              className="h-[26px] w-[26px] rounded-lg ring-1 ring-white/15 shrink-0"
+            />
+            DevOps Hub
           </button>
         </div>
 
@@ -324,8 +331,15 @@ export default function App() {
           />
           <div className="glass-panel-strong relative z-10 flex w-72 max-w-[84vw] flex-col border-r">
             <div className="flex h-14 items-center justify-between border-b border-slate-900/10 dark:border-white/[0.08] px-5">
-              <span className="font-display text-sm font-semibold text-slate-900 dark:text-white">
-                Cloud &amp; DevOps University
+              <span className="inline-flex items-center gap-2.5 font-display text-sm font-semibold text-slate-900 dark:text-white">
+                <img
+                  src={`${import.meta.env.BASE_URL}pwa-192x192.png`}
+                  alt=""
+                  width={26}
+                  height={26}
+                  className="h-[26px] w-[26px] rounded-lg ring-1 ring-white/15 shrink-0"
+                />
+                DevOps Hub
               </span>
               <button
                 type="button"

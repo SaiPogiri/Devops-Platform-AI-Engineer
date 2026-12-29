@@ -12,7 +12,9 @@ export function ProgressView({ manifest, progress }: ProgressViewProps) {
   const activeModules = manifest.modules.filter((m) => m.status === 'available');
   const labs = manifest.docs.filter((d) => d.docType === 'lab');
   const labsDone = labs.filter((l) => progress.labStatuses[l.id] === 'completed').length;
-  const completedValid = manifest.docs.filter((d) => progress.completedDocIds.includes(d.id)).length;
+  const learningDocs = manifest.docs.filter((d) => d.docType !== 'governance');
+  const completedValid = learningDocs.filter((d) => progress.completedDocIds.includes(d.id)).length;
+  const qSum = manifest.learningQualitySummary ?? manifest.qualitySummary;
   const validRatedCount = SIMULATOR_QUESTIONS.filter((q) => Boolean(progress.questionScores[q.id])).length;
   const validQuizCorrect = QUIZ_BANK.filter((q) => progress.quizScores[q.id]?.correct).length;
   const streak = computeStreak(progress.studyDates);
@@ -35,15 +37,15 @@ export function ProgressView({ manifest, progress }: ProgressViewProps) {
           Real study progress &amp; self-assessment
         </h1>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-          Stored strictly in this browser&apos;s localStorage. Counts are filtered against the live authoritative manifest ({manifest.qualitySummary.Complete} Complete · {manifest.qualitySummary.Partial} Partial · {manifest.qualitySummary['Needs Review']} Review · {manifest.qualitySummary['Needs Hands-On Validation']} Sandbox Val.).
+          Stored strictly in this browser&apos;s localStorage. Learning docs only (excludes audit/governance files): {qSum.Complete} Complete · {qSum.Partial} Partial · {qSum['Needs Review']} Review · {qSum['Needs Hands-On Validation']} Sandbox Val.
         </p>
       </div>
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
         <div className="rounded-xl glass-panel p-5">
-          <p className="text-xs text-slate-500 dark:text-slate-400">Completed docs</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">Learning docs</p>
           <p className="mt-2 font-mono text-2xl font-medium text-slate-900 dark:text-white tabular-nums">
-            {completedValid} / {manifest.totalDocs}
+            {completedValid} / {learningDocs.length}
           </p>
         </div>
         <div className="rounded-xl glass-panel p-5">

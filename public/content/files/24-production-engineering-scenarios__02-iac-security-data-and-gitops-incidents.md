@@ -110,3 +110,28 @@
 - **Mitigation:** If rebalance loop → lower `max.poll.records` (smaller batch per poll) or raise `max.poll.interval.ms`, restore steady downstream DB speed. If consumers < partitions → scale replicas **up to exact partition count**.
 - **Recovery:** Clear backlog cleanly (confirm **idempotency** on consumer writes so replayed messages don't double-bill!), rebalance hot key design, add Dead Letter Topic (DLT) for poison-pill messages that block a partition forever.
 - **Prevention:** Alert on **time-to-drain** (`lag / consume_rate`) rather than static message count alone; keep `partitions >= peak_consumers`; configure **CooperativeStickyAssignor** for minimal stop-the-world rebalances; add automated lag-based autoscaling (KEDA Kafka scaler).
+
+---
+
+## Rapid Incident Command Cheat Card & Troubleshooting Traps
+```bash
+# Scenario 7 (Terraform replace protection): inspect JSON plan before apply
+terraform plan -out=tfplan.binary && terraform show -json tfplan.binary > tfplan.json
+
+# Scenario 11 (Argo CD OutOfSync): diff desired Git vs live cluster
+argocd app diff <APP_NAME>
+
+# Scenario 12 (Kafka consumer lag): inspect lag per partition
+kafka-consumer-groups.sh --bootstrap-server <BROKER>:9093 --describe --group <GROUP>
+```
+**Top Pitfall:** Never skip root-cause analysis by running `terraform apply`, resetting Kafka offsets to `latest` (permanent data loss), or disabling Argo CD auto-sync cluster-wide without documenting a scoped change ticket.
+
+## Practical Self-Check Exercises
+1. **Tabletop Drill:** Pick Scenarios 7, 10, and 12 and write a 1-page blameless postmortem identifying *contributing factors* (not human blame) and 3 preventive action items.
+2. **Lab Pairing:** Reproduce Scenario 10 locally inside [`Lab 07`](../labs/07-docker-postgres-redis-troubleshooting-lab.md) and Scenario 7's policy block inside [`Lab 06`](../labs/06-local-terraform-opa-policy-lab.md).
+
+## Official References
+- Terraform `moved` Blocks & Refactoring: https://developer.hashicorp.com/terraform/language/moved
+- Argo CD Diffing & `ignoreDifferences`: https://argo-cd.readthedocs.io/en/stable/user-guide/diffing/
+- PostgreSQL `pg_stat_activity` Reference: https://www.postgresql.org/docs/current/monitoring-stats.html
+- Apache Kafka Consumer Group Operations: https://kafka.apache.org/documentation/#consumerconfigs

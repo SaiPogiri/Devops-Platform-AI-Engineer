@@ -183,3 +183,10 @@ Drop high-cardinality labels via `metric_relabel_configs` / normalize route temp
 - Redis Memory & Eviction Policies: https://redis.io/docs/latest/develop/use/eviction/
 - Apache Kafka Operations (KRaft): https://kafka.apache.org/documentation/
 - OpenTelemetry Collector Scaling & Troubleshooting: https://opentelemetry.io/docs/collector/troubleshooting/
+
+---
+
+## Practical Self-Check Exercises
+1. **Exercise 1 (DB & Redis Lab):** Run [`Lab 07 — Local Docker PostgreSQL & Redis Troubleshooting Lab`](../labs/07-docker-postgres-redis-troubleshooting-lab.md) to reproduce `too many clients already` and Redis `evicted_keys > 0`.
+2. **Exercise 2 (Kafka Lag):** Calculate the maximum effective consumer replicas for an 8-partition topic, and explain why scaling to 16 pods wastes 8 replicas.
+3. **Exercise 3 (IAM/JWT):** Decode a non-production sample JWT payload locally and verify `iss`, `aud`, `exp`, and `roles`/`scp` claims.

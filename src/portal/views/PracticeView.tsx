@@ -8,6 +8,9 @@ import {
   type SeniorityBand,
 } from '../../data/interviewQuestions';
 import { QuizPanel } from '../components/QuizPanel';
+import { MockInterviewPanel } from '../components/MockInterviewPanel';
+import { SpotTheBugPanel } from '../components/SpotTheBugPanel';
+import { ResumePrepWorksheet } from '../components/ResumePrepWorksheet';
 import type { PortalRoute, QuestionEvaluation, UserProgress } from '../types';
 
 interface PracticeViewProps {
@@ -35,7 +38,7 @@ export function PracticeView({
   onQuizAnswer,
   onNavigate,
 }: PracticeViewProps) {
-  const [practiceTab, setPracticeTab] = useState<'simulator' | 'quizzes'>('simulator');
+  const [practiceTab, setPracticeTab] = useState<'simulator' | 'mock' | 'bugs' | 'quizzes' | 'worksheet'>('simulator');
   const [topicFilter, setTopicFilter] = useState<'All' | QuestionTopic>('All');
   const [levelFilter, setLevelFilter] = useState<'All' | SeniorityBand>('All');
   const [modePreset, setModePreset] = useState<'all' | 'scenario' | 'architecture' | 'troubleshooting' | 'global'>('all');
@@ -137,29 +140,29 @@ export function PracticeView({
           </p>
         </div>
 
-        <div className="inline-flex rounded-lg bg-slate-200/70 dark:bg-slate-800/80 p-1">
-          <button
-            type="button"
-            onClick={() => setPracticeTab('simulator')}
-            className={`min-h-[36px] rounded-md px-3 py-1.5 text-xs font-medium ${
-              practiceTab === 'simulator'
-                ? 'bg-white dark:bg-slate-950 text-slate-900 dark:text-white shadow-xs'
-                : 'text-slate-600 dark:text-slate-400'
-            }`}
-          >
-            Scenario Simulator
-          </button>
-          <button
-            type="button"
-            onClick={() => setPracticeTab('quizzes')}
-            className={`min-h-[36px] rounded-md px-3 py-1.5 text-xs font-medium ${
-              practiceTab === 'quizzes'
-                ? 'bg-white dark:bg-slate-950 text-slate-900 dark:text-white shadow-xs'
-                : 'text-slate-600 dark:text-slate-400'
-            }`}
-          >
-            Knowledge Checks
-          </button>
+        <div className="flex flex-wrap rounded-lg bg-slate-200/70 dark:bg-slate-800/80 p-1 gap-0.5">
+          {(
+            [
+              ['simulator', 'Scenarios'],
+              ['mock', 'Mock Round'],
+              ['bugs', 'Spot the Bug'],
+              ['quizzes', 'Quizzes'],
+              ['worksheet', 'My Fact Sheet'],
+            ] as const
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => setPracticeTab(id)}
+              className={`min-h-[34px] rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap ${
+                practiceTab === id
+                  ? 'bg-white dark:bg-slate-950 text-slate-900 dark:text-white shadow-xs'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
         </div>
       </div>
 
@@ -169,6 +172,12 @@ export function PracticeView({
           onAnswer={onQuizAnswer}
           onNavigate={onNavigate}
         />
+      ) : practiceTab === 'mock' ? (
+        <MockInterviewPanel />
+      ) : practiceTab === 'bugs' ? (
+        <SpotTheBugPanel />
+      ) : practiceTab === 'worksheet' ? (
+        <ResumePrepWorksheet />
       ) : (
         <>
       <div className="flex flex-wrap items-center gap-2">

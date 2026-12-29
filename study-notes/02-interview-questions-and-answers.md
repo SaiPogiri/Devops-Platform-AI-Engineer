@@ -1,6 +1,6 @@
 # Interview Questions & Structured Answers
 
-> Auto-generated from `src/data/interviewQuestions.ts` (**16 scenarios**). **Note:** Current scenarios cover `4–5 yrs` through `Architect`; L0–L2 beginner scenario Q&A are tracked in `AUDIT-REPORT.md`.
+> Auto-generated from `src/data/interviewQuestions.ts` (**32 scenarios** spanning: 4–5 yrs, Senior, Lead, Architect, Beginner (L0–L2)).
 
 ---
 
@@ -396,5 +396,435 @@ kubectl get certificate,certificaterequest,order,challenge -A
 - Checking only Kubernetes Secrets when TLS actually terminates on Azure Application Gateway or CDN.
 
 **What the Interviewer Tests:** End-to-end traffic path awareness and proactive blackbox monitoring discipline.
+
+---
+
+## MIG-02 — Migrations & Messaging (Senior · Difficulty 4/6)
+
+**Question:** Walk through how you plan a zero-downtime migration from Keycloak v14 (WildFly) to Red Hat Build of Keycloak (RHBK 26, Quarkus) without kicking active users out or breaking downstream APIs.
+
+**Short Answer (15–30s):** Stand up RHBK 26 in parallel against a cloned DB/rehearsed realm import, preserve the exact OIDC `issuer` (`iss`) URL and RSA signing keys (`JWKS`), audit custom WildFly SPIs/themes for Jakarta EE breaks, verify decoded JWT claims byte-for-byte in UAT, lower DNS/Ingress TTL ahead of cutover, and keep v14 warm for instant rollback.
+
+**Detailed Answer:** The biggest traps jumping from WildFly Keycloak v14 to Quarkus-based RHBK 26 are schema leaps, hostname v2 proxy headers (`KC_PROXY_HEADERS=xforwarded`), custom Java authenticators breaking on `javax.*` to `jakarta.*`, and subtle changes in `iss` or claim structure that trigger `401 Unauthorized` spikes at APIM/microservices. Always rehearse the full migration in UAT with synthetic login/refresh/JWKS tests, import active signing keys (or use dual-issuer grace windows), monitor `401/5xx` during the bake window, and define explicit abort criteria before decommissioning v14.
+
+**Project Connection:** Directly maps to your Wipro Keycloak v14 → RHBK 26 identity modernization — verify exact cutover method and dual-run duration from your project notes (`[VERIFY WITH USER]`).
+
+**Commands / Config:**
+```bash
+curl -sf https://sso-next.example.com/realms/<REALM>/.well-known/openid-configuration | jq '{issuer, jwks_uri}'
+curl -sf https://sso-next.example.com/realms/<REALM>/protocol/openid-connect/certs | jq '.keys[].kid'
+```
+
+**Follow-up Questions:**
+- What breaks immediately if the public `iss` URL changes trailing slash or hostname?
+- How do Quarkus startup optimizations (`kc.sh build`) differ from WildFly runtime configuration?
+
+**Common Mistakes:**
+- Cutting over directly in production without rehearsing schema/realm import in UAT.
+- Forgetting to preserve RSA signing keys or plan session drain, causing mass token rejections.
+
+**What the Interviewer Tests:** OIDC/JWT internals, stateful migration safety, and zero-downtime cutover discipline.
+
+---
+
+## MIG-03 — Migrations & Messaging (Senior · Difficulty 4/6)
+
+**Question:** How do you migrate Apache Kafka from ZooKeeper to KRaft safely with zero message loss, and what single metric MUST stay at zero between broker restarts?
+
+**Short Answer (15–30s):** Deploy an odd-sized dedicated KRaft controller quorum (3 or 5 nodes) in migration mode, replicate metadata from ZooKeeper, roll brokers one by one while waiting for `UnderReplicatedPartitions == 0` between every restart, verify leader election/consumer lag, and finalize KRaft mode before retiring ZooKeeper.
+
+**Detailed Answer:** First upgrade brokers to a compatible release and lock `inter.broker.protocol.version`. Enable `zookeeper.metadata.migration.enable=true` on the dedicated controller quorum so metadata syncs cleanly into `__cluster_metadata`. Never rush rolling restarts: after each broker comes back, confirm `UnderReplicatedPartitions == 0` and zero offline partitions via `kafka-topics.sh` and `kafka-metadata-quorum.sh`. Keep an eye on consumer group lag and ensure odd controller counts for Raft quorum fault tolerance.
+
+**Project Connection:** Directly reinforces your Wipro Kafka ZooKeeper → KRaft zero-downtime migration story.
+
+**Commands / Config:**
+```bash
+kafka-topics.sh --bootstrap-server <BROKER>:9092 --describe --under-replicated-partitions
+kafka-metadata-quorum.sh --bootstrap-server <BROKER>:9092 describe --status
+```
+
+**Follow-up Questions:**
+- Why must a Raft/KRaft controller quorum use 3 or 5 nodes instead of 2 or 4?
+- If consumer lag spikes on a 6-partition topic, why does scaling consumers to 12 not help?
+
+**Common Mistakes:**
+- Rolling the next broker while partitions remain under-replicated.
+- Deleting ZooKeeper immediately after final restart without a bake window.
+
+**What the Interviewer Tests:** Distributed consensus awareness, replication safety gates, and operational rigor.
+
+---
+
+## MIG-04 — Migrations & Messaging (4–5 yrs · Difficulty 3/6)
+
+**Question:** What breaks most often when migrating Java 8 / Tomcat 9 apps to Java 21 / Tomcat 10 in AKS containers, and how do you size JVM heap inside Kubernetes?
+
+**Short Answer (15–30s):** Tomcat 10 switched from `javax.*` to `jakarta.*` namespaces (causing `NoClassDefFoundError` on older JARs), Java 11+ removed JAXB/JAX-WS modules, and legacy VM `-Xmx` flags cause cgroup OOMKills. Upgrade dependencies cleanly and use `-XX:+UseContainerSupport -XX:MaxRAMPercentage=70.0` leaving ~30% headroom for metaspace and native memory.
+
+**Detailed Answer:** Run `mvn dependency:tree` and upgrade Spring/Hibernate/Servlet libs coherently (or assist with OpenRewrite / Eclipse Transformer). Inside Docker/AKS, Java 21 respects cgroup limits automatically — never hardcode `-Xmx2g` inside a `2Gi` pod! Leaving 25–35% of container memory for Metaspace, thread stacks, DirectByteBuffers, and GC overhead prevents exit code `137` OOMKills under traffic spikes.
+
+**Project Connection:** Directly supports your Wipro modernization of legacy Java 8 web apps to Java 21 / Tomcat 10 on AKS.
+
+**Commands / Config:**
+```bash
+JAVA_TOOL_OPTIONS="-XX:+UseContainerSupport -XX:MaxRAMPercentage=70.0 -XX:+ExitOnOutOfMemoryError"
+```
+
+**Follow-up Questions:**
+- Where does non-heap memory go in a JVM running inside a container?
+- Why might you combine `ExitOnOutOfMemoryError` with Kubernetes restart rather than letting a half-dead JVM linger?
+
+**Common Mistakes:**
+- Mixing `javax.servlet` transitive JARs inside Tomcat 10.
+- Setting `-Xmx` equal to Kubernetes `limits.memory`.
+
+**What the Interviewer Tests:** Practical application modernization and container-aware JVM memory tuning.
+
+---
+
+## MIG-05 — Migrations & Messaging (Senior · Difficulty 4/6)
+
+**Question:** How do you migrate on-prem Redis to Azure Cache for Redis with minimal risk and zero plaintext public exposure?
+
+**Short Answer (15–30s):** Provision Azure Cache for Redis behind a Private Endpoint with TLS 1.2+ (`6380`) and matching eviction policy, decide whether state is ephemeral cache vs persistent sessions, run dual-write/RDB sync if stateful, shift microservice reads progressively via ConfigMap/feature flags while tracking hit ratio and latency, and keep instant fallback ready.
+
+**Detailed Answer:** Verify restricted admin commands (`CONFIG`, `FLUSHALL`) and test Private DNS resolution (`privatelink.redis.cache.windows.net`) from inside AKS pods before cutover. Watch `evicted_keys`, `keyspace_hits`/`misses`, connection pool saturation, and DB CPU during progressive rollout in case cold cache triggers a thundering herd against backend databases. Prefer Entra ID authentication over long-lived access keys wherever the client SDK supports it.
+
+**Project Connection:** Directly reflects your Wipro migration from on-prem Redis to Azure Cache for Redis.
+
+**Commands / Config:**
+```bash
+redis-cli -h <CACHE>.redis.cache.windows.net -p 6380 --tls --latency-history -i 5
+redis-cli -h <CACHE>.redis.cache.windows.net -p 6380 --tls INFO stats | grep -E 'hits|misses|evicted'
+```
+
+**Follow-up Questions:**
+- What happens to backend SQL/API databases if you cut over to a completely empty cold cache during peak load?
+- When is `allkeys-lru` dangerous compared to `volatile-lru` or `noeviction`?
+
+**Common Mistakes:**
+- Leaving port `6379` plaintext configuration when Azure enforces TLS on `6380`.
+- Enabling cross-user semantic caching on HIPAA ePHI responses.
+
+**What the Interviewer Tests:** Stateful cloud migration judgment, networking/TLS readiness, and cache failure modes.
+
+---
+
+## CICD-02 — CI/CD & GitOps (Senior · Difficulty 4/6)
+
+**Question:** You manage Jenkins pipelines across 100+ Maven, npm, MSBuild, and Python microservices. How do you eliminate Jenkinsfile duplication and enforce SonarQube, Fortify, and Black Duck without stalling weekly releases?
+
+**Short Answer (15–30s):** Centralize pipeline logic in a pinned, versioned Jenkins Shared Library (`@Library("platform-ci@v2.x") _`), run SAST/SCA gates in parallel, apply SonarQube "Clean as You Code" on new code, fail Black Duck/Fortify on CRITICAL exploitable issues with fixes available, and govern false positives via time-boxed AppSec waivers — never silent bypasses.
+
+**Detailed Answer:** Each microservice keeps only a concise declarative `Jenkinsfile` specifying `stack`, image name, and scan project keys. Pin library tags so a single broken commit cannot break 100 repos at once. Use `waitForQualityGate` with explicit timeouts and webhook checks. When planning a future move to GitHub Actions or Azure DevOps, extract shell build/scan commands out of Groovy into portable scripts/containers first so migrations happen pilot-by-pilot with shadow builds.
+
+**Project Connection:** Directly showcases your Wipro CI/CD leadership automating Maven, npm, MSBuild, and Python pipelines with SonarQube, Fortify, and Black Duck.
+
+**Follow-up Questions:**
+- How do you debug `waitForQualityGate` hanging until timeout when SonarQube UI already shows "Passed"?
+- How do you prevent build caches from slowing down ephemeral AKS Jenkins agents?
+
+**Common Mistakes:**
+- Referencing `@main` on a Shared Library used by 100+ production services.
+- Blocking Friday releases on 5-year-old legacy code-smell debt instead of new code.
+
+**What the Interviewer Tests:** Platform scalability, developer velocity vs security balance, and Jenkins internals.
+
+---
+
+## CICD-03 — CI/CD & GitOps (4–5 yrs · Difficulty 3/6)
+
+**Question:** Why does running `argocd app rollback` with auto-sync and self-heal enabled suddenly revert back to the broken release? What is the right production rollback workflow?
+
+**Short Answer (15–30s):** Because Git remains the single source of truth — Argo CD `selfHeal: true` immediately detects drift between the rolled-back live state and `HEAD` in Git, then re-syncs the broken commit! The right permanent rollback is `git revert <bad-commit>` in the GitOps config repo (or temporarily pausing auto-sync only during an active P1, followed by Git revert).
+
+**Detailed Answer:** In pull-based GitOps, rollbacks must be auditable commits so the cluster, PR history, and compliance trail always agree. Also watch out for HPA-managed `spec.replicas` and mutating webhooks (e.g., Kyverno `mutate`) creating perpetual `OutOfSync` loops unless handled cleanly via omitted replicas or targeted `ignoreDifferences`.
+
+**Project Connection:** Directly reinforces your Wipro Argo CD GitOps ownership supporting weekly releases across 100+ microservices.
+
+**Commands / Config:**
+```bash
+git revert --no-edit <BAD_COMMIT_SHA>
+git push origin main
+argocd app wait <APP_NAME> --health --sync --timeout 180
+```
+
+**Follow-up Questions:**
+- How do `AppProject` RBAC restrictions limit blast radius in a multi-team Argo CD cluster?
+- What is the difference between `prune: true` and `selfHeal: true`?
+
+**Common Mistakes:**
+- Turning off auto-sync permanently after an emergency hotfix and leaving Git stale for weeks.
+- Keeping plaintext Kubernetes secrets inside the GitOps repository.
+
+**What the Interviewer Tests:** True GitOps operational maturity rather than treating Argo CD like a fancy `kubectl apply` button.
+
+---
+
+## TF-02 — Terraform & IaC (Senior · Difficulty 4/6)
+
+**Question:** Someone ran a manual change in the Azure portal, and now `terraform plan` wants to destroy and recreate a production AKS node pool or database. Walk through your exact safe recovery steps.
+
+**Short Answer (15–30s):** Stop and NEVER run `apply` blindly. Compare the `plan` diff line by line to see whether the drift is intentional or accidental. If intentional, adopt the live change cleanly in HCL (or `terraform import` / `moved` block) until `plan` shows zero diff; if accidental, review backup/downtime impact before reconciling — and lock down manual portal write access via RBAC/Azure Policy.
+
+**Detailed Answer:** Check Terraform remote state locking (Azure Storage blob lease) and history versioning first. For immutable attributes forcing replacement (`-/+`), investigate `lifecycle { ignore_changes = [...] }` only for genuinely runtime-managed fields (e.g., AKS autoscaled `node_count` or portal-added CostCenter tags managed by Azure Policy!). Enforce `plan` on PR + `apply` only from protected CI/CD with OIDC credentials so engineers stop clicking in Prod.
+
+**Project Connection:** Critical companion to your Terraform multi-environment AKS architecture at Wipro.
+
+**Commands / Config:**
+```bash
+terraform plan -out=tfplan.binary
+terraform show -no-color tfplan.binary | grep -E "will be destroyed|must be replaced"
+```
+
+**Follow-up Questions:**
+- How do you recover safely if a crashed CI runner leaves a stale Terraform state lock?
+- When should you split one giant state file into separate per-layer states (network vs AKS vs apps)?
+
+**Common Mistakes:**
+- Running `terraform apply -auto-approve` in CI without inspecting replacement (`-/+`) lines.
+- Running `terraform force-unlock` without verifying no other pipeline is actively applying.
+
+**What the Interviewer Tests:** Production state safety, blast-radius thinking, and IaC drift governance.
+
+---
+
+## SEC-02 — DevSecOps & IAM (Senior · Difficulty 4/6)
+
+**Question:** Microsoft Defender for Containers raises a High-severity "Binary Drift / Suspicious curl | sh" alert inside a running production AKS pod. What are your exact first 5 actions?
+
+**Short Answer (15–30s):** Do NOT delete the pod first (that destroys forensic evidence). Quarantine it via a deny-all `NetworkPolicy` or pull its label off the Service selector, preserve logs/image digest/API audit exec history, rotate any secrets/tokens accessible to that pod, then patch the vulnerability and redeploy cleanly with `readOnlyRootFilesystem: true` and signed images.
+
+**Detailed Answer:** Differentiate Shift-Left (Trivy/SonarQube/Fortify), Admission (Kyverno/Gatekeeper), and Runtime (Defender sensor). Pull `CloudProcessEvents` and `CloudAuditEvents` in Log Analytics KQL to see whether an attacker exploited an app RCE or someone ran an unauthorized `kubectl exec`. Check if the pod ServiceAccount held overly broad RBAC or Key Vault access and revoke/rotate immediately.
+
+**Project Connection:** Ties directly to HIPAA runtime security and Defender for Containers triage on AKS.
+
+**Commands / Config:**
+```bash
+kubectl label pod <POD> -n <NS> quarantined=true
+# Apply deny-all NetworkPolicy matching quarantined=true BEFORE deleting!
+```
+
+**Follow-up Questions:**
+- Why does Trivy scanning in CI NOT eliminate the need for runtime threat detection?
+- Which two Kubernetes `securityContext` fields block attackers from writing dropped binaries to rootfs?
+
+**Common Mistakes:**
+- Deleting the compromised pod immediately before capturing logs, digest, and exec audit trail.
+- Leaving `kubectl exec` open to all developers in production instead of JIT/PIM.
+
+**What the Interviewer Tests:** Real incident-containment instincts and defense-in-depth container security.
+
+---
+
+## K8S-2026-01 — AKS & Kubernetes (Senior · Difficulty 4/6)
+
+**Question:** With community `ingress-nginx` retiring, explain how Kubernetes Gateway API differs from legacy `Ingress` and how you implement a 90/10 canary rollout safely.
+
+**Short Answer (15–30s):** Gateway API separates concerns into `GatewayClass` (infra), `Gateway` (platform TLS/listeners), and `HTTPRoute` (app routing/weights). Unlike annotation-heavy `Ingress`, canary splitting is native typed YAML via `backendRefs[].weight` (e.g., `90` stable, `10` canary), with explicit cross-namespace safety via `ReferenceGrant`.
+
+**Detailed Answer:** In multi-team clusters with 100+ microservices, legacy Ingress let any team break TLS or inject fragile NGINX snippets. With Gateway API, platform teams own `Gateway` certificates/ports and allow-list namespaces via `allowedRoutes`. Developers only manage `HTTPRoute` rules (paths, headers, timeouts, canary weights). When troubleshooting, check `Accepted` and `ResolvedRefs` conditions on `HTTPRoute` — `RefNotPermitted` signals a missing `ReferenceGrant`.
+
+**Project Connection:** High-value 2026 modernization pitch for AKS Ingress upgrades across 100+ microservices.
+
+**Commands / Config:**
+```bash
+kubectl get gatewayclass,gateway,httproute -A
+kubectl describe httproute claims-api-route -n prod-claims
+```
+
+**Follow-up Questions:**
+- What exact resource allows an `HTTPRoute` in `team-a` to target a `Service` in `shared-auth`?
+- How do you pair Gateway API canary weights with automated Prometheus error-rate rollback?
+
+**Common Mistakes:**
+- Pasting legacy `nginx.ingress.kubernetes.io/*` annotations onto `HTTPRoute` expecting them to work.
+- Forgetting `allowedRoutes.namespaces` selectors on the shared `Gateway` listener.
+
+**What the Interviewer Tests:** Awareness of current 2026 Kubernetes standards and multi-team RBAC design.
+
+---
+
+## K8S-2026-02 — AKS & Kubernetes (Senior · Difficulty 4/6)
+
+**Question:** Why are large AKS/EKS/GKE clusters adopting Cilium powered by eBPF instead of legacy `iptables` kube-proxy, and how do you debug dropped packets with Hubble?
+
+**Short Answer (15–30s):** Legacy `iptables` evaluates linear rule chains (`O(n)`), slowing packet forwarding and rule sync CPU at thousands of Services. Cilium uses kernel-verified eBPF hash maps (`O(1)` lookup), adds L7/FQDN-aware network policies, and provides live packet/DNS drop telemetry via Hubble (`hubble observe --verdict DROPPED`).
+
+**Detailed Answer:** On AKS, **Azure CNI Overlay Powered by Cilium** combines non-exhausting pod CIDRs with eBPF forwarding and identity-based enforcement. When diagnosing timeouts, `hubble observe --namespace <ns> --verdict DROPPED` shows the exact source pod, destination, port, and policy reason without capturing huge raw `tcpdump` files on worker nodes. Watch out for L7 FQDN policies accidentally blocking DNS unless UDP/TCP `53` inspection rules are explicitly allowed.
+
+**Project Connection:** Core 2026 Staff/Platform differentiator extending your AKS networking experience.
+
+**Commands / Config:**
+```bash
+kubectl exec -n kube-system ds/cilium -- cilium-dbg status --brief
+hubble observe --namespace prod-claims --verdict DROPPED --last 50
+```
+
+**Follow-up Questions:**
+- How does eBPF verify program safety so buggy code cannot panic the Linux kernel?
+- What operational trade-offs exist before upgrading a cluster dataplane to Cilium?
+
+**Common Mistakes:**
+- Assuming Cilium replaces Kubernetes `NetworkPolicy` completely without auditing existing policies.
+- Enabling FQDN egress policies without allowing CoreDNS UDP/TCP port 53.
+
+**What the Interviewer Tests:** Modern Linux kernel networking depth and scalable observability tooling.
+
+---
+
+## K8S-2026-03 — AKS & Kubernetes (Senior · Difficulty 4/6)
+
+**Question:** When does standard Kubernetes HPA fail for Kafka or GPU inference workers, and how do you design KEDA autoscaling safely alongside Argo CD?
+
+**Short Answer (15–30s):** Standard HPA only scales on CPU/memory and cannot scale from `0` to `1`. KEDA connects external triggers (Kafka consumer lag, Service Bus depth, Prometheus queues) to Kubernetes, handles `0 ↔ 1`, generates an HPA for `1 ↔ N`, caps `maxReplicaCount` to Kafka partitions, and pairs with Argo CD via omitted `spec.replicas` or `ignoreDifferences`.
+
+**Detailed Answer:** Always configure `cooldownPeriod` and HPA `scaleDown.stabilizationWindowSeconds` to prevent replica thrashing during bursty queues. Use `TriggerAuthentication` with Entra Workload Identity (`azure-workload`) so zero broker passwords sit inside `ScaledObject` specs. Never attach both a manual HPA and a KEDA `ScaledObject` to the same Deployment — they fight constantly!
+
+**Project Connection:** Bridges your Kafka, GPU AKS, FastAPI, and Argo CD stack into modern event-driven scaling.
+
+**Commands / Config:**
+```bash
+kubectl get scaledobject,hpa -n prod-events
+kubectl logs -n keda deploy/keda-operator --tail=100
+```
+
+**Follow-up Questions:**
+- Why does KEDA scaling Kafka consumers past the topic partition count waste money?
+- How does KEDA combine with `min_count = 0` GPU node pools for FinOps?
+
+**Common Mistakes:**
+- Keeping a manual CPU HPA attached alongside KEDA targeting the same Deployment.
+- Letting Argo CD `selfHeal: true` reset KEDA-scaled replicas back to Git defaults.
+
+**What the Interviewer Tests:** Event-driven autoscaling mechanics, FinOps awareness, and GitOps coexistence.
+
+---
+
+## AI-02 — AI Platform & APIM (Architect · Difficulty 5/6)
+
+**Question:** You need to self-host an open-weight 8B–13B LLM on an AKS GPU node pool. Why choose vLLM over naive PyTorch serving, how do you estimate VRAM roughly, and how do you cut cold-start time?
+
+**Short Answer (15–30s):** vLLM uses **PagedAttention** (eliminating fragmented KV cache waste) and **continuous batching** (higher GPU throughput and lower TTFT). Estimate FP16/BF16 weights at **~2 GB per billion parameters** plus 30–50% headroom for KV cache — so 8B needs ~24–40 GB GPU, while 13B FP16 needs >24 GB (or 4-bit AWQ quantization). Cut cold starts by pre-staging model weights on cached ReadOnlyMany volumes and keeping pinned digests warm.
+
+**Detailed Answer:** Naive Transformers serving pads batches statically and leaves GPUs starving at 10–20% utilization while latency balloons. Always tune `--max-model-len` and `--gpu-memory-utilization` carefully to prevent startup `CUDA out of memory`. Pair tainted GPU node pools with `nvidia-smi` monitoring, per-team TPM limits in APIM/AI Gateway, and CI/CD golden eval regressions before upgrading weights.
+
+**Project Connection:** Extends your Wipro AKS GPU node-pool model testing and FastAPI AI platform work to 2026 Architect loops.
+
+**Commands / Config:**
+```bash
+kubectl exec -n ai-platform <VLLM_POD> -- nvidia-smi \
+  --query-gpu=name,utilization.gpu,memory.used,memory.total --format=csv
+```
+
+**Follow-up Questions:**
+- When is Azure AI Foundry pay-per-token cheaper and safer than self-hosted vLLM?
+- What trade-off does 4-bit quantization (AWQ/GPTQ) make against BF16?
+
+**Common Mistakes:**
+- Ordering a `24 GB` GPU for a `13B` FP16 model forgetting KV cache memory.
+- Pulling 16 GB weights from object storage on every single autoscaled pod cold start.
+
+**What the Interviewer Tests:** Real GPU infrastructure economics, memory math, and inference serving literacy.
+
+---
+
+## AI-03 — AI Platform & APIM (Architect · Difficulty 5/6)
+
+**Question:** An internal AI agent uses MCP (Model Context Protocol) tools to read tickets and trigger webhooks. Threat-model the top risks and design concrete DevSecOps guardrails.
+
+**Short Answer (15–30s):** Top risks are **indirect prompt injection** (malicious instructions inside retrieved tickets/PDFs), **confused-deputy ACL bypass**, **excessive agency** (over-broad admin tools), and **SSRF/exfiltration**. Defend by enforcing On-Behalf-Of user JWT scopes, read-only allow-listed tools, strict egress `NetworkPolicy`, human-in-the-loop approval for mutations, `max_steps` caps, and PHI-safe audit logging.
+
+**Detailed Answer:** Never give an LLM agent raw SQL execution or cluster-admin credentials. Separate read tools from mutating tools and verify parameters server-side inside the MCP server — treating *every* model argument and retrieved document as untrusted input. Pair with an AI Gateway (APIM / LiteLLM / Envoy AI Gateway) enforcing JWT validation, TPM caps, content safety filters, and golden eval regression checks in CI.
+
+**Project Connection:** Directly differentiates your Wipro agentic FastAPI + APIM + Keycloak architecture in 2026 security-focused AI loops.
+
+**Follow-up Questions:**
+- Why is passing a broad service account inside an MCP server a Confused Deputy flaw?
+- Which 3 metrics besides accuracy should gate an LLMOps prompt/model PR?
+
+**Common Mistakes:**
+- Relying on "ignore bad instructions" inside the system prompt as a security boundary.
+- Logging full raw prompts and member data into Log Analytics for debugging.
+
+**What the Interviewer Tests:** Zero-trust threat modeling applied to emerging agentic/MCP architectures.
+
+---
+
+## PLAT-01 — Terraform & IaC (Lead · Difficulty 5/6)
+
+**Question:** A VP asks whether your company should replace Terraform with Crossplane and deploy Backstage across the engineering org. Give a balanced Staff-level recommendation.
+
+**Short Answer (15–30s):** Keep **Terraform** for foundational infrastructure (VNets, landing zones, AKS, IAM roots) and use **Crossplane** only where continuous K8s-native self-service claims genuinely remove ticket bottlenecks — **never manage the same resource with both**. Adopt **Backstage** only when service sprawl (>50–100 repos) justifies dedicated platform maintenance; otherwise start with clean golden-path template repos.
+
+**Detailed Answer:** Terraform excels at explicit PR-based `plan → apply` blast-radius review for core cloud boundaries. Crossplane excels at Kubernetes-native reconciliation for app-adjacent DBs/queues using approved Compositions enforcing HIPAA tags and private networking. For FinOps, pair OpenCost showback with right-sized pod `requests` from Prometheus rather than chasing resume-driven tool sprawl.
+
+**Project Connection:** Demonstrates Staff/Architect maturity evaluating hype vs operational maintainability.
+
+**Follow-up Questions:**
+- What happens if Terraform and Crossplane both manage the same Azure storage account?
+- How do you prevent Backstage service catalogs from going stale in 60 days?
+
+**Common Mistakes:**
+- Pushing every trendy CNCF tool regardless of team size and maintenance budget.
+- Ignoring cost/unit-economics (`cost per 1k requests`) when designing self-service platforms.
+
+**What the Interviewer Tests:** Architectural judgment, simplicity bias, and organizational trade-offs.
+
+---
+
+## MC-01 — Azure & DR (Senior · Difficulty 4/6)
+
+**Question:** Translate an AKS cluster using Azure CNI Overlay, Entra Workload Identity, and Key Vault CSI into **AWS EKS** and **Google Cloud GKE** — and name one major pitfall on each cloud.
+
+**Short Answer (15–30s):** On **EKS**: Amazon VPC CNI (use **Prefix Delegation** to avoid rapid subnet IP exhaustion!), **EKS Pod Identity** (or legacy IRSA), and Secrets Manager/External Secrets. On **GKE**: VPC-native Alias IPs (global VPC, regional subnets), **GKE Workload Identity Federation**, and Secret Manager. Pitfalls: EKS `/24` IP exhaustion + `aws-auth` lockouts; GKE Autopilot billing directly on bloated pod `requests`.
+
+**Detailed Answer:** Global interviews often test multi-cloud reasoning even for Azure specialists. Emphasize what transfers cleanly (Kubernetes API, Helm/Kustomize, Argo CD, OpenTelemetry, Terraform workflow, OPA/Kyverno) versus what stays cloud-native (networking CNI, IAM federation, Private Link vs PrivateLink vs Private Service Connect, provider HCL resources).
+
+**Project Connection:** Closes the #1 gap for global remote Senior DevOps / Platform loops outside pure Microsoft shops.
+
+**Commands / Config:**
+```bash
+kubectl describe ds aws-node -n kube-system | grep ENABLE_PREFIX_DELEGATION
+gcloud container clusters describe prod-gke --region us-central1 --format="value(autopilot.enabled)"
+```
+
+**Follow-up Questions:**
+- Why is EKS Pod Identity cleaner than legacy IRSA across 10 clusters?
+- How does GCP’s global VPC differ from Azure VNets and AWS VPCs?
+
+**Common Mistakes:**
+- Trying to build one giant `if var.cloud == "aws"` Terraform wrapper hiding provider differences.
+- Assuming EKS pods get detached overlay IPs automatically like Azure CNI Overlay.
+
+**What the Interviewer Tests:** Cross-cloud fluency and deep Kubernetes cloud-provider mechanics.
+
+---
+
+## FINOPS-01 — Azure & DR (Senior · Difficulty 4/6)
+
+**Question:** Your AKS monthly cloud bill jumped 45% even though average cluster CPU utilization sits around 20%. How do you diagnose and cut spend safely without risking Production SLOs?
+
+**Short Answer (15–30s):** Check **requested vs actual** CPU/RAM first — Cluster Autoscaler provisions nodes based on *requests*, not live usage! Deploy **OpenCost** for namespace showback, right-size requests from p95/p99 Prometheus metrics, scale non-prod & GPU pools to `0` off-hours, move stateless CI/batch jobs to Spot VMs, delete orphaned disks/IPs, and audit Log Analytics ingestion volume.
+
+**Detailed Answer:** In regulated healthcare clusters, reliability comes first — never trim Production headroom blindly or turn off audit logs required by HIPAA. Distinguish **infrastructure waste** (over-requested pods, idle dev GPUs, unattached disks) from **observability bloat** (debug-level `ContainerLogV2` spikes) and **AI spend** (uncapped prompts/retries without APIM TPM budgets). Report **unit cost** (e.g., cost per 10k requests) alongside SLO burn rate.
+
+**Project Connection:** Directly connects to your Azure Cost Management work and GPU AKS FinOps talking points.
+
+**Commands / Config:**
+```bash
+az disk list --query "[?diskState=='Unattached'].{Name:name,SizeGB:diskSizeGb}" -o table
+kubectl describe nodes | grep -A 6 "Allocated resources"
+```
+
+**Follow-up Questions:**
+- Why is switching single-replica Redis or Kafka brokers to Spot VMs unsafe?
+- Showback vs chargeback — which should you roll out first inside a large org?
+
+**Common Mistakes:**
+- Looking only at average CPU graphs instead of `Allocated resources` (requests).
+- Cutting production redundancy or disabling alerting purely to hit a dollar target.
+
+**What the Interviewer Tests:** Practical FinOps engineering balancing cost discipline with production reliability.
 
 ---

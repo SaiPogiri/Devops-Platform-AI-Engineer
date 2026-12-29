@@ -173,3 +173,10 @@ After upgrading `kube-prometheus-stack`, Argo CD fails with `metadata.annotation
 - Terraform State & Locking: https://developer.hashicorp.com/terraform/language/state
 - GitHub Actions OIDC with Azure: https://learn.microsoft.com/en-us/azure/developer/github/connect-from-azure-openid-connect
 - Argo CD Troubleshooting & Server-Side Apply: https://argo-cd.readthedocs.io/en/stable/user-guide/sync-options/
+
+---
+
+## Practical Self-Check Exercises
+1. **Exercise 1 (Terraform Drift & Rename):** Given a renamed `azurerm_storage_account` block that triggers `destroy + create`, write the exact `moved {}` block that preserves the live cloud resource.
+2. **Exercise 2 (Argo CD `OutOfSync`):** Name 3 causes of perpetual `OutOfSync` loops when `selfHeal: true` is enabled, and write the exact `ignoreDifferences` snippet for HPA-managed `spec.replicas`.
+3. **Exercise 3 (CI/CD Pipeline Failure):** Trace how to triage a GitHub Actions OIDC login failure (`AADSTS70021: No matching federated identity record found`) in under 2 minutes.

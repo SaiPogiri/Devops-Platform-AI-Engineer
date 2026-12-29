@@ -50,6 +50,24 @@ export interface QualitySummary {
   'Needs Hands-On Validation': number;
 }
 
+export type ContentClassification =
+  | 'Complete educational course'
+  | 'Substantive technical guide'
+  | 'Short reference note'
+  | 'Configuration example'
+  | 'Lab'
+  | 'Placeholder or incomplete content';
+
+export type PracticalLabStatus =
+  | 'No Lab Linked'
+  | 'Lab Written — Needs Sandbox Validation'
+  | 'Lab Partial — Needs Depth & Validation';
+
+export type TechnicalValidationStatus =
+  | 'Docs Only — Not Runtime-Tested'
+  | 'Needs Hands-On Validation'
+  | 'Needs Owner Review ([VERIFY WITH USER])';
+
 export interface ConfigFileEntry {
   path: string;
   moduleId: string;
@@ -57,7 +75,9 @@ export interface ConfigFileEntry {
   language: string;
   lineCount: number;
   sizeBytes: number;
+  contentClass?: ContentClassification;
   qualityStatus: 'Needs Hands-On Validation';
+  technicalValidationStatus?: TechnicalValidationStatus;
 }
 
 export interface DocEntry {
@@ -82,20 +102,38 @@ export interface DocEntry {
   hasCostWarning: boolean;
   isLocalFree: boolean;
   summary: string;
+  lessonId?: string;
+  courseId?: string;
+  learningLevel?: LearningLevel;
+  prerequisites?: string[];
+  actualContentFiles?: string[];
+  contentClass?: ContentClassification;
+  lessonCompletionStatus?: QualityStatus;
+  practicalLabStatus?: PracticalLabStatus;
+  technicalValidationStatus?: TechnicalValidationStatus;
+  officialReferences?: string[];
 }
 
 export interface ModuleEntry {
   id: string;
+  courseId?: string;
   level?: LearningLevel;
+  learningLevel?: LearningLevel;
   name: string;
   category: string;
   difficulty: Difficulty;
   description: string;
+  prerequisites?: string[];
   docCount: number;
   configCount: number;
   estMinutes: number;
   status: 'available' | 'planned';
   qualityStatus: QualityStatus;
+  lessonCompletionStatus?: QualityStatus;
+  practicalLabStatus?: PracticalLabStatus;
+  technicalValidationStatus?: TechnicalValidationStatus;
+  actualContentFiles?: string[];
+  officialReferences?: string[];
   statusCounts: QualitySummary;
   docIds: string[];
 }
@@ -105,12 +143,16 @@ export interface ContentManifest {
   generatedAt: string;
   sourceOfTruth: string;
   totalDocs: number;
+  totalLearningDocs?: number;
+  totalGovernanceDocs?: number;
   totalConfigFiles: number;
   totalSimulatorQuestions: number;
   totalQuizQuestions: number;
   availableModules: number;
   totalModules: number;
   qualitySummary: QualitySummary;
+  learningQualitySummary?: QualitySummary;
+  contentClassSummary?: Record<ContentClassification, number>;
   moduleQualitySummary: QualitySummary;
   modules: ModuleEntry[];
   docs: DocEntry[];

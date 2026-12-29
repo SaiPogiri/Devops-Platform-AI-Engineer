@@ -103,3 +103,11 @@
 - **Symptoms:** Azure Cost Management anomaly alert / unexpected invoice trend.
 - **Investigation:** Slice by **Subscription → Resource Group → Service → Meter** (last 7d vs prior 30d). Top culprits: forgotten GPU node pool running 24/7, unattached Managed Disks/Snapshots, excessive Log Analytics ingestion (noisy DEBUG logs!), runaway autoscaler, or NAT Gateway/egress data transfer.
 - **Prevention:** Azure Budgets + anomaly alerts, Log Analytics daily caps & table tiering, idle GPU auto-shutdown/scale-to-zero, strict resource tagging (`env`, `owner`, `cost-center`).
+
+---
+
+## Official References
+- Kubernetes Debug Guide: https://kubernetes.io/docs/tasks/debug/
+- Azure AKS Troubleshooting: https://learn.microsoft.com/en-us/troubleshoot/azure/azure-kubernetes/
+- Terraform State Locking & Recovery: https://developer.hashicorp.com/terraform/language/state/locking
+- Argo CD Troubleshooting: https://argo-cd.readthedocs.io/en/stable/operator-manual/troubleshooting/

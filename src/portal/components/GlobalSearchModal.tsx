@@ -43,18 +43,47 @@ export function GlobalSearchModal({
   onNavigate,
 }: GlobalSearchModalProps) {
   const inputRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState('');
   const [kindFilter, setKindFilter] = useState<'all' | 'question' | DocType>('all');
   const [diffFilter, setDiffFilter] = useState<string>('all');
 
   useEffect(() => {
     if (!open) return;
-    window.setTimeout(() => inputRef.current?.focus(), 40);
+    const prevActive = document.activeElement as HTMLElement | null;
+    const focusTimer = window.setTimeout(() => inputRef.current?.focus(), 40);
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        onClose();
+        return;
+      }
+      if (e.key === 'Tab' && dialogRef.current) {
+        const focusable = Array.from(
+          dialogRef.current.querySelectorAll<HTMLElement>(
+            'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+          )
+        ).filter((el) => el.offsetParent !== null);
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        const active = document.activeElement as HTMLElement | null;
+        if (e.shiftKey) {
+          if (!active || active === first || !dialogRef.current.contains(active)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (!active || active === last || !dialogRef.current.contains(active)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      window.clearTimeout(focusTimer);
+      window.removeEventListener('keydown', onKey);
+      prevActive?.focus?.();
+    };
   }, [open, onClose]);
 
   const results = useMemo(() => {
@@ -95,7 +124,13 @@ export function GlobalSearchModal({
     if (kindFilter === 'all' || kindFilter === 'question') {
       for (const question of SIMULATOR_QUESTIONS) {
         const diffLabel =
-          question.level === '4–5 yrs' ? 'Intermediate' : question.level === 'Architect' ? 'Architect' : 'Senior';
+          question.level === 'Beginner (L0–L2)'
+            ? 'Beginner'
+            : question.level === '4–5 yrs'
+              ? 'Intermediate'
+              : question.level === 'Architect'
+                ? 'Architect'
+                : 'Senior';
         if (diffFilter !== 'all' && diffLabel !== diffFilter) continue;
         const haystack = `${question.question} ${question.topic} ${question.shortAnswer} ${question.detailedAnswer} ${question.commandsOrConfig ?? ''}`.toLowerCase();
         if (q && !haystack.includes(q)) continue;
@@ -128,6 +163,7 @@ export function GlobalSearchModal({
       onClick={onClose}
     >
       <div
+        ref={dialogRef}
         className="flex max-h-[82vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >

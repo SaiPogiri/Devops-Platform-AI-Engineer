@@ -217,3 +217,10 @@ After migrating an external FHIR partner call from a VM to 80 AKS replicas witho
 - Azure NAT Gateway & SNAT Troubleshooting: https://learn.microsoft.com/en-us/azure/load-balancer/troubleshoot-outbound-connection
 - OpenSSL Documentation: https://docs.openssl.org/
 - Microsoft Learn — Troubleshooting Windows Services & IIS: https://learn.microsoft.com/en-us/troubleshoot/windows-server/
+
+---
+
+## Practical Self-Check Exercises
+1. **Exercise 1 (Linux Inodes vs Disk):** On a Linux/WSL2 host, compare `df -h` and `df -i`, and explain how to locate the single directory holding millions of tiny files without running out of RAM.
+2. **Exercise 2 (DNS & TLS):** Run `dig +short example.com` and `openssl s_client -servername example.com -connect example.com:443 </dev/null 2>/dev/null | openssl x509 -noout -dates` and identify the exact expiry date.
+3. **Exercise 3 (Windows Event & Port Triage):** Write the PowerShell commands to check whether TCP port `6380` is reachable and list the top 5 memory-consuming services.

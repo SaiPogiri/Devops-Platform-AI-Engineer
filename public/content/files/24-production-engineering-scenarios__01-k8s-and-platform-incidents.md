@@ -110,3 +110,27 @@
 - **Mitigation:** Immediately disable accidental `DEBUG` log level via ConfigMap/env; scale down abandoned GPU/dev node pools; cap runaway HPA `maxReplicas`.
 - **Recovery:** Right-size requests using 14-day p95 metrics; apply Spot pools for fault-tolerant batch workloads; migrate noisy debug logs off expensive Analytics ingestion; clean orphaned disks after owner confirmation.
 - **Prevention:** Daily budget anomaly alerts (e.g., >15% DoD spike), mandatory `cost-center`/`team` labels enforced by Gatekeeper/Kyverno, OpenCost namespace chargeback dashboard, Log Analytics daily ingestion cap alerts, and `infracost` comments on Terraform PRs.
+
+---
+
+## Rapid Incident Command Cheat Card
+```bash
+# Scenario 1 (Memory leak): verify OOM & slope before bumping limits
+kubectl describe pod <POD> -n <NS> | grep -A 10 "Last State"
+
+# Scenario 3 (Pending w/ free CPU): check requests allocation vs live usage
+kubectl describe nodes | grep -A 6 "Allocated resources:"
+
+# Scenario 5 (TLS expiry): verify live public cert dates
+echo | openssl s_client -servername api.example.com -connect api.example.com:443 2>/dev/null | openssl x509 -noout -dates -issuer
+```
+
+## Practical Self-Check Exercises
+1. **Tabletop Drill:** Pick any 2 scenarios above and talk through **Investigation → Trade-off → Mitigation → Prevention** aloud in under 3 minutes each.
+2. **Lab Pairing:** Practice Scenarios 1, 3, and 4 directly inside [`Lab 04`](../labs/04-k8s-failure-injection-and-debug-lab.md) and [`Lab 05`](../labs/05-kyverno-and-opa-policy-lab.md).
+
+## Official References
+- Kubernetes Debug Applications: https://kubernetes.io/docs/tasks/debug/debug-application/
+- Kubernetes Pod Scheduling & Resource Requests: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+- Azure Cost Management & OpenCost: https://www.opencost.io/docs/
+- cert-manager Troubleshooting: https://cert-manager.io/docs/troubleshooting/

@@ -1,28 +1,31 @@
-# Current State Audit — DevOps, Cloud & Platform Engineering Learning University
+# Current State Audit — Cloud & DevOps University (Reconciled Baseline)
 
-Last audited: **2026-12-29**
+> **Historical Snapshot Notice:** The previous version of this file reflected an early pre-transformation count (`36 docs across 17/26 modules`). It has been reconciled below against the live repository and `curriculum-manifest.json` **v3.0.0**.
+> **Authoritative Details:** See **[`PHASE-1-ENGINEERING-AUDIT.md`](./PHASE-1-ENGINEERING-AUDIT.md)** and auto-generated **[`CONTENT-STATUS.md`](./CONTENT-STATUS.md)**.
 
-## 1. Repository & Hosting Stack
-- **Frontend Framework:** React 19 + TypeScript + Vite 7 + Tailwind CSS v4 (`@custom-variant dark (&:where(.dark, .dark *));`)
-- **Routing:** Client-side hash routing (`#/<route>/<param>`) — safe for GitHub Pages project URLs without 404 refresh errors.
-- **Content Engine:** Build-time indexer (`scripts/generate-content-index.mjs`) reads root governance docs + `interview-preparation/**/*.md` into `public/content/manifest.json`, `public/content/search-index.json`, and lazy-fetched `public/content/files/*.md`.
-- **Rendering:** `react-markdown`, `remark-gfm`, `highlight.js`, and lazy-loaded `mermaid` diagrams.
-- **Offline / PWA:** `vite-plugin-pwa` with real PNG icons (`192`, `512`, `maskable 512`, `apple-touch-icon`).
-- **Persistence:** Client-only `localStorage` via abstracted `ProgressStorageAdapter` (`src/portal/storage.ts`) with JSON export/import/reset.
-- **Deployment:** `.github/workflows/deploy-pages.yml` (fixed in this session so missing `package-lock.json` on this `bun.lock` repo no longer breaks `actions/setup-node@v4`).
+Last reconciled: **2026-12-29**
 
-## 2. Existing Content Inventory (Pre-University Transformation)
-- **Total Indexed Markdown Docs:** 36 docs across 17/26 module definitions.
-- **Strong Senior Content Present:** DevSecOps supply chain (`08-devsecops-and-security/`), Azure APIM AI Gateway (`10-api-management-and-microservices/`), Terraform AKS pack (`05-infrastructure-as-code/`), Jenkins + Shared Lib (`06-cicd-engineering/`), Kubernetes FastAPI AI Agent (`04-kubernetes-and-containers/`), Argo CD GitOps (`07-gitops-and-argocd/`), Linux/Windows triage (`01-linux-and-os/`), Bash/PowerShell/Python scripts (`12-programming-and-automation/`), HIPAA AI Platform Architecture (`15-system-design-and-architecture/`), Wipro Deep Dive + War Story Flashcards (`17-wipro-project-deep-dive/`), Personal Projects (`18-personal-projects/`), 3 Starter Labs (`labs/`), Cheat Sheets, and Glossary.
+## 1. Repository & Hosting Stack (Verified from Source)
+- **Frontend:** React 19 + TypeScript + Vite 7 + Tailwind CSS v4 (`@custom-variant dark (&:where(.dark, .dark *));`)
+- **Routing:** Hash routing (`#/<route>/<param>`) in `src/portal/router.ts` — **14** primary sidebar routes (`home`, `start`, `roadmap`, `courses`, `troubleshooting`, `policy`, `scenarios`, `labs`, `interview`, `system-design`, `technologies`, `projects`, `resources`, `progress`) + `settings`, `resume`, and 4 legacy aliases (`dashboard`, `learn`, `practice`, `revision`).
+- **Content Engine:** `scripts/generate-content-index.mjs` emits `curriculum-manifest.json` (v3.0.0), `public/content/manifest.json`, `public/content/search-index.json`, `public/content/files/*.md`, auto-generated `CONTENT-STATUS.md`, and standalone `study-notes/`.
+- **Rendering:** `react-markdown`, `remark-gfm`, `highlight.js/lib/core` (`bash`, `yaml`, `json`, `py`, `ts`, `js`, `hcl`/`rego`, `dockerfile`, `sql`, `xml`, `groovy`, `powershell`), lazy-loaded `mermaid`, and in-SPA relative `.md` link routing.
+- **Persistence:** Client-only `localStorage` (`devops-prep-portal-progress-v1`) with validated JSON import/export and inline reset.
+- **PWA & Hosting:** `vite-plugin-pwa` with PNG icons (`192`, `512`, `maskable 512`, `apple-touch-icon`), `VITE_BASE_PATH` GitHub Pages build support, and `.github/workflows/deploy-pages.yml` handling `bun.lock` repo without `cache: npm`.
 
-## 3. Core Gaps Identified
-1. **Zero-IT Beginner Onboarding Missing:** No Level 0 (computers, OS, servers, client-server, APIs, databases, cloud, SDLC) or Level 1 foundational lessons (Git/GitHub, JSON/YAML/SQL, HTTP/DNS/TCP/IP/SSH from scratch).
-2. **Course Experience Missing:** Notes existed as flat module lists rather than structured numbered courses with learning outcomes, prerequisites, interactive knowledge checks, visualizers, and sequential course sidebars.
-3. **Interactive Learning Missing:** No hands-on interactive request-flow / OSI visualizers, container-vs-VM explorers, or attempt-before-reveal quiz engine.
-4. **Open-Source Provenance Missing:** No formal `OPEN-SOURCE-RESOURCES.md`, `THIRD-PARTY-LICENSES.md`, or `CONTENT-PROVENANCE.md` auditing external GitHub learning repos and licenses.
-5. **Navigation Framing:** Previously felt like Sai's personal interview prep dashboard rather than a universal beginner-to-expert Learning University (with Sai's experienced-engineer path as an optional dedicated track!).
+## 2. Verified Current Inventory (`curriculum-manifest.json` v3.0.0 — Post-Phase 3)
+- **Modules with files:** `31 / 31` (**0** modules claimed production-validated)
+- **Indexed Markdown docs:** `95` (**78** learning docs + **17** governance/audit docs)
+- **Executable config & script files:** `24` (all `Needs Hands-On Validation`)
+- **Interactive practice:** `32` simulator scenarios (`Beginner (L0–L2)` through `Architect`) + `46` quizzes (`L0–L6`) + `6` timed mock interview tracks + `10` Spot-the-Bug code-review drills + private `ResumePrepWorksheet`
+- **Content Classification:** `16` Complete educational courses · `28` Substantive technical guides · `35` Short reference notes (incl. 17 governance/audit docs) · `24` Configuration examples · `10` Labs · `6` Placeholder or incomplete docs (`[VERIFY WITH USER]` owner-review items only)
+- **Learning Quality Breakdown (`78` docs):** `28` Complete · `23` Partial · `0` Planned · `6` Needs Review · `21` Needs Hands-On Validation
 
-## 4. What Must Be Preserved
-- All 36 existing Markdown notes, executable configs (`.tf`, `.xml`, `.yml`, `.yaml`, `.groovy`, `.sh`, `.ps1`, `.py`), and resume asset (`/public/assets/aistudio/Sai_Pogiri_DevOps_Resume_31e6089a.pdf`).
-- Dark/light theme toggle, `⌘K` global search, Mermaid rendering, code copy buttons, PWA offline caching, mobile-fit/browser-fit hardening, and `localStorage` compatibility (`devops-prep-portal-progress-v1`).
-- Truthfulness rules: zero fake progress percentages, zero dummy lessons, zero fabricated Wipro metrics.
+## 3. Completed in Phase 2 & Phase 3 & Remaining Manual Items
+- **Completed in Phase 2:** All 3 `<150w` stubs expanded; exercises & official refs added to `16`, `22.1`, `22.4`, `22.5`, `23.4`, `24.1`, `24.2`; Labs `08–09` + Policy deep dives `23.5–23.6` + 2 companion configs; 8 core L1–L6 overview READMEs expanded; PWA precaching for `manifest.json` & `search-index.json`; keyboard focus trap in `GlobalSearchModal.tsx`.
+- **Completed in Phase 3:** Added **Zero-Downtime Migrations** (`Keycloak v14→RHBK 26`, `Kafka→KRaft`, `Redis→Azure Cache`, `Java 8→21/Tomcat 10`, `Windows→Linux AKS`), **Jenkins Shared Libraries & Quality Gates**, **5 expanded core guides** (`02-networking`, `03-azure-cloud`, `docker-from-zero`, `defender-for-containers`, `hipaa-ai-platform-azure`), **2026 Tech Pack** (`Gateway API & Cilium/eBPF`, `KEDA` + YAML, `vLLM/MCP Security/LLMOps`, `Crossplane/Backstage/FinOps`, `EKS & GKE Deep Dive`), doubled Q&As (`16→32`) & quizzes (`22→46`), and added **Timed Mock Interview Mode**, **10 Spot-the-Bug drills**, and the **Private Resume Fact Sheet** inside `PracticeView.tsx`.
+- **Remaining Manual / Personal Items:**
+  1. Resolve `[VERIFY WITH USER]` placeholders in `00-start-here/` (4 docs) and `17-wipro-project-deep-dive/` (2 docs) whenever you choose to confirm personal metrics.
+  2. Execute sandbox validation on the 24 config/script files and 10 lab guides in a local `kind`/Docker/Terraform environment.
+  3. Runtime-test the live SPA in desktop & Android mobile browsers (offline cold-load, PWA install, Mermaid, modals, mobile PDF preview).
+  4. Optionally expand remaining `Short reference note` L0/L1/specialty guides (`level-0/02–03`, `level-1/01–03`, `defender-for-containers-and-runtime.md`).

@@ -137,3 +137,10 @@ Stage 5: Enforce (Progressive)  → Sandbox → Dev → UAT → Prod (wave by na
 2. **Why is `--ignore-unfixed` often used in CI gates, yet dangerous if used without nightly rescans?** *(Answer: It prevents blocking releases on issues with no patch available, keeping delivery moving — but you must run nightly rescans + runtime controls/WAF so the moment an upstream patch ships, teams get notified to rebuild.)*
 3. **Explain how GitHub Actions + Sigstore keyless Cosign eliminates signing-key management risk.** *(Answer: GitHub issues a short-lived OIDC token proving exact repo/workflow/ref; Fulcio mints an ephemeral X.509 cert bound to that identity; the signature + cert hash are logged in Rekor transparency log. No long-lived private key exists to steal or rotate.)*
 4. **How do you measure whether your platform governance program is working vs. just creating bureaucracy?** *(Answer: Track % compliant resources over time, Mean Time to Remediate critical violations, number/age of expired exemptions, deployment failure rate due to surprise policy blocks, and developer survey friction score.)*
+
+---
+
+## Practical Self-Check Exercises
+1. **Exercise 1 (Cosign & SBOM):** Explain how a nightly Trivy rescan of deployed `@sha256` digests catches newly disclosed zero-days even when `--ignore-unfixed` is enabled in PR checks.
+2. **Exercise 2 (Exemption Hygiene):** Draft a 5-field policy exemption record for a 48-hour P1 hotfix without disabling the cluster-wide `ClusterPolicy`.
+3. **Exercise 3 (Rollout Drill):** Walk through the 5-stage rollout lifecycle (`Unit Test → CI Dry-Run → Audit → Warn → Enforce`) and explain the rollback trigger for each stage.

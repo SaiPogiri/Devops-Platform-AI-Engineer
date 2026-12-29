@@ -8,6 +8,50 @@ const OUT_DIR = path.join(ROOT, 'public', 'content');
 const OUT_FILES_DIR = path.join(OUT_DIR, 'files');
 const STUDY_DIR = path.join(ROOT, 'study-notes');
 
+const MODULE_PREREQUISITES = {
+  'level-0-it-fundamentals': [],
+  'level-1-foundations': ['level-0-it-fundamentals'],
+  '00-start-here': [],
+  '01-linux-and-os': ['level-0-it-fundamentals'],
+  '02-networking': ['level-1-foundations'],
+  '03-azure-cloud': ['level-1-foundations', '02-networking'],
+  '04-kubernetes-and-containers': ['01-linux-and-os', '02-networking'],
+  '05-infrastructure-as-code': ['level-1-foundations', '03-azure-cloud'],
+  '06-cicd-engineering': ['level-1-foundations', '04-kubernetes-and-containers'],
+  '07-gitops-and-argocd': ['04-kubernetes-and-containers', '06-cicd-engineering'],
+  '08-devsecops-and-security': ['04-kubernetes-and-containers', '06-cicd-engineering'],
+  '09-identity-and-access-management': ['02-networking', '03-azure-cloud'],
+  '10-api-management-and-microservices': ['04-kubernetes-and-containers', '09-identity-and-access-management'],
+  '11-sre-and-observability': ['01-linux-and-os', '04-kubernetes-and-containers'],
+  '12-programming-and-automation': ['level-1-foundations', '01-linux-and-os'],
+  '13-ai-platform-genai-mlops': ['04-kubernetes-and-containers', '10-api-management-and-microservices'],
+  '14-aws-and-gcp-platforms': ['03-azure-cloud', '05-infrastructure-as-code'],
+  '15-system-design-and-architecture': ['03-azure-cloud', '04-kubernetes-and-containers', '08-devsecops-and-security'],
+  '16-production-troubleshooting': ['01-linux-and-os', '04-kubernetes-and-containers', '11-sre-and-observability'],
+  '22-production-troubleshooting-university': ['01-linux-and-os', '02-networking', '04-kubernetes-and-containers', '11-sre-and-observability'],
+  '23-policy-and-governance-university': ['04-kubernetes-and-containers', '05-infrastructure-as-code', '08-devsecops-and-security'],
+  '24-production-engineering-scenarios': ['22-production-troubleshooting-university', '23-policy-and-governance-university'],
+  '17-wipro-project-deep-dive': ['03-azure-cloud', '04-kubernetes-and-containers', '07-gitops-and-argocd'],
+  '18-personal-projects': ['level-1-foundations', '06-cicd-engineering'],
+  '19-interview-question-bank': ['04-kubernetes-and-containers', '05-infrastructure-as-code'],
+  '20-global-interview-preparation': ['00-start-here'],
+  '21-career-growth-and-future-tech': ['15-system-design-and-architecture'],
+  labs: ['level-1-foundations'],
+  'cheat-sheets': [],
+  glossary: [],
+  governance: [],
+};
+
+const MODULE_LINKED_LABS = {
+  '04-kubernetes-and-containers': ['labs/01-aks-local-troubleshooting-lab.md', 'labs/04-k8s-failure-injection-and-debug-lab.md', 'labs/08-k8s-rbac-quota-limitrange-networkpolicy-lab.md'],
+  '05-infrastructure-as-code': ['labs/02-terraform-azure-aks-module-lab.md', 'labs/06-local-terraform-opa-policy-lab.md'],
+  '11-sre-and-observability': ['labs/03-otel-prometheus-grafana-local-lab.md'],
+  '22-production-troubleshooting-university': ['labs/04-k8s-failure-injection-and-debug-lab.md', 'labs/07-docker-postgres-redis-troubleshooting-lab.md', 'labs/03-otel-prometheus-grafana-local-lab.md'],
+  '23-policy-and-governance-university': ['labs/05-kyverno-and-opa-policy-lab.md', 'labs/06-local-terraform-opa-policy-lab.md', 'labs/08-k8s-rbac-quota-limitrange-networkpolicy-lab.md', 'labs/09-opa-gatekeeper-and-rego-testing-lab.md'],
+  '24-production-engineering-scenarios': ['labs/04-k8s-failure-injection-and-debug-lab.md', 'labs/05-kyverno-and-opa-policy-lab.md', 'labs/07-docker-postgres-redis-troubleshooting-lab.md'],
+  labs: ['labs/01-aks-local-troubleshooting-lab.md', 'labs/02-terraform-azure-aks-module-lab.md', 'labs/03-otel-prometheus-grafana-local-lab.md', 'labs/04-k8s-failure-injection-and-debug-lab.md', 'labs/05-kyverno-and-opa-policy-lab.md', 'labs/06-local-terraform-opa-policy-lab.md', 'labs/07-docker-postgres-redis-troubleshooting-lab.md', 'labs/08-k8s-rbac-quota-limitrange-networkpolicy-lab.md', 'labs/09-opa-gatekeeper-and-rego-testing-lab.md'],
+};
+
 const MODULE_DEFINITIONS = [
   { id: 'level-0-it-fundamentals', level: 'L0', name: 'Computer & IT Fundamentals', category: 'IT Fundamentals', difficulty: 'Beginner', folder: 'level-0-it-fundamentals', description: 'Zero-background introduction to hardware, OS, servers, APIs, databases, virtual machines, cloud computing, and SDLC.' },
   { id: 'level-1-foundations', level: 'L1', name: 'Technical Foundations', category: 'Foundations', difficulty: 'Beginner', folder: 'level-1-foundations', description: 'Git & GitHub, DNS, HTTP/HTTPS, TCP/IP, SSH, JSON, YAML, and SQL fundamentals.' },
@@ -56,6 +100,7 @@ const ROOT_GOVERNANCE_DOCS = [
   'README.md',
   '00-REPOSITORY-AUDIT.md',
   'AUDIT-REPORT.md',
+  'PHASE-1-ENGINEERING-AUDIT.md',
   'CURRENT-STATE-AUDIT.md',
   'UI-UX-REDESIGN-PLAN.md',
   'CONTENT-GAP-ANALYSIS.md',
@@ -81,9 +126,16 @@ const CLOUD_TEMPLATE_DOCS = new Set([
   'labs/05-kyverno-and-opa-policy-lab.md',
   'labs/06-local-terraform-opa-policy-lab.md',
   'labs/07-docker-postgres-redis-troubleshooting-lab.md',
+  'labs/08-k8s-rbac-quota-limitrange-networkpolicy-lab.md',
+  'labs/09-opa-gatekeeper-and-rego-testing-lab.md',
   '23-policy-and-governance-university/01-governance-model-and-kubernetes-native-controls.md',
   '23-policy-and-governance-university/02-admission-opa-gatekeeper-and-kyverno.md',
   '23-policy-and-governance-university/03-cloud-and-iac-policy-as-code.md',
+  '23-policy-and-governance-university/05-cloud-governance-deep-dive-gcp-azure-aws.md',
+  '23-policy-and-governance-university/06-rego-v1-and-kyverno-advanced-patterns.md',
+  '22-production-troubleshooting-university/08-prometheus-grafana-memory-leak-lab.md',
+  '04-kubernetes-and-containers/keda-event-driven-autoscaling.md',
+  '13-ai-platform-genai-mlops/vllm-mcp-security-and-llmops-evals.md',
 ]);
 
 function walkFiles(dir, baseDir) {
@@ -327,6 +379,43 @@ function evaluateQuality(raw, relPath, docType, plain, words, urls, headings) {
   };
 }
 
+function classifyContent(raw, relPath, docType, words, qualitySignals, qualityStatus) {
+  if (docType === 'lab' || relPath.endsWith('-lab.md')) return 'Lab';
+  if (docType === 'cheat-sheet' || docType === 'glossary' || docType === 'governance') {
+    return 'Short reference note';
+  }
+  const hasTodoPlaceholder = /\b_TBD_\b|\[VERIFY WITH USER\]/i.test(raw);
+  if (words < 150 || (hasTodoPlaceholder && qualityStatus === 'Needs Review')) {
+    return 'Placeholder or incomplete content';
+  }
+  if (
+    words >= 850 &&
+    qualitySignals.headingCount >= 5 &&
+    qualitySignals.codeBlocks >= 2 &&
+    qualitySignals.hasExerciseOrLab &&
+    qualitySignals.hasTroubleshootingOrMistakes &&
+    qualitySignals.urlCount >= 3
+  ) {
+    return 'Complete educational course';
+  }
+  if (words >= 500) {
+    return 'Substantive technical guide';
+  }
+  return 'Short reference note';
+}
+
+function inferTechnicalValidationStatus(qualityStatus) {
+  if (qualityStatus === 'Needs Review') return 'Needs Owner Review ([VERIFY WITH USER])';
+  if (qualityStatus === 'Needs Hands-On Validation') return 'Needs Hands-On Validation';
+  return 'Docs Only — Not Runtime-Tested';
+}
+
+function inferModuleLabStatus(moduleId) {
+  const linked = MODULE_LINKED_LABS[moduleId] ?? [];
+  if (linked.length === 0) return 'No Lab Linked';
+  return 'Lab Written — Needs Sandbox Validation';
+}
+
 function resetDir(dir) {
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
@@ -345,10 +434,13 @@ async function importTsModule(entryFile) {
 }
 
 function buildContentStatusMarkdown(manifest) {
+  const ccs = manifest.contentClassSummary;
+  const lq = manifest.learningQualitySummary;
   const lines = [
     '# Content Status Tracker (Auto-Generated)',
     '',
-    '> **Single Source of Truth:** This file is generated automatically by `npm run index:content` from the authoritative curriculum manifest (`curriculum-manifest.json` / `public/content/manifest.json`). Do not edit counts manually.',
+    '> **Single Source of Truth:** This file is generated automatically by `npm run index:content` from the authoritative curriculum manifest (`curriculum-manifest.json` v3.0.0 / `public/content/manifest.json`). Do not edit counts manually.',
+    '> **Honesty Rule:** Governance/audit documents are tracked separately so they never inflate technical lesson completion metrics. No module is marked Complete merely because a README or config file exists.',
     '',
     `Last generated: **${manifest.generatedAt.slice(0, 10)}**`,
     '',
@@ -357,46 +449,57 @@ function buildContentStatusMarkdown(manifest) {
     '| Metric | Count |',
     '| :--- | ---: |',
     `| Modules with files | ${manifest.availableModules} / ${manifest.totalModules} |`,
-    `| Total indexed Markdown documents | ${manifest.totalDocs} |`,
+    `| Total indexed Markdown documents | ${manifest.totalDocs} (${manifest.totalLearningDocs} learning + ${manifest.totalGovernanceDocs} governance/audit) |`,
     `| Executable config & script files | ${manifest.totalConfigFiles} |`,
     `| Interactive simulator scenarios | ${manifest.totalSimulatorQuestions} |`,
     `| Multiple-choice / scenario quizzes | ${manifest.totalQuizQuestions} |`,
     '',
-    '### Document Status Breakdown (Evidence-Based)',
+    '### 6-Category Content Classification (Evidence-Based)',
     '',
-    '| Status | Docs | Meaning |',
+    '| Classification | Count | Definition |',
     '| :--- | ---: | :--- |',
-    `| **Complete** | ${manifest.qualitySummary.Complete} | Meets word-depth (>=650w or ref format), exercises/self-check, troubleshooting, and official URL criteria |`,
-    `| **Partial** | ${manifest.qualitySummary.Partial} | Exists on disk with useful content, but lacks full depth, exercises, troubleshooting, or official refs |`,
-    `| **Needs Review** | ${manifest.qualitySummary['Needs Review']} | Contains \`[VERIFY WITH USER]\` placeholders requiring Sai's confirmation |`,
-    `| **Needs Hands-On Validation** | ${manifest.qualitySummary['Needs Hands-On Validation']} | Contains or pairs with cloud manifests/scripts not yet executed in a live sandbox |`,
-    `| **Planned** | ${manifest.qualitySummary.Planned} | No file created yet |`,
+    `| **Complete educational course** | ${ccs['Complete educational course']} | >=850w, >=5 headings, >=2 code blocks, exercises, troubleshooting, >=3 official URLs |`,
+    `| **Substantive technical guide** | ${ccs['Substantive technical guide']} | >=500w technical guide (may lack exercises, references, or sandbox validation) |`,
+    `| **Short reference note** | ${ccs['Short reference note']} | Cheat sheets, glossary, governance docs, or concise 150–499w notes |`,
+    `| **Configuration example** | ${ccs['Configuration example']} | Executable YAML, HCL, Rego, XML, Groovy, Bash, PowerShell, or Python files |`,
+    `| **Lab** | ${ccs['Lab']} | Hands-on lab playbooks (` + '`labs/`' + ` or ` + '`*-lab.md`' + `) |`,
+    `| **Placeholder or incomplete content** | ${ccs['Placeholder or incomplete content']} | Stub <150w or contains unconfirmed ` + '`[VERIFY WITH USER]`' + ` / ` + '`_TBD_`' + ` entries |`,
+    '',
+    '### Learning Documents Completion Breakdown (Excludes Audit/Governance Files)',
+    '',
+    '| Status | Learning Docs | Meaning |',
+    '| :--- | ---: | :--- |',
+    `| **Complete** | ${lq.Complete} | Meets depth, exercise, troubleshooting, and official reference criteria |`,
+    `| **Partial** | ${lq.Partial} | Exists with useful content, but lacks full depth, exercises, troubleshooting, or official refs |`,
+    `| **Needs Review** | ${lq['Needs Review']} | Contains ` + '`[VERIFY WITH USER]`' + ` placeholders requiring owner confirmation |`,
+    `| **Needs Hands-On Validation** | ${lq['Needs Hands-On Validation']} | Contains or pairs with cloud manifests/scripts not yet executed in a live sandbox |`,
+    `| **Planned** | ${lq.Planned} | No file created yet |`,
     '',
     '## Module Status',
     '',
-    '| Module | Level | Status | Docs | Configs | Complete | Partial | Review | Sandbox Val. |',
-    '| :--- | :---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: |',
+    '| Module | Level | Status | Docs | Configs | Lab Status | Complete | Partial | Review | Sandbox Val. |',
+    '| :--- | :---: | :--- | ---: | ---: | :--- | ---: | ---: | ---: | ---: |',
   ];
 
   for (const mod of manifest.modules) {
     lines.push(
-      `| ${mod.name} (\`${mod.id}\`) | ${mod.level} | **${mod.qualityStatus}** | ${mod.docCount} | ${mod.configCount} | ${mod.statusCounts.Complete} | ${mod.statusCounts.Partial} | ${mod.statusCounts['Needs Review']} | ${mod.statusCounts['Needs Hands-On Validation']} |`
+      `| ${mod.name} (\`${mod.id}\`) | ${mod.level} | **${mod.qualityStatus}** | ${mod.docCount} | ${mod.configCount} | ${mod.practicalLabStatus} | ${mod.statusCounts.Complete} | ${mod.statusCounts.Partial} | ${mod.statusCounts['Needs Review']} | ${mod.statusCounts['Needs Hands-On Validation']} |`
     );
   }
 
-  lines.push('', '## Per-Document Evidence Audit', '', '| Path | Level | Type | Words | Code | Mermaid | URLs | Status | Evidence Note |', '| :--- | :---: | :--- | ---: | ---: | ---: | ---: | :--- | :--- |');
+  lines.push('', '## Per-Document Evidence Audit', '', '| Path | Level | Classification | Words | Code | URLs | Status | Validation | Evidence Note |', '| :--- | :---: | :--- | ---: | ---: | ---: | :--- | :--- | :--- |');
 
   for (const d of manifest.docs) {
     const s = d.qualitySignals;
     lines.push(
-      `| \`${d.path}\` | ${d.level} | ${d.docType} | ${s.wordCount} | ${s.codeBlocks} | ${s.mermaidDiagrams} | ${s.urlCount} | **${d.qualityStatus}** | ${d.qualityReason.replace(/\|/g, '/')} |`
+      `| \`${d.path}\` | ${d.level} | ${d.contentClass} | ${s.wordCount} | ${s.codeBlocks} | ${s.urlCount} | **${d.qualityStatus}** | ${d.technicalValidationStatus} | ${d.qualityReason.replace(/\|/g, '/')} |`
     );
   }
 
   if (manifest.configFiles.length > 0) {
-    lines.push('', '## Executable Config & Script Companion Files', '', '| Path | Module | Language | Lines | Status |', '| :--- | :--- | :--- | ---: | :--- |');
+    lines.push('', '## Executable Config & Script Companion Files (`Configuration example`)', '', '| Path | Module | Language | Lines | Validation Status |', '| :--- | :--- | :--- | ---: | :--- |');
     for (const cfg of manifest.configFiles) {
-      lines.push(`| \`${cfg.path}\` | ${cfg.moduleName} | ${cfg.language} | ${cfg.lineCount} | ${cfg.qualityStatus} |`);
+      lines.push(`| \`${cfg.path}\` | ${cfg.moduleName} | ${cfg.language} | ${cfg.lineCount} | ${cfg.technicalValidationStatus} |`);
     }
   }
 
@@ -405,10 +508,11 @@ function buildContentStatusMarkdown(manifest) {
 }
 
 function buildQuestionsMarkdown(questions) {
+  const levels = Array.from(new Set(questions.map((q) => q.level))).join(', ');
   const lines = [
     '# Interview Questions & Structured Answers',
     '',
-    `> Auto-generated from \`src/data/interviewQuestions.ts\` (**${questions.length} scenarios**). **Note:** Current scenarios cover \`4–5 yrs\` through \`Architect\`; L0–L2 beginner scenario Q&A are tracked in \`AUDIT-REPORT.md\`.`,
+    `> Auto-generated from \`src/data/interviewQuestions.ts\` (**${questions.length} scenarios** spanning: ${levels}).`,
     '',
     '---',
     '',
@@ -581,8 +685,17 @@ async function main() {
     const summary = plain.slice(0, 220) + (plain.length > 220 ? '…' : '');
     const codeCommands = extractCodeCommands(raw);
 
+    const contentClass = classifyContent(raw, relPath, docType, words, qualitySignals, qualityStatus);
+    const technicalValidationStatus = inferTechnicalValidationStatus(qualityStatus);
+    const practicalLabStatus =
+      contentClass === 'Lab'
+        ? 'Lab Written — Needs Sandbox Validation'
+        : inferModuleLabStatus(moduleId);
+
     const entry = {
       id,
+      lessonId: id,
+      courseId: moduleId,
       title,
       path: relPath,
       file: `content/files/${fileOutName}`,
@@ -590,15 +703,23 @@ async function main() {
       moduleName: moduleDef.name,
       category: moduleDef.category,
       level: moduleDef.level,
+      learningLevel: moduleDef.level,
+      prerequisites: MODULE_PREREQUISITES[moduleId] ?? [],
+      actualContentFiles: [relPath],
       docType,
+      contentClass,
       difficulty,
       qualityStatus,
+      lessonCompletionStatus: qualityStatus,
+      practicalLabStatus,
+      technicalValidationStatus,
       qualityReason,
       qualitySignals,
       wordCount: words,
       estMinutes,
       headings,
       urls,
+      officialReferences: urls,
       needsVerification,
       hasCostWarning,
       isLocalFree,
@@ -656,13 +777,35 @@ async function main() {
         language: inferLanguage(rel),
         lineCount: rawCfg.split('\n').length,
         sizeBytes: stat.size,
+        contentClass: 'Configuration example',
         qualityStatus: 'Needs Hands-On Validation',
+        technicalValidationStatus: 'Needs Hands-On Validation',
       });
     }
   }
 
   const qualitySummary = emptyCounts();
-  for (const d of docs) qualitySummary[d.qualityStatus] += 1;
+  const learningQualitySummary = emptyCounts();
+  const contentClassSummary = {
+    'Complete educational course': 0,
+    'Substantive technical guide': 0,
+    'Short reference note': 0,
+    'Configuration example': configFiles.length,
+    Lab: 0,
+    'Placeholder or incomplete content': 0,
+  };
+  let totalLearningDocs = 0;
+  let totalGovernanceDocs = 0;
+  for (const d of docs) {
+    qualitySummary[d.qualityStatus] += 1;
+    contentClassSummary[d.contentClass] += 1;
+    if (d.docType === 'governance') {
+      totalGovernanceDocs += 1;
+    } else {
+      totalLearningDocs += 1;
+      learningQualitySummary[d.qualityStatus] += 1;
+    }
+  }
 
   const moduleQualitySummary = emptyCounts();
   const modules = MODULE_DEFINITIONS.map((m) => {
@@ -686,34 +829,54 @@ async function main() {
     }
     moduleQualitySummary[qualityStatus] += 1;
 
+    const modRefs = Array.from(new Set(modDocs.flatMap((d) => d.officialReferences ?? []))).slice(0, 20);
+    const modTechValidation =
+      statusCounts['Needs Review'] > 0
+        ? 'Needs Owner Review ([VERIFY WITH USER])'
+        : statusCounts['Needs Hands-On Validation'] > 0 || modConfigs.length > 0
+          ? 'Needs Hands-On Validation'
+          : 'Docs Only — Not Runtime-Tested';
+
     return {
       id: m.id,
+      courseId: m.id,
       level: m.level,
+      learningLevel: m.level,
       name: m.name,
       category: m.category,
       difficulty: m.difficulty,
       description: m.description,
+      prerequisites: MODULE_PREREQUISITES[m.id] ?? [],
       docCount: modDocs.length,
       configCount: modConfigs.length,
       estMinutes: totalMinutes,
       status: modDocs.length > 0 ? 'available' : 'planned',
       qualityStatus,
+      lessonCompletionStatus: qualityStatus,
+      practicalLabStatus: inferModuleLabStatus(m.id),
+      technicalValidationStatus: modTechValidation,
+      actualContentFiles: [...modDocs.map((d) => d.path), ...modConfigs.map((c) => c.path)],
+      officialReferences: modRefs,
       statusCounts,
       docIds: modDocs.map((d) => d.id),
     };
   });
 
   const manifest = {
-    schemaVersion: '2.0.0',
+    schemaVersion: '3.0.0',
     generatedAt: new Date().toISOString(),
     sourceOfTruth: 'scripts/generate-content-index.mjs',
     totalDocs: docs.length,
+    totalLearningDocs,
+    totalGovernanceDocs,
     totalConfigFiles: configFiles.length,
     totalSimulatorQuestions: simulatorQuestions.length,
     totalQuizQuestions: quizQuestions.length,
     availableModules: modules.filter((m) => m.docCount > 0).length,
     totalModules: modules.length,
     qualitySummary,
+    learningQualitySummary,
+    contentClassSummary,
     moduleQualitySummary,
     modules,
     docs,
@@ -735,10 +898,10 @@ async function main() {
   writeStudyNotesLibrary(manifest, simulatorQuestions, quizQuestions, configFiles);
 
   console.log(
-    `Authoritative manifest v2.0.0: ${docs.length} docs, ${configFiles.length} configs, ${simulatorQuestions.length} Q&As, ${quizQuestions.length} quizzes across ${manifest.availableModules}/${manifest.totalModules} modules.`
+    `Authoritative manifest v3.0.0: ${docs.length} docs (${totalLearningDocs} learning + ${totalGovernanceDocs} governance), ${configFiles.length} configs, ${simulatorQuestions.length} Q&As, ${quizQuestions.length} quizzes across ${manifest.availableModules}/${manifest.totalModules} modules.`
   );
-  console.log('Doc quality breakdown:', JSON.stringify(qualitySummary));
-  console.log('Module quality breakdown:', JSON.stringify(moduleQualitySummary));
+  console.log('Content classifications:', JSON.stringify(contentClassSummary));
+  console.log('Learning quality breakdown:', JSON.stringify(learningQualitySummary));
 }
 
 main().catch((err) => {
