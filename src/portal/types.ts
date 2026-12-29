@@ -10,6 +10,10 @@ export type DocType =
 
 export type Difficulty = 'Beginner' | 'Intermediate' | 'Senior' | 'Architect';
 
+export type LearningLevel = 'L0' | 'L1' | 'L2' | 'L3' | 'L4' | 'L5' | 'L6';
+
+export type LearnerTrack = 'beginner' | 'switcher' | 'experienced';
+
 export interface DocHeading {
   level: number;
   text: string;
@@ -24,6 +28,7 @@ export interface DocEntry {
   moduleId: string;
   moduleName: string;
   category: string;
+  level?: LearningLevel;
   docType: DocType;
   difficulty: Difficulty;
   wordCount: number;
@@ -38,6 +43,7 @@ export interface DocEntry {
 
 export interface ModuleEntry {
   id: string;
+  level?: LearningLevel;
   name: string;
   category: string;
   difficulty: Difficulty;
@@ -81,15 +87,23 @@ export interface QuestionEvaluation {
   updatedAt: string;
 }
 
+export interface QuizScore {
+  selectedIndex: number;
+  correct: boolean;
+  updatedAt: string;
+}
+
 export interface UserProgress {
   version: number;
   theme: 'dark' | 'light';
+  learnerTrack: LearnerTrack;
   completedDocIds: string[];
   inProgressDocIds: string[];
   bookmarkedDocIds: string[];
   bookmarkedQuestionIds: string[];
   recentDocIds: string[];
   questionScores: Record<string, QuestionEvaluation>;
+  quizScores: Record<string, QuizScore>;
   labStatuses: Record<string, LabStatus>;
   personalNotes: Record<string, string>;
   dailyGoalMinutes: number;
@@ -98,14 +112,22 @@ export interface UserProgress {
 }
 
 export type PortalRoute =
+  | 'home'
+  | 'start'
+  | 'roadmap'
+  | 'courses'
+  | 'technologies'
+  | 'labs'
+  | 'projects'
+  | 'interview'
+  | 'system-design'
+  | 'troubleshooting'
+  | 'resources'
+  | 'progress'
+  | 'settings'
+  | 'resume'
+  // Legacy route aliases preserved for bookmarks/links
   | 'dashboard'
   | 'learn'
   | 'practice'
-  | 'troubleshooting'
-  | 'labs'
-  | 'system-design'
-  | 'resume'
-  | 'projects'
-  | 'revision'
-  | 'progress'
-  | 'settings';
+  | 'revision';

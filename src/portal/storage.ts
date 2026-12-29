@@ -13,12 +13,14 @@ export function getTodayKey(): string {
 export const EMPTY_PROGRESS: UserProgress = {
   version: 1,
   theme: 'dark',
+  learnerTrack: 'beginner',
   completedDocIds: [],
   inProgressDocIds: [],
   bookmarkedDocIds: [],
   bookmarkedQuestionIds: [],
   recentDocIds: [],
   questionScores: {},
+  quizScores: {},
   labStatuses: {},
   personalNotes: {},
   dailyGoalMinutes: 60,
@@ -42,9 +44,15 @@ export function sanitizeProgress(input: unknown): UserProgress {
   const strArr = (v: unknown) =>
     Array.isArray(v) ? Array.from(new Set(v.filter((x): x is string => typeof x === 'string'))) : [];
 
+  const validTrack =
+    raw.learnerTrack === 'switcher' || raw.learnerTrack === 'experienced'
+      ? raw.learnerTrack
+      : 'beginner';
+
   return {
     version: 1,
     theme: raw.theme === 'light' ? 'light' : 'dark',
+    learnerTrack: validTrack,
     completedDocIds: strArr(raw.completedDocIds),
     inProgressDocIds: strArr(raw.inProgressDocIds),
     bookmarkedDocIds: strArr(raw.bookmarkedDocIds),
@@ -52,6 +60,7 @@ export function sanitizeProgress(input: unknown): UserProgress {
     recentDocIds: strArr(raw.recentDocIds).slice(0, 12),
     questionScores:
       raw.questionScores && typeof raw.questionScores === 'object' ? raw.questionScores : {},
+    quizScores: raw.quizScores && typeof raw.quizScores === 'object' ? raw.quizScores : {},
     labStatuses: raw.labStatuses && typeof raw.labStatuses === 'object' ? raw.labStatuses : {},
     personalNotes:
       raw.personalNotes && typeof raw.personalNotes === 'object' ? raw.personalNotes : {},

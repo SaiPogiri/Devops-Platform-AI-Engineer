@@ -3,14 +3,16 @@ import {
   Activity,
   BookOpen,
   Briefcase,
+  Compass,
   Cpu,
-  FileText,
   FlaskConical,
   HelpCircle,
-  LayoutDashboard,
+  Home,
+  Layers,
+  Library,
+  Map,
   Menu,
   Moon,
-  RotateCcw,
   Search,
   Settings,
   Sun,
@@ -27,6 +29,7 @@ import {
 import type {
   ContentManifest,
   LabStatus,
+  LearnerTrack,
   PortalRoute,
   QuestionEvaluation,
   SearchEntry,
@@ -34,28 +37,32 @@ import type {
 } from './portal/types';
 import { GlobalSearchModal } from './portal/components/GlobalSearchModal';
 import { OfflineIndicator, PWAInstallButton } from './portal/components/PWAInstallButton';
-import { DashboardView } from './portal/views/DashboardView';
+import { HomeView } from './portal/views/HomeView';
 import { LabsView } from './portal/views/LabsView';
 import { LearnView } from './portal/views/LearnView';
 import { PracticeView } from './portal/views/PracticeView';
 import { ProgressView } from './portal/views/ProgressView';
 import { ProjectsView } from './portal/views/ProjectsView';
+import { ResourcesView } from './portal/views/ResourcesView';
 import { ResumePortalView } from './portal/views/ResumePortalView';
-import { RevisionView } from './portal/views/RevisionView';
+import { RoadmapView } from './portal/views/RoadmapView';
 import { SettingsView } from './portal/views/SettingsView';
+import { StartLearningView } from './portal/views/StartLearningView';
+import { TechnologiesView } from './portal/views/TechnologiesView';
 
 const NAV_ITEMS: { id: PortalRoute; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
-  { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { id: 'learn', label: 'Learn', icon: BookOpen },
-  { id: 'practice', label: 'Interview Practice', icon: HelpCircle },
-  { id: 'troubleshooting', label: 'Troubleshooting', icon: Wrench },
-  { id: 'labs', label: 'Practical Labs', icon: FlaskConical },
+  { id: 'home', label: 'Home', icon: Home },
+  { id: 'start', label: 'Start Learning', icon: Compass },
+  { id: 'roadmap', label: 'Learning Roadmap', icon: Map },
+  { id: 'courses', label: 'Courses', icon: BookOpen },
+  { id: 'technologies', label: 'Technologies', icon: Layers },
+  { id: 'labs', label: 'Hands-on Labs', icon: FlaskConical },
+  { id: 'projects', label: 'Projects', icon: Briefcase },
+  { id: 'interview', label: 'Interview Prep', icon: HelpCircle },
   { id: 'system-design', label: 'System Design', icon: Cpu },
-  { id: 'resume', label: 'My Resume', icon: FileText },
-  { id: 'projects', label: 'Project Deep Dive', icon: Briefcase },
-  { id: 'revision', label: 'Revision Center', icon: RotateCcw },
-  { id: 'progress', label: 'Progress', icon: Activity },
-  { id: 'settings', label: 'Settings', icon: Settings },
+  { id: 'troubleshooting', label: 'Troubleshooting', icon: Wrench },
+  { id: 'resources', label: 'Resources', icon: Library },
+  { id: 'progress', label: 'My Progress', icon: Activity },
 ];
 
 export default function App() {
@@ -200,15 +207,34 @@ export default function App() {
     }));
   }, []);
 
+  const handleQuizAnswer = useCallback(
+    (quizId: string, selectedIndex: number, correct: boolean) => {
+      setProgress((prev) => ({
+        ...prev,
+        quizScores: {
+          ...prev.quizScores,
+          [quizId]: { selectedIndex, correct, updatedAt: new Date().toISOString() },
+        },
+        studyDates: recordActivityDate(prev.studyDates),
+      }));
+    },
+    []
+  );
+
+  const handleSelectTrack = useCallback((learnerTrack: LearnerTrack) => {
+    setProgress((prev) => ({ ...prev, learnerTrack }));
+  }, []);
+
   const troubleshootingDocId = manifest?.docs.find(
     (d) => d.moduleId === '16-production-troubleshooting'
   )?.id;
-  const systemDesignDocId = manifest?.docs.find(
-    (d) => d.moduleId === '15-system-design-and-architecture'
-  )?.id;
+  const systemDesignDocId =
+    manifest?.docs.find((d) => d.id === '15-system-design-and-architecture__hipaa-ai-platform-azure')?.id ??
+    manifest?.docs.find((d) => d.moduleId === '15-system-design-and-architecture')?.id;
 
   const activeNavLabel =
-    NAV_ITEMS.find((item) => item.id === routeState.route)?.label ?? 'Dashboard';
+    NAV_ITEMS.find((item) => item.id === routeState.route)?.label ??
+    (routeState.route === 'settings' ? 'Settings' : routeState.route === 'resume' ? 'Resume' : 'Home');
 
   return (
     <div className="min-h-[100dvh] overflow-x-clip bg-[#F4F6FA] text-[#0F172A] dark:bg-[#0B1120] dark:text-[#E2E8F0]">
@@ -217,10 +243,10 @@ export default function App() {
         <div className="flex h-14 items-center border-b border-slate-200 dark:border-slate-800/90 px-5">
           <button
             type="button"
-            onClick={() => handleNavigate('dashboard')}
-            className="font-display text-base font-semibold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0"
+            onClick={() => handleNavigate('home')}
+            className="font-display text-sm font-semibold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0"
           >
-            DevOps Prep Portal
+            Cloud &amp; DevOps University
           </button>
         </div>
 
@@ -246,8 +272,22 @@ export default function App() {
           })}
         </nav>
 
-        <div className="border-t border-slate-200 dark:border-slate-800/90 p-4 text-[11px] text-slate-500 dark:text-slate-500">
-          Offline-ready · Local browser storage
+        <div className="border-t border-slate-200 dark:border-slate-800/90 p-3 flex items-center justify-between gap-2 text-[11px] text-slate-500">
+          <button
+            type="button"
+            onClick={() => handleNavigate('settings')}
+            className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 hover:bg-slate-100 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-white"
+          >
+            <Settings className="h-3.5 w-3.5" aria-hidden="true" />
+            Settings
+          </button>
+          <button
+            type="button"
+            onClick={() => handleNavigate('resume')}
+            className="rounded-md px-2 py-1 hover:bg-slate-100 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-white"
+          >
+            Author CV
+          </button>
         </div>
       </aside>
 
@@ -265,14 +305,14 @@ export default function App() {
           />
           <div className="relative z-10 flex w-72 max-w-[82vw] flex-col bg-white dark:bg-[#0D1526] border-r border-slate-200 dark:border-slate-800">
             <div className="flex h-14 items-center justify-between border-b border-slate-200 dark:border-slate-800 px-5">
-              <span className="font-display text-base font-semibold text-slate-900 dark:text-white">
-                DevOps Prep Portal
+              <span className="font-display text-sm font-semibold text-slate-900 dark:text-white">
+                Cloud &amp; DevOps University
               </span>
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
                 aria-label="Close navigation menu"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-md text-slate-500"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-md text-slate-500"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -298,6 +338,23 @@ export default function App() {
                 );
               })}
             </nav>
+            <div className="border-t border-slate-200 dark:border-slate-800 p-3 flex items-center justify-between gap-2 text-xs text-slate-500">
+              <button
+                type="button"
+                onClick={() => handleNavigate('settings')}
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md px-2.5 py-1.5 hover:bg-slate-100 dark:hover:bg-slate-800/60"
+              >
+                <Settings className="h-4 w-4" aria-hidden="true" />
+                Settings
+              </button>
+              <button
+                type="button"
+                onClick={() => handleNavigate('resume')}
+                className="inline-flex min-h-[40px] items-center rounded-md px-2.5 py-1.5 hover:bg-slate-100 dark:hover:bg-slate-800/60"
+              >
+                Author CV
+              </button>
+            </div>
           </div>
         </div>
       )}
@@ -375,14 +432,28 @@ export default function App() {
 
           {manifest && (
             <>
-              {routeState.route === 'dashboard' && (
-                <DashboardView
+              {(routeState.route === 'home' || routeState.route === 'dashboard') && (
+                <HomeView
                   manifest={manifest}
                   progress={progress}
                   onNavigate={handleNavigate}
                 />
               )}
-              {routeState.route === 'learn' && (
+              {routeState.route === 'start' && (
+                <StartLearningView
+                  activeTrack={progress.learnerTrack}
+                  onSelectTrack={handleSelectTrack}
+                  onNavigate={handleNavigate}
+                />
+              )}
+              {routeState.route === 'roadmap' && (
+                <RoadmapView
+                  manifest={manifest}
+                  progress={progress}
+                  onNavigate={handleNavigate}
+                />
+              )}
+              {(routeState.route === 'courses' || routeState.route === 'learn') && (
                 <LearnView
                   manifest={manifest}
                   activeDocId={routeState.param}
@@ -395,12 +466,17 @@ export default function App() {
                   onSaveNote={handleSaveNote}
                 />
               )}
-              {routeState.route === 'practice' && (
+              {routeState.route === 'technologies' && (
+                <TechnologiesView manifest={manifest} onNavigate={handleNavigate} />
+              )}
+              {(routeState.route === 'interview' || routeState.route === 'practice') && (
                 <PracticeView
                   initialQuestionId={routeState.param}
                   progress={progress}
                   onToggleBookmark={handleToggleQuestionBookmark}
                   onSaveScore={handleSaveQuestionScore}
+                  onQuizAnswer={handleQuizAnswer}
+                  onNavigate={handleNavigate}
                 />
               )}
               {routeState.route === 'troubleshooting' && (
@@ -437,20 +513,28 @@ export default function App() {
                   onSaveNote={handleSaveNote}
                 />
               )}
-              {routeState.route === 'resume' && <ResumePortalView />}
               {routeState.route === 'projects' && (
                 <ProjectsView manifest={manifest} onNavigate={handleNavigate} />
               )}
-              {routeState.route === 'revision' && (
-                <RevisionView
-                  manifest={manifest}
-                  progress={progress}
-                  onNavigate={handleNavigate}
-                />
+              {routeState.route === 'resources' && (
+                <ResourcesView onNavigate={handleNavigate} />
               )}
-              {routeState.route === 'progress' && (
-                <ProgressView manifest={manifest} progress={progress} />
+              {(routeState.route === 'progress' || routeState.route === 'revision') && (
+                <div className="space-y-6">
+                  <div className="flex justify-end">
+                    <button
+                      type="button"
+                      onClick={() => handleNavigate('settings')}
+                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-1.5 text-xs font-medium text-slate-800 dark:text-slate-200 hover:border-sky-500/50"
+                    >
+                      <Settings className="h-3.5 w-3.5" aria-hidden="true" />
+                      Backup, Reset &amp; Preferences
+                    </button>
+                  </div>
+                  <ProgressView manifest={manifest} progress={progress} />
+                </div>
               )}
+              {routeState.route === 'resume' && <ResumePortalView />}
               {routeState.route === 'settings' && (
                 <SettingsView
                   progress={progress}

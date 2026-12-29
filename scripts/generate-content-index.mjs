@@ -7,32 +7,34 @@ const OUT_DIR = path.join(ROOT, 'public', 'content');
 const OUT_FILES_DIR = path.join(OUT_DIR, 'files');
 
 const MODULE_DEFINITIONS = [
-  { id: '00-start-here', name: 'Start Here & Roadmap', category: 'Foundation', difficulty: 'Beginner', folder: '00-start-here', description: 'Audit, resume mapping, skills gap analysis, 7-phase roadmap, strategy, priority matrix, and global market overview.' },
-  { id: '01-linux-and-os', name: 'Linux & Operating Systems', category: 'Linux', difficulty: 'Intermediate', folder: '01-linux-and-os', description: 'Linux internals, systemd, performance troubleshooting, Bash, Windows Server, and PowerShell.' },
-  { id: '02-networking', name: 'Networking', category: 'Networking', difficulty: 'Intermediate', folder: '02-networking', description: 'TCP/IP, DNS, TLS, CIDR, Azure networking, Application Gateway, WAF, packet analysis, and Kubernetes networking.' },
-  { id: '03-azure-cloud', name: 'Azure Cloud', category: 'Azure', difficulty: 'Senior', folder: '03-azure-cloud', description: 'Fundamentals to architect level: Landing Zones, Well-Architected Framework, Private Link, DR, and Cost Management.' },
-  { id: '04-kubernetes-and-containers', name: 'Kubernetes & AKS', category: 'Kubernetes and AKS', difficulty: 'Senior', folder: '04-kubernetes-and-containers', description: 'Docker, Kubernetes internals, AKS architecture, Azure CNI Overlay, Workload Identity, GPU node pools, and troubleshooting.' },
-  { id: '05-infrastructure-as-code', name: 'Infrastructure as Code', category: 'Terraform', difficulty: 'Senior', folder: '05-infrastructure-as-code', description: 'Terraform state, locking, modules, testing, drift detection, ARM Templates, and Azure Bicep.' },
-  { id: '06-cicd-engineering', name: 'CI/CD Engineering', category: 'CI/CD', difficulty: 'Intermediate', folder: '06-cicd-engineering', description: 'Jenkins declarative/scripted pipelines, GitHub Actions, Azure DevOps, build optimization, and supply chain scanning.' },
-  { id: '07-gitops-and-argocd', name: 'GitOps & Argo CD', category: 'Argo CD', difficulty: 'Senior', folder: '07-gitops-and-argocd', description: 'Pull-based GitOps, Argo CD architecture, AppProjects, ApplicationSets, drift, rollbacks, Helm, and Kustomize.' },
-  { id: '08-devsecops-and-security', name: 'DevSecOps & Cloud Security', category: 'DevSecOps', difficulty: 'Senior', folder: '08-devsecops-and-security', description: 'SAST, DAST, SCA, Trivy, Checkov, SBOM, Zero Trust, HIPAA safeguards, and supply chain signing.' },
-  { id: '09-identity-and-access-management', name: 'Identity & Access Management', category: 'IAM', difficulty: 'Senior', folder: '09-identity-and-access-management', description: 'Microsoft Entra ID, Active Directory, Keycloak/RHBK 26, OAuth2/OIDC/PKCE, JWT, and Workload Identity.' },
-  { id: '10-api-management-and-microservices', name: 'API Management & Microservices', category: 'API Management', difficulty: 'Senior', folder: '10-api-management-and-microservices', description: 'Azure APIM, JWT validation, rate limiting, resilience patterns, Kafka/KRaft, Redis, and Java 8 to 21 modernization.' },
-  { id: '11-sre-and-observability', name: 'SRE & Observability', category: 'SRE', difficulty: 'Senior', folder: '11-sre-and-observability', description: 'SLIs/SLOs, error budgets, burn-rate alerts, OpenTelemetry, Prometheus, Grafana, Azure Monitor, and postmortems.' },
-  { id: '12-programming-and-automation', name: 'Programming & Automation', category: 'Programming', difficulty: 'Intermediate', folder: '12-programming-and-automation', description: 'Python, Bash, PowerShell, Groovy, REST API automation, JSON/YAML parsing, and interview coding tasks.' },
-  { id: '13-ai-platform-genai-mlops', name: 'AI Platform, GenAI & MLOps', category: 'AI Platform Engineering', difficulty: 'Architect', folder: '13-ai-platform-genai-mlops', description: 'LLMs, RAG, agents, MCP, GPU AKS, Azure AI Foundry vs Bedrock vs Vertex AI, MLflow, and LLMOps.' },
-  { id: '14-aws-and-gcp-platforms', name: 'AWS & GCP Platforms', category: 'AWS & GCP', difficulty: 'Senior', folder: '14-aws-and-gcp-platforms', description: 'AWS & GCP core services, AKS vs EKS vs GKE, and Terraform multi-cloud portability.' },
-  { id: '15-system-design-and-architecture', name: 'System Design & Architecture', category: 'System Design', difficulty: 'Architect', folder: '15-system-design-and-architecture', description: 'Production AKS platform, multi-region DR, zero-trust cloud, GitOps, observability, and Kafka blueprints.' },
-  { id: '16-production-troubleshooting', name: 'Production Troubleshooting', category: 'Production Troubleshooting', difficulty: 'Senior', folder: '16-production-troubleshooting', description: 'Real-world incident playbooks with symptoms, investigation sequences, exact commands, and prevention.' },
-  { id: '17-wipro-project-deep-dive', name: 'Wipro Healthcare Deep Dive', category: 'Wipro Project Deep Dive', difficulty: 'Senior', folder: '17-wipro-project-deep-dive', description: 'Elevator pitches, sanitized architecture diagram, migrations, HIPAA security, AI platform, and 4-engineer leadership.' },
-  { id: '18-personal-projects', name: 'Personal Projects (AI-Assisted)', category: 'Personal Projects', difficulty: 'Intermediate', folder: '18-personal-projects', description: 'Spotin, Vochr, and AquaV deep dives honestly framed around architecture guidance, CI/CD, security, and testing.' },
-  { id: '19-interview-question-bank', name: 'Interview Question Bank', category: 'Interview Practice', difficulty: 'Senior', folder: '19-interview-question-bank', description: 'Standalone Markdown question banks from Fresher to Architect (interactive simulator already live).' },
-  { id: '20-global-interview-preparation', name: 'Global Interview Preparation', category: 'Global Interview Preparation', difficulty: 'Intermediate', folder: '20-global-interview-preparation', description: 'Hiring patterns across 13+ countries and official visa portals.' },
-  { id: '21-career-growth-and-future-tech', name: 'Career Growth & Future Tech', category: 'Future Technologies', difficulty: 'Architect', folder: '21-career-growth-and-future-tech', description: 'Certifications, Backstage, Crossplane, eBPF/Cilium, Istio, Kyverno, and FinOps.' },
-  { id: 'labs', name: 'Practical Hands-On Labs', category: 'Practical Labs', difficulty: 'Intermediate', folder: 'labs', description: 'Reproducible local-first and guarded cloud labs with cost warnings, validation, and cleanup steps.' },
-  { id: 'cheat-sheets', name: 'Command Cheat Sheets', category: 'Revision', difficulty: 'Intermediate', folder: 'cheat-sheets', description: 'High-signal kubectl, Azure CLI, Terraform, Argo CD, Linux perf, TLS, Docker, Redis, and Kafka references.' },
-  { id: 'glossary', name: 'Engineering Glossary', category: 'Revision', difficulty: 'Beginner', folder: 'glossary', description: 'Plain-English definitions of core DevOps, Cloud, Security, SRE, and AI Platform acronyms.' },
-  { id: 'governance', name: 'Repository Audit & Governance', category: 'Governance', difficulty: 'Beginner', folder: '', description: 'Audit report, honest content status tracker, official source index, and 20-part quality standard.' },
+  { id: 'level-0-it-fundamentals', level: 'L0', name: 'Computer & IT Fundamentals', category: 'IT Fundamentals', difficulty: 'Beginner', folder: 'level-0-it-fundamentals', description: 'Zero-background introduction to hardware, OS, servers, APIs, databases, virtual machines, cloud computing, and SDLC.' },
+  { id: 'level-1-foundations', level: 'L1', name: 'Technical Foundations', category: 'Foundations', difficulty: 'Beginner', folder: 'level-1-foundations', description: 'Git & GitHub, DNS, HTTP/HTTPS, TCP/IP, SSH, JSON, YAML, and SQL fundamentals.' },
+  { id: '00-start-here', level: 'L0', name: 'Start Here & Roadmap', category: 'Foundation', difficulty: 'Beginner', folder: '00-start-here', description: 'Audit, resume mapping, skills gap analysis, 7-phase roadmap, strategy, priority matrix, and global market overview.' },
+  { id: '01-linux-and-os', level: 'L1', name: 'Linux & Operating Systems', category: 'Linux', difficulty: 'Intermediate', folder: '01-linux-and-os', description: 'Linux internals, systemd, performance troubleshooting, Bash, Windows Server, and PowerShell.' },
+  { id: '02-networking', level: 'L1', name: 'Networking', category: 'Networking', difficulty: 'Intermediate', folder: '02-networking', description: 'TCP/IP, DNS, TLS, CIDR, Azure networking, Application Gateway, WAF, packet analysis, and Kubernetes networking.' },
+  { id: '03-azure-cloud', level: 'L3', name: 'Azure Cloud', category: 'Azure', difficulty: 'Senior', folder: '03-azure-cloud', description: 'Fundamentals to architect level: Landing Zones, Well-Architected Framework, Private Link, DR, and Cost Management.' },
+  { id: '04-kubernetes-and-containers', level: 'L2', name: 'Docker, Kubernetes & AKS', category: 'Kubernetes and AKS', difficulty: 'Senior', folder: '04-kubernetes-and-containers', description: 'Docker from zero to production, Kubernetes internals, AKS architecture, Workload Identity, Gateway API, and troubleshooting.' },
+  { id: '05-infrastructure-as-code', level: 'L3', name: 'Infrastructure as Code', category: 'Terraform', difficulty: 'Senior', folder: '05-infrastructure-as-code', description: 'Terraform state, locking, modules, AKS production pack, drift detection, ARM Templates, and Azure Bicep.' },
+  { id: '06-cicd-engineering', level: 'L2', name: 'CI/CD Engineering', category: 'CI/CD', difficulty: 'Intermediate', folder: '06-cicd-engineering', description: 'Jenkins declarative pipelines, Shared Libraries, GitHub Actions, Azure DevOps, and supply chain scanning.' },
+  { id: '07-gitops-and-argocd', level: 'L3', name: 'GitOps & Argo CD', category: 'Argo CD', difficulty: 'Senior', folder: '07-gitops-and-argocd', description: 'Pull-based GitOps, Argo CD architecture, AppProjects, ApplicationSets, drift, rollbacks, Helm, and Kustomize.' },
+  { id: '08-devsecops-and-security', level: 'L4', name: 'DevSecOps & Cloud Security', category: 'DevSecOps', difficulty: 'Senior', folder: '08-devsecops-and-security', description: 'SAST, DAST, SCA, Trivy, SBOM, Sigstore Cosign, Kyverno, Defender for Containers, and HIPAA safeguards.' },
+  { id: '09-identity-and-access-management', level: 'L4', name: 'Identity & Access Management', category: 'IAM', difficulty: 'Senior', folder: '09-identity-and-access-management', description: 'Microsoft Entra ID, Active Directory, Keycloak/RHBK 26, OAuth2/OIDC/PKCE, JWT, and Workload Identity.' },
+  { id: '10-api-management-and-microservices', level: 'L4', name: 'API Management & Microservices', category: 'API Management', difficulty: 'Senior', folder: '10-api-management-and-microservices', description: 'Azure APIM AI Gateway XML policies, JWT validation, semantic caching, Kafka/KRaft, Redis, and Java 8 to 21.' },
+  { id: '11-sre-and-observability', level: 'L4', name: 'SRE & Observability', category: 'SRE', difficulty: 'Senior', folder: '11-sre-and-observability', description: 'SLIs/SLOs, error budgets, burn-rate alerts, OpenTelemetry, Prometheus, Grafana, Azure Monitor, and postmortems.' },
+  { id: '12-programming-and-automation', level: 'L1', name: 'Programming & Automation', category: 'Programming', difficulty: 'Intermediate', folder: '12-programming-and-automation', description: 'Python, Bash, PowerShell, Groovy, REST API automation, JSON/YAML parsing, and interview coding tasks.' },
+  { id: '13-ai-platform-genai-mlops', level: 'L6', name: 'AI Platform, GenAI & MLOps', category: 'AI Platform Engineering', difficulty: 'Architect', folder: '13-ai-platform-genai-mlops', description: 'LLMs, RAG, agents, MCP, GPU AKS, Azure AI Foundry vs Bedrock vs Vertex AI, MLflow, and LLMOps.' },
+  { id: '14-aws-and-gcp-platforms', level: 'L3', name: 'AWS & GCP Platforms', category: 'AWS & GCP', difficulty: 'Senior', folder: '14-aws-and-gcp-platforms', description: 'AWS & GCP core services, AKS vs EKS vs GKE, and Terraform multi-cloud portability.' },
+  { id: '15-system-design-and-architecture', level: 'L5', name: 'System Design & Architecture', category: 'System Design', difficulty: 'Architect', folder: '15-system-design-and-architecture', description: 'HIPAA AI Platform on Azure, production AKS platform, multi-region DR, zero-trust cloud, and Kafka blueprints.' },
+  { id: '16-production-troubleshooting', level: 'L4', name: 'Production Troubleshooting', category: 'Production Troubleshooting', difficulty: 'Senior', folder: '16-production-troubleshooting', description: 'Real-world incident playbooks with symptoms, investigation sequences, exact commands, and prevention.' },
+  { id: '17-wipro-project-deep-dive', level: 'L5', name: 'Wipro Healthcare Deep Dive', category: 'Case Studies', difficulty: 'Senior', folder: '17-wipro-project-deep-dive', description: '60s War Story flashcards, sanitized architecture, migrations, HIPAA security, AI platform, and leadership.' },
+  { id: '18-personal-projects', level: 'L3', name: 'Personal Projects (AI-Assisted)', category: 'Case Studies', difficulty: 'Intermediate', folder: '18-personal-projects', description: 'Spotin, Vochr, and AquaV deep dives honestly framed around architecture guidance, CI/CD, security, and testing.' },
+  { id: '19-interview-question-bank', level: 'L5', name: 'Interview Question Bank', category: 'Interview Practice', difficulty: 'Senior', folder: '19-interview-question-bank', description: 'Standalone Markdown question banks from Fresher to Architect (interactive simulator already live).' },
+  { id: '20-global-interview-preparation', level: 'L5', name: 'Global Interview Preparation', category: 'Global Careers', difficulty: 'Intermediate', folder: '20-global-interview-preparation', description: 'Hiring patterns across 13+ countries and official visa portals.' },
+  { id: '21-career-growth-and-future-tech', level: 'L6', name: 'Career Growth & Future Tech', category: 'Future Technologies', difficulty: 'Architect', folder: '21-career-growth-and-future-tech', description: 'Certifications, Backstage, Crossplane, eBPF/Cilium, Istio, Kyverno, and FinOps.' },
+  { id: 'labs', level: 'L2', name: 'Practical Hands-On Labs', category: 'Practical Labs', difficulty: 'Intermediate', folder: 'labs', description: 'Reproducible local-first and guarded cloud labs with cost warnings, validation, and cleanup steps.' },
+  { id: 'cheat-sheets', level: 'L1', name: 'Command Cheat Sheets', category: 'Revision', difficulty: 'Intermediate', folder: 'cheat-sheets', description: 'High-signal kubectl, Azure CLI, Terraform, Argo CD, Linux perf, TLS, Docker, Redis, and Kafka references.' },
+  { id: 'glossary', level: 'L0', name: 'Engineering Glossary', category: 'Revision', difficulty: 'Beginner', folder: 'glossary', description: 'Plain-English definitions of core DevOps, Cloud, Security, SRE, and AI Platform acronyms.' },
+  { id: 'governance', level: 'L0', name: 'Audit, Licenses & Provenance', category: 'Governance', difficulty: 'Beginner', folder: '', description: 'Audit report, honest content status, open-source licenses, provenance log, and 20-part quality standard.' },
 ];
 
 function walkMarkdown(dir, baseDir) {
@@ -163,6 +165,7 @@ function processFile(sourceAbsPath, relPath, moduleId, moduleDef) {
     moduleId,
     moduleName: moduleDef.name,
     category: moduleDef.category,
+    level: moduleDef.level,
     docType,
     difficulty,
     wordCount: words,
@@ -191,7 +194,19 @@ function processFile(sourceAbsPath, relPath, moduleId, moduleDef) {
 }
 
 // 1. Root governance markdown files
-const rootDocs = ['00-REPOSITORY-AUDIT.md', 'CONTENT-STATUS.md', 'SOURCE-INDEX.md', 'QUALITY-STANDARD.md'];
+const rootDocs = [
+  '00-REPOSITORY-AUDIT.md',
+  'CURRENT-STATE-AUDIT.md',
+  'UI-UX-REDESIGN-PLAN.md',
+  'CONTENT-GAP-ANALYSIS.md',
+  'FINAL-ARCHITECTURE.md',
+  'OPEN-SOURCE-RESOURCES.md',
+  'THIRD-PARTY-LICENSES.md',
+  'CONTENT-PROVENANCE.md',
+  'CONTENT-STATUS.md',
+  'SOURCE-INDEX.md',
+  'QUALITY-STANDARD.md',
+];
 const govDef = MODULE_DEFINITIONS.find((m) => m.id === 'governance');
 for (const file of rootDocs) {
   const full = path.join(ROOT, file);
@@ -217,6 +232,7 @@ const modules = MODULE_DEFINITIONS.map((m) => {
   const totalMinutes = modDocs.reduce((sum, d) => sum + d.estMinutes, 0);
   return {
     id: m.id,
+    level: m.level,
     name: m.name,
     category: m.category,
     difficulty: m.difficulty,

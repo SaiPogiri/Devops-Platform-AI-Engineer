@@ -1,11 +1,44 @@
 {
-  "generatedAt": "2026-12-29T09:11:41.347Z",
-  "totalDocs": 36,
-  "availableModules": 17,
-  "totalModules": 26,
+  "generatedAt": "2026-12-29T09:30:06.530Z",
+  "totalDocs": 61,
+  "availableModules": 28,
+  "totalModules": 28,
   "modules": [
     {
+      "id": "level-0-it-fundamentals",
+      "level": "L0",
+      "name": "Computer & IT Fundamentals",
+      "category": "IT Fundamentals",
+      "difficulty": "Beginner",
+      "description": "Zero-background introduction to hardware, OS, servers, APIs, databases, virtual machines, cloud computing, and SDLC.",
+      "docCount": 3,
+      "estMinutes": 6,
+      "status": "available",
+      "docIds": [
+        "level-0-it-fundamentals__01-computers-os-and-apps",
+        "level-0-it-fundamentals__02-servers-internet-apis-databases",
+        "level-0-it-fundamentals__03-vms-cloud-and-sdlc"
+      ]
+    },
+    {
+      "id": "level-1-foundations",
+      "level": "L1",
+      "name": "Technical Foundations",
+      "category": "Foundations",
+      "difficulty": "Beginner",
+      "description": "Git & GitHub, DNS, HTTP/HTTPS, TCP/IP, SSH, JSON, YAML, and SQL fundamentals.",
+      "docCount": 3,
+      "estMinutes": 6,
+      "status": "available",
+      "docIds": [
+        "level-1-foundations__01-git-and-github-from-zero",
+        "level-1-foundations__02-networking-dns-http-tcp-ssh",
+        "level-1-foundations__03-json-yaml-sql-basics"
+      ]
+    },
+    {
       "id": "00-start-here",
+      "level": "L0",
       "name": "Start Here & Roadmap",
       "category": "Foundation",
       "difficulty": "Beginner",
@@ -26,6 +59,7 @@
     },
     {
       "id": "01-linux-and-os",
+      "level": "L1",
       "name": "Linux & Operating Systems",
       "category": "Linux",
       "difficulty": "Intermediate",
@@ -39,68 +73,81 @@
     },
     {
       "id": "02-networking",
+      "level": "L1",
       "name": "Networking",
       "category": "Networking",
       "difficulty": "Intermediate",
       "description": "TCP/IP, DNS, TLS, CIDR, Azure networking, Application Gateway, WAF, packet analysis, and Kubernetes networking.",
-      "docCount": 0,
-      "estMinutes": 0,
-      "status": "planned",
-      "docIds": []
+      "docCount": 1,
+      "estMinutes": 2,
+      "status": "available",
+      "docIds": [
+        "02-networking__README"
+      ]
     },
     {
       "id": "03-azure-cloud",
+      "level": "L3",
       "name": "Azure Cloud",
       "category": "Azure",
       "difficulty": "Senior",
       "description": "Fundamentals to architect level: Landing Zones, Well-Architected Framework, Private Link, DR, and Cost Management.",
-      "docCount": 0,
-      "estMinutes": 0,
-      "status": "planned",
-      "docIds": []
+      "docCount": 1,
+      "estMinutes": 2,
+      "status": "available",
+      "docIds": [
+        "03-azure-cloud__README"
+      ]
     },
     {
       "id": "04-kubernetes-and-containers",
-      "name": "Kubernetes & AKS",
+      "level": "L2",
+      "name": "Docker, Kubernetes & AKS",
       "category": "Kubernetes and AKS",
       "difficulty": "Senior",
-      "description": "Docker, Kubernetes internals, AKS architecture, Azure CNI Overlay, Workload Identity, GPU node pools, and troubleshooting.",
-      "docCount": 2,
-      "estMinutes": 5,
+      "description": "Docker from zero to production, Kubernetes internals, AKS architecture, Workload Identity, Gateway API, and troubleshooting.",
+      "docCount": 3,
+      "estMinutes": 7,
       "status": "available",
       "docIds": [
         "04-kubernetes-and-containers__README",
-        "04-kubernetes-and-containers__aks-production-troubleshooting"
+        "04-kubernetes-and-containers__aks-production-troubleshooting",
+        "04-kubernetes-and-containers__docker-from-zero-to-production"
       ]
     },
     {
       "id": "05-infrastructure-as-code",
+      "level": "L3",
       "name": "Infrastructure as Code",
       "category": "Terraform",
       "difficulty": "Senior",
-      "description": "Terraform state, locking, modules, testing, drift detection, ARM Templates, and Azure Bicep.",
-      "docCount": 1,
-      "estMinutes": 2,
+      "description": "Terraform state, locking, modules, AKS production pack, drift detection, ARM Templates, and Azure Bicep.",
+      "docCount": 2,
+      "estMinutes": 4,
       "status": "available",
       "docIds": [
-        "05-infrastructure-as-code__README"
+        "05-infrastructure-as-code__README",
+        "05-infrastructure-as-code__ansible-fundamentals"
       ]
     },
     {
       "id": "06-cicd-engineering",
+      "level": "L2",
       "name": "CI/CD Engineering",
       "category": "CI/CD",
       "difficulty": "Intermediate",
-      "description": "Jenkins declarative/scripted pipelines, GitHub Actions, Azure DevOps, build optimization, and supply chain scanning.",
-      "docCount": 1,
-      "estMinutes": 2,
+      "description": "Jenkins declarative pipelines, Shared Libraries, GitHub Actions, Azure DevOps, and supply chain scanning.",
+      "docCount": 2,
+      "estMinutes": 4,
       "status": "available",
       "docIds": [
-        "06-cicd-engineering__README"
+        "06-cicd-engineering__README",
+        "06-cicd-engineering__azure-devops-and-gitlab-ci"
       ]
     },
     {
       "id": "07-gitops-and-argocd",
+      "level": "L3",
       "name": "GitOps & Argo CD",
       "category": "Argo CD",
       "difficulty": "Senior",
@@ -114,10 +161,11 @@
     },
     {
       "id": "08-devsecops-and-security",
+      "level": "L4",
       "name": "DevSecOps & Cloud Security",
       "category": "DevSecOps",
       "difficulty": "Senior",
-      "description": "SAST, DAST, SCA, Trivy, Checkov, SBOM, Zero Trust, HIPAA safeguards, and supply chain signing.",
+      "description": "SAST, DAST, SCA, Trivy, SBOM, Sigstore Cosign, Kyverno, Defender for Containers, and HIPAA safeguards.",
       "docCount": 2,
       "estMinutes": 8,
       "status": "available",
@@ -128,21 +176,25 @@
     },
     {
       "id": "09-identity-and-access-management",
+      "level": "L4",
       "name": "Identity & Access Management",
       "category": "IAM",
       "difficulty": "Senior",
       "description": "Microsoft Entra ID, Active Directory, Keycloak/RHBK 26, OAuth2/OIDC/PKCE, JWT, and Workload Identity.",
-      "docCount": 0,
-      "estMinutes": 0,
-      "status": "planned",
-      "docIds": []
+      "docCount": 1,
+      "estMinutes": 2,
+      "status": "available",
+      "docIds": [
+        "09-identity-and-access-management__README"
+      ]
     },
     {
       "id": "10-api-management-and-microservices",
+      "level": "L4",
       "name": "API Management & Microservices",
       "category": "API Management",
       "difficulty": "Senior",
-      "description": "Azure APIM, JWT validation, rate limiting, resilience patterns, Kafka/KRaft, Redis, and Java 8 to 21 modernization.",
+      "description": "Azure APIM AI Gateway XML policies, JWT validation, semantic caching, Kafka/KRaft, Redis, and Java 8 to 21.",
       "docCount": 1,
       "estMinutes": 4,
       "status": "available",
@@ -152,17 +204,21 @@
     },
     {
       "id": "11-sre-and-observability",
+      "level": "L4",
       "name": "SRE & Observability",
       "category": "SRE",
       "difficulty": "Senior",
       "description": "SLIs/SLOs, error budgets, burn-rate alerts, OpenTelemetry, Prometheus, Grafana, Azure Monitor, and postmortems.",
-      "docCount": 0,
-      "estMinutes": 0,
-      "status": "planned",
-      "docIds": []
+      "docCount": 1,
+      "estMinutes": 2,
+      "status": "available",
+      "docIds": [
+        "11-sre-and-observability__README"
+      ]
     },
     {
       "id": "12-programming-and-automation",
+      "level": "L1",
       "name": "Programming & Automation",
       "category": "Programming",
       "difficulty": "Intermediate",
@@ -176,32 +232,39 @@
     },
     {
       "id": "13-ai-platform-genai-mlops",
+      "level": "L6",
       "name": "AI Platform, GenAI & MLOps",
       "category": "AI Platform Engineering",
       "difficulty": "Architect",
       "description": "LLMs, RAG, agents, MCP, GPU AKS, Azure AI Foundry vs Bedrock vs Vertex AI, MLflow, and LLMOps.",
-      "docCount": 0,
-      "estMinutes": 0,
-      "status": "planned",
-      "docIds": []
+      "docCount": 1,
+      "estMinutes": 2,
+      "status": "available",
+      "docIds": [
+        "13-ai-platform-genai-mlops__README"
+      ]
     },
     {
       "id": "14-aws-and-gcp-platforms",
+      "level": "L3",
       "name": "AWS & GCP Platforms",
       "category": "AWS & GCP",
       "difficulty": "Senior",
       "description": "AWS & GCP core services, AKS vs EKS vs GKE, and Terraform multi-cloud portability.",
-      "docCount": 0,
-      "estMinutes": 0,
-      "status": "planned",
-      "docIds": []
+      "docCount": 1,
+      "estMinutes": 2,
+      "status": "available",
+      "docIds": [
+        "14-aws-and-gcp-platforms__README"
+      ]
     },
     {
       "id": "15-system-design-and-architecture",
+      "level": "L5",
       "name": "System Design & Architecture",
       "category": "System Design",
       "difficulty": "Architect",
-      "description": "Production AKS platform, multi-region DR, zero-trust cloud, GitOps, observability, and Kafka blueprints.",
+      "description": "HIPAA AI Platform on Azure, production AKS platform, multi-region DR, zero-trust cloud, and Kafka blueprints.",
       "docCount": 2,
       "estMinutes": 4,
       "status": "available",
@@ -212,6 +275,7 @@
     },
     {
       "id": "16-production-troubleshooting",
+      "level": "L4",
       "name": "Production Troubleshooting",
       "category": "Production Troubleshooting",
       "difficulty": "Senior",
@@ -225,10 +289,11 @@
     },
     {
       "id": "17-wipro-project-deep-dive",
+      "level": "L5",
       "name": "Wipro Healthcare Deep Dive",
-      "category": "Wipro Project Deep Dive",
+      "category": "Case Studies",
       "difficulty": "Senior",
-      "description": "Elevator pitches, sanitized architecture diagram, migrations, HIPAA security, AI platform, and 4-engineer leadership.",
+      "description": "60s War Story flashcards, sanitized architecture, migrations, HIPAA security, AI platform, and leadership.",
       "docCount": 2,
       "estMinutes": 10,
       "status": "available",
@@ -239,8 +304,9 @@
     },
     {
       "id": "18-personal-projects",
+      "level": "L3",
       "name": "Personal Projects (AI-Assisted)",
-      "category": "Personal Projects",
+      "category": "Case Studies",
       "difficulty": "Intermediate",
       "description": "Spotin, Vochr, and AquaV deep dives honestly framed around architecture guidance, CI/CD, security, and testing.",
       "docCount": 3,
@@ -254,39 +320,49 @@
     },
     {
       "id": "19-interview-question-bank",
+      "level": "L5",
       "name": "Interview Question Bank",
       "category": "Interview Practice",
       "difficulty": "Senior",
       "description": "Standalone Markdown question banks from Fresher to Architect (interactive simulator already live).",
-      "docCount": 0,
-      "estMinutes": 0,
-      "status": "planned",
-      "docIds": []
+      "docCount": 1,
+      "estMinutes": 2,
+      "status": "available",
+      "docIds": [
+        "19-interview-question-bank__README"
+      ]
     },
     {
       "id": "20-global-interview-preparation",
+      "level": "L5",
       "name": "Global Interview Preparation",
-      "category": "Global Interview Preparation",
+      "category": "Global Careers",
       "difficulty": "Intermediate",
       "description": "Hiring patterns across 13+ countries and official visa portals.",
-      "docCount": 0,
-      "estMinutes": 0,
-      "status": "planned",
-      "docIds": []
+      "docCount": 1,
+      "estMinutes": 2,
+      "status": "available",
+      "docIds": [
+        "20-global-interview-preparation__README"
+      ]
     },
     {
       "id": "21-career-growth-and-future-tech",
+      "level": "L6",
       "name": "Career Growth & Future Tech",
       "category": "Future Technologies",
       "difficulty": "Architect",
       "description": "Certifications, Backstage, Crossplane, eBPF/Cilium, Istio, Kyverno, and FinOps.",
-      "docCount": 0,
-      "estMinutes": 0,
-      "status": "planned",
-      "docIds": []
+      "docCount": 1,
+      "estMinutes": 2,
+      "status": "available",
+      "docIds": [
+        "21-career-growth-and-future-tech__README"
+      ]
     },
     {
       "id": "labs",
+      "level": "L2",
       "name": "Practical Hands-On Labs",
       "category": "Practical Labs",
       "difficulty": "Intermediate",
@@ -302,6 +378,7 @@
     },
     {
       "id": "cheat-sheets",
+      "level": "L1",
       "name": "Command Cheat Sheets",
       "category": "Revision",
       "difficulty": "Intermediate",
@@ -315,6 +392,7 @@
     },
     {
       "id": "glossary",
+      "level": "L0",
       "name": "Engineering Glossary",
       "category": "Revision",
       "difficulty": "Beginner",
@@ -328,15 +406,23 @@
     },
     {
       "id": "governance",
-      "name": "Repository Audit & Governance",
+      "level": "L0",
+      "name": "Audit, Licenses & Provenance",
       "category": "Governance",
       "difficulty": "Beginner",
-      "description": "Audit report, honest content status tracker, official source index, and 20-part quality standard.",
-      "docCount": 5,
-      "estMinutes": 15,
+      "description": "Audit report, honest content status, open-source licenses, provenance log, and 20-part quality standard.",
+      "docCount": 12,
+      "estMinutes": 29,
       "status": "available",
       "docIds": [
         "00-REPOSITORY-AUDIT",
+        "CURRENT-STATE-AUDIT",
+        "UI-UX-REDESIGN-PLAN",
+        "CONTENT-GAP-ANALYSIS",
+        "FINAL-ARCHITECTURE",
+        "OPEN-SOURCE-RESOURCES",
+        "THIRD-PARTY-LICENSES",
+        "CONTENT-PROVENANCE",
         "CONTENT-STATUS",
         "SOURCE-INDEX",
         "QUALITY-STANDARD",
@@ -351,8 +437,9 @@
       "path": "00-REPOSITORY-AUDIT.md",
       "file": "content/files/00-REPOSITORY-AUDIT.md",
       "moduleId": "governance",
-      "moduleName": "Repository Audit & Governance",
+      "moduleName": "Audit, Licenses & Provenance",
       "category": "Governance",
+      "level": "L0",
       "docType": "governance",
       "difficulty": "Beginner",
       "wordCount": 819,
@@ -401,16 +488,262 @@
       "summary": "00 — Repository Audit Report Audit Date: 2026-12-29 Repository: SaiPogiri/Devops-Platform-AI-Engineer Owner: Pogiri Sai Venkata Narasimha Rao — Senior DevOps Engineer DevSecOps Azure Cloud & AI Platform Engineer Primary …"
     },
     {
+      "id": "CURRENT-STATE-AUDIT",
+      "title": "Current State Audit — DevOps, Cloud & Platform Engineering Learning University",
+      "path": "CURRENT-STATE-AUDIT.md",
+      "file": "content/files/CURRENT-STATE-AUDIT.md",
+      "moduleId": "governance",
+      "moduleName": "Audit, Licenses & Provenance",
+      "category": "Governance",
+      "level": "L0",
+      "docType": "note",
+      "difficulty": "Beginner",
+      "wordCount": 392,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "1. Repository & Hosting Stack",
+          "id": "1-repository-hosting-stack"
+        },
+        {
+          "level": 2,
+          "text": "2. Existing Content Inventory (Pre-University Transformation)",
+          "id": "2-existing-content-inventory-pre-university-transformation"
+        },
+        {
+          "level": 2,
+          "text": "3. Core Gaps Identified",
+          "id": "3-core-gaps-identified"
+        },
+        {
+          "level": 2,
+          "text": "4. What Must Be Preserved",
+          "id": "4-what-must-be-preserved"
+        }
+      ],
+      "urls": [],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Current State Audit — DevOps, Cloud & Platform Engineering Learning University Last audited: 2026-12-29 1. Repository & Hosting Stack - Frontend Framework: React 19 + TypeScript + Vite 7 + Tailwind CSS v4 (@custom-varian…"
+    },
+    {
+      "id": "UI-UX-REDESIGN-PLAN",
+      "title": "UI/UX Redesign Plan — Learning University",
+      "path": "UI-UX-REDESIGN-PLAN.md",
+      "file": "content/files/UI-UX-REDESIGN-PLAN.md",
+      "moduleId": "governance",
+      "moduleName": "Audit, Licenses & Provenance",
+      "category": "Governance",
+      "level": "L0",
+      "docType": "note",
+      "difficulty": "Beginner",
+      "wordCount": 365,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "1. Design Direction",
+          "id": "1-design-direction"
+        },
+        {
+          "level": 2,
+          "text": "2. Main Navigation (12 Clear Destinations)",
+          "id": "2-main-navigation-12-clear-destinations"
+        },
+        {
+          "level": 2,
+          "text": "3. Reading & Mobile Ergonomics",
+          "id": "3-reading-mobile-ergonomics"
+        }
+      ],
+      "urls": [],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "UI/UX Redesign Plan — Learning University 1. Design Direction - Identity: Cloud & DevOps Learning University — calm, structured, editorial technical education platform (inspired by developer docs & interactive academy pa…"
+    },
+    {
+      "id": "CONTENT-GAP-ANALYSIS",
+      "title": "Content Gap Analysis — Beginner to Architect Curriculum",
+      "path": "CONTENT-GAP-ANALYSIS.md",
+      "file": "content/files/CONTENT-GAP-ANALYSIS.md",
+      "moduleId": "governance",
+      "moduleName": "Audit, Licenses & Provenance",
+      "category": "Governance",
+      "level": "L0",
+      "docType": "note",
+      "difficulty": "Beginner",
+      "wordCount": 240,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Level-by-Level Coverage Audit",
+          "id": "level-by-level-coverage-audit"
+        }
+      ],
+      "urls": [],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Content Gap Analysis — Beginner to Architect Curriculum Last updated: 2026-12-29 Level-by-Level Coverage Audit Level Target Learner Existing Coverage Gap / Remaining Phases :--- :--- :--- :--- Level 0 — Computer & IT Fun…"
+    },
+    {
+      "id": "FINAL-ARCHITECTURE",
+      "title": "Final Architecture — DevOps, Cloud & Platform Engineering Learning University",
+      "path": "FINAL-ARCHITECTURE.md",
+      "file": "content/files/FINAL-ARCHITECTURE.md",
+      "moduleId": "governance",
+      "moduleName": "Audit, Licenses & Provenance",
+      "category": "Governance",
+      "level": "L0",
+      "docType": "note",
+      "difficulty": "Beginner",
+      "wordCount": 161,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "1. Static GitHub Pages Architecture",
+          "id": "1-static-github-pages-architecture"
+        },
+        {
+          "level": 2,
+          "text": "2. Adding a New Lesson (Zero Frontend Edits Required)",
+          "id": "2-adding-a-new-lesson-zero-frontend-edits-required"
+        },
+        {
+          "level": 2,
+          "text": "3. Data Structures",
+          "id": "3-data-structures"
+        }
+      ],
+      "urls": [],
+      "needsVerification": true,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Final Architecture — DevOps, Cloud & Platform Engineering Learning University 1. Static GitHub Pages Architecture 2. Adding a New Lesson (Zero Frontend Edits Required) 1. Drop a .md file inside any folder under interview…"
+    },
+    {
+      "id": "OPEN-SOURCE-RESOURCES",
+      "title": "Open-Source Learning Resources (Curated & Audited)",
+      "path": "OPEN-SOURCE-RESOURCES.md",
+      "file": "content/files/OPEN-SOURCE-RESOURCES.md",
+      "moduleId": "governance",
+      "moduleName": "Audit, Licenses & Provenance",
+      "category": "Governance",
+      "level": "L0",
+      "docType": "note",
+      "difficulty": "Beginner",
+      "wordCount": 295,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Official Vendor & Foundation Learning Portals",
+          "id": "official-vendor-foundation-learning-portals"
+        }
+      ],
+      "urls": [
+        "https://github.com/bregman-arie/devops-exercises",
+        "https://github.com/bregman-arie/devops-resources",
+        "https://github.com/MichaelCade/90DaysOfDevOps",
+        "https://github.com/NotHarshhaa/into-the-devops",
+        "https://github.com/kelseyhightower/kubernetes-the-hard-way",
+        "https://github.com/crypticani/the-devops-handbook",
+        "https://github.com/labex-labs/learn-devops-engineer",
+        "https://kubernetes.io/docs/tutorials/",
+        "https://learn.microsoft.com/en-us/training/",
+        "https://skillbuilder.aws/",
+        "https://www.cloudskillsboost.google/",
+        "https://developer.hashicorp.com/terraform/tutorials",
+        "https://docs.docker.com/get-started/",
+        "https://cheatsheetseries.owasp.org/",
+        "https://opentelemetry.io/docs/"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Open-Source Learning Resources (Curated & Audited) License Compliance Policy: We do not blindly copy external GitHub repositories. Repositories with missing licenses, unclear licenses, or NonCommercial/ShareAlike terms (…"
+    },
+    {
+      "id": "THIRD-PARTY-LICENSES",
+      "title": "Third-Party Licenses & Attribution Notice",
+      "path": "THIRD-PARTY-LICENSES.md",
+      "file": "content/files/THIRD-PARTY-LICENSES.md",
+      "moduleId": "governance",
+      "moduleName": "Audit, Licenses & Provenance",
+      "category": "Governance",
+      "level": "L0",
+      "docType": "note",
+      "difficulty": "Beginner",
+      "wordCount": 196,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "1. Software Dependencies (Runtime & Build)",
+          "id": "1-software-dependencies-runtime-build"
+        },
+        {
+          "level": 2,
+          "text": "2. Referenced External Educational Repositories",
+          "id": "2-referenced-external-educational-repositories"
+        },
+        {
+          "level": 2,
+          "text": "3. Official Documentation Links",
+          "id": "3-official-documentation-links"
+        }
+      ],
+      "urls": [
+        "https://github.com/MichaelCade/90DaysOfDevOps",
+        "https://github.com/kelseyhightower/kubernetes-the-hard-way",
+        "https://github.com/NotHarshhaa/into-the-devops",
+        "https://github.com/bregman-arie/devops-exercises",
+        "https://github.com/bregman-arie/devops-resources",
+        "https://github.com/crypticani/the-devops-handbook",
+        "https://github.com/labex-labs/learn-devops-engineer"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Third-Party Licenses & Attribution Notice This Learning University contains original educational explanations written for this repository alongside links to third-party open-source repositories and official vendor docume…"
+    },
+    {
+      "id": "CONTENT-PROVENANCE",
+      "title": "Content Provenance Log",
+      "path": "CONTENT-PROVENANCE.md",
+      "file": "content/files/CONTENT-PROVENANCE.md",
+      "moduleId": "governance",
+      "moduleName": "Audit, Licenses & Provenance",
+      "category": "Governance",
+      "level": "L0",
+      "docType": "note",
+      "difficulty": "Beginner",
+      "wordCount": 221,
+      "estMinutes": 2,
+      "headings": [],
+      "urls": [],
+      "needsVerification": true,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Content Provenance Log Every learning module in this repository tracks where its information originates so learners can audit freshness, licensing, and technical accuracy. Content Area Provenance Verification Basis :--- …"
+    },
+    {
       "id": "CONTENT-STATUS",
       "title": "Content Status Tracker",
       "path": "CONTENT-STATUS.md",
       "file": "content/files/CONTENT-STATUS.md",
       "moduleId": "governance",
-      "moduleName": "Repository Audit & Governance",
+      "moduleName": "Audit, Licenses & Provenance",
       "category": "Governance",
+      "level": "L0",
       "docType": "governance",
       "difficulty": "Beginner",
-      "wordCount": 744,
+      "wordCount": 764,
       "estMinutes": 4,
       "headings": [
         {
@@ -430,13 +763,13 @@
         },
         {
           "level": 2,
-          "text": "Application Integration Status",
-          "id": "application-integration-status"
+          "text": "University Transformation Status (Phases A–J)",
+          "id": "university-transformation-status-phases-aj"
         },
         {
           "level": 2,
-          "text": "Exact Next Task to Resume",
-          "id": "exact-next-task-to-resume"
+          "text": "Continuous Maintenance",
+          "id": "continuous-maintenance"
         }
       ],
       "urls": [],
@@ -451,8 +784,9 @@
       "path": "SOURCE-INDEX.md",
       "file": "content/files/SOURCE-INDEX.md",
       "moduleId": "governance",
-      "moduleName": "Repository Audit & Governance",
+      "moduleName": "Audit, Licenses & Provenance",
       "category": "Governance",
+      "level": "L0",
       "docType": "governance",
       "difficulty": "Beginner",
       "wordCount": 695,
@@ -606,8 +940,9 @@
       "path": "QUALITY-STANDARD.md",
       "file": "content/files/QUALITY-STANDARD.md",
       "moduleId": "governance",
-      "moduleName": "Repository Audit & Governance",
+      "moduleName": "Audit, Licenses & Provenance",
       "category": "Governance",
+      "level": "L0",
       "docType": "governance",
       "difficulty": "Beginner",
       "wordCount": 485,
@@ -648,6 +983,7 @@
       "moduleId": "00-start-here",
       "moduleName": "Start Here & Roadmap",
       "category": "Foundation",
+      "level": "L0",
       "docType": "note",
       "difficulty": "Beginner",
       "wordCount": 628,
@@ -695,6 +1031,7 @@
       "moduleId": "00-start-here",
       "moduleName": "Start Here & Roadmap",
       "category": "Foundation",
+      "level": "L0",
       "docType": "note",
       "difficulty": "Beginner",
       "wordCount": 545,
@@ -740,6 +1077,7 @@
       "moduleId": "00-start-here",
       "moduleName": "Start Here & Roadmap",
       "category": "Foundation",
+      "level": "L0",
       "docType": "note",
       "difficulty": "Beginner",
       "wordCount": 878,
@@ -810,6 +1148,7 @@
       "moduleId": "00-start-here",
       "moduleName": "Start Here & Roadmap",
       "category": "Foundation",
+      "level": "L0",
       "docType": "note",
       "difficulty": "Beginner",
       "wordCount": 339,
@@ -845,6 +1184,7 @@
       "moduleId": "00-start-here",
       "moduleName": "Start Here & Roadmap",
       "category": "Foundation",
+      "level": "L0",
       "docType": "note",
       "difficulty": "Beginner",
       "wordCount": 178,
@@ -875,6 +1215,7 @@
       "moduleId": "00-start-here",
       "moduleName": "Start Here & Roadmap",
       "category": "Foundation",
+      "level": "L0",
       "docType": "note",
       "difficulty": "Beginner",
       "wordCount": 1067,
@@ -915,6 +1256,7 @@
       "moduleId": "00-start-here",
       "moduleName": "Start Here & Roadmap",
       "category": "Foundation",
+      "level": "L0",
       "docType": "note",
       "difficulty": "Beginner",
       "wordCount": 517,
@@ -950,6 +1292,7 @@
       "moduleId": "00-start-here",
       "moduleName": "Start Here & Roadmap",
       "category": "Foundation",
+      "level": "L0",
       "docType": "note",
       "difficulty": "Beginner",
       "wordCount": 487,
@@ -1000,6 +1343,7 @@
       "moduleId": "01-linux-and-os",
       "moduleName": "Linux & Operating Systems",
       "category": "Linux",
+      "level": "L1",
       "docType": "note",
       "difficulty": "Intermediate",
       "wordCount": 160,
@@ -1037,13 +1381,134 @@
       "summary": "Linux & Windows Server Operations Resume Alignment: Daily production troubleshooting across Linux (Ubuntu/CentOS) AKS nodes/VMs and Windows Server scheduled jobs/IIS/services migrated toward AKS containers. 1. The USE Me…"
     },
     {
+      "id": "02-networking__README",
+      "title": "Computer & Cloud Networking (Beginner to Senior Production)",
+      "path": "02-networking/README.md",
+      "file": "content/files/02-networking__README.md",
+      "moduleId": "02-networking",
+      "moduleName": "Networking",
+      "category": "Networking",
+      "level": "L1",
+      "docType": "note",
+      "difficulty": "Intermediate",
+      "wordCount": 389,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Learning Objectives",
+          "id": "learning-objectives"
+        },
+        {
+          "level": 2,
+          "text": "1. Beginner Analogy: Postal Mail vs. Packets",
+          "id": "1-beginner-analogy-postal-mail-vs-packets"
+        },
+        {
+          "level": 2,
+          "text": "2. CIDR Subnetting Cheat Sheet (Fast Mental Math)",
+          "id": "2-cidr-subnetting-cheat-sheet-fast-mental-math"
+        },
+        {
+          "level": 2,
+          "text": "3. Azure Global & Regional Traffic Architecture",
+          "id": "3-azure-global-regional-traffic-architecture"
+        },
+        {
+          "level": 2,
+          "text": "4. Production Packet & DNS Troubleshooting",
+          "id": "4-production-packet-dns-troubleshooting"
+        },
+        {
+          "level": 2,
+          "text": "5. Security & Interview Questions",
+          "id": "5-security-interview-questions"
+        },
+        {
+          "level": 2,
+          "text": "Official References",
+          "id": "official-references"
+        }
+      ],
+      "urls": [
+        "https://learn.microsoft.com/en-us/azure/virtual-network/",
+        "https://learn.microsoft.com/en-us/azure/private-link/",
+        "https://docs.cilium.io/"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Computer & Cloud Networking (Beginner to Senior Production) Level 1–4 · Prerequisites: Level 0.2 & Level 1.2 · Estimated Time: 25 minutes Learning Objectives 1. Trace packet flow through OSI / TCP-IP layers , CIDR subnet…"
+    },
+    {
+      "id": "03-azure-cloud__README",
+      "title": "Microsoft Azure Cloud Architecture (Fundamentals to Architect)",
+      "path": "03-azure-cloud/README.md",
+      "file": "content/files/03-azure-cloud__README.md",
+      "moduleId": "03-azure-cloud",
+      "moduleName": "Azure Cloud",
+      "category": "Azure",
+      "level": "L3",
+      "docType": "note",
+      "difficulty": "Senior",
+      "wordCount": 476,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Learning Objectives",
+          "id": "learning-objectives"
+        },
+        {
+          "level": 2,
+          "text": "1. Core Azure Building Blocks",
+          "id": "1-core-azure-building-blocks"
+        },
+        {
+          "level": 2,
+          "text": "2. Azure Landing Zone (Hub-Spoke)",
+          "id": "2-azure-landing-zone-hub-spoke"
+        },
+        {
+          "level": 2,
+          "text": "3. Well-Architected Framework (5 Pillars)",
+          "id": "3-well-architected-framework-5-pillars"
+        },
+        {
+          "level": 2,
+          "text": "4. Disaster Recovery Backup Strategies (Cost vs. Speed)",
+          "id": "4-disaster-recovery-backup-strategies-cost-vs-speed"
+        },
+        {
+          "level": 2,
+          "text": "5. High-Signal Interview Questions",
+          "id": "5-high-signal-interview-questions"
+        },
+        {
+          "level": 2,
+          "text": "Official References",
+          "id": "official-references"
+        }
+      ],
+      "urls": [
+        "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/",
+        "https://learn.microsoft.com/en-us/azure/well-architected/",
+        "https://learn.microsoft.com/en-us/azure/cost-management-billing/"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Microsoft Azure Cloud Architecture (Fundamentals to Architect) Level 3–5 · Prerequisites: Level 0–1 · Estimated Time: 24 minutes Learning Objectives 1. Map core Azure services to real production responsibilities ( Comput…"
+    },
+    {
       "id": "04-kubernetes-and-containers__README",
       "title": "FastAPI AI Agent — Production AKS Manifests & Gateway API",
       "path": "04-kubernetes-and-containers/README.md",
       "file": "content/files/04-kubernetes-and-containers__README.md",
       "moduleId": "04-kubernetes-and-containers",
-      "moduleName": "Kubernetes & AKS",
+      "moduleName": "Docker, Kubernetes & AKS",
       "category": "Kubernetes and AKS",
+      "level": "L2",
       "docType": "note",
       "difficulty": "Senior",
       "wordCount": 146,
@@ -1081,8 +1546,9 @@
       "path": "04-kubernetes-and-containers/aks-production-troubleshooting.md",
       "file": "content/files/04-kubernetes-and-containers__aks-production-troubleshooting.md",
       "moduleId": "04-kubernetes-and-containers",
-      "moduleName": "Kubernetes & AKS",
+      "moduleName": "Docker, Kubernetes & AKS",
       "category": "Kubernetes and AKS",
+      "level": "L2",
       "docType": "note",
       "difficulty": "Senior",
       "wordCount": 696,
@@ -1172,6 +1638,80 @@
       "summary": "04 — AKS Architecture & Production Troubleshooting (Flagship Guide) Module Status: Partially Completed flagship deep dive. Full Docker internals and general Kubernetes workload chapters will follow in Phase 2. --- 1. Wha…"
     },
     {
+      "id": "04-kubernetes-and-containers__docker-from-zero-to-production",
+      "title": "Docker from Zero to Production (Complete 21-Point Guide)",
+      "path": "04-kubernetes-and-containers/docker-from-zero-to-production.md",
+      "file": "content/files/04-kubernetes-and-containers__docker-from-zero-to-production.md",
+      "moduleId": "04-kubernetes-and-containers",
+      "moduleName": "Docker, Kubernetes & AKS",
+      "category": "Kubernetes and AKS",
+      "level": "L2",
+      "docType": "note",
+      "difficulty": "Senior",
+      "wordCount": 482,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "1–3. The Problem Before Docker: \"It Works on My Machine!\"",
+          "id": "13-the-problem-before-docker-it-works-on-my-machine"
+        },
+        {
+          "level": 2,
+          "text": "4–6. Virtual Machines vs. Containerization vs. Docker",
+          "id": "46-virtual-machines-vs-containerization-vs-docker"
+        },
+        {
+          "level": 2,
+          "text": "7–9. Internal Architecture & Why Companies Use Docker",
+          "id": "79-internal-architecture-why-companies-use-docker"
+        },
+        {
+          "level": 2,
+          "text": "10–12. Images, Containers, Dockerfiles, Layers & Caching",
+          "id": "1012-images-containers-dockerfiles-layers-caching"
+        },
+        {
+          "level": 2,
+          "text": "13–14. Volumes & Networks",
+          "id": "1314-volumes-networks"
+        },
+        {
+          "level": 2,
+          "text": "15–17. Production Multi-Stage Dockerfile (Security-Hardened!)",
+          "id": "1517-production-multi-stage-dockerfile-security-hardened"
+        },
+        {
+          "level": 2,
+          "text": "18. Essential Commands & Docker Compose",
+          "id": "18-essential-commands-docker-compose"
+        },
+        {
+          "level": 2,
+          "text": "19. Troubleshooting Checklist",
+          "id": "19-troubleshooting-checklist"
+        },
+        {
+          "level": 2,
+          "text": "20–21. Security, Production & Interview Questions",
+          "id": "2021-security-production-interview-questions"
+        },
+        {
+          "level": 2,
+          "text": "Official References",
+          "id": "official-references"
+        }
+      ],
+      "urls": [
+        "https://docs.docker.com/get-started/",
+        "https://docs.docker.com/build/building/best-practices/"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Docker from Zero to Production (Complete 21-Point Guide) Level 2–3 — DevOps & Containerization · Prerequisites: Level 0 & Level 1 · Estimated Time: 28 minutes 1–3. The Problem Before Docker: \"It Works on My Machine!\" An …"
+    },
+    {
       "id": "05-infrastructure-as-code__README",
       "title": "Terraform & Infrastructure as Code (Azure AKS Production Pack)",
       "path": "05-infrastructure-as-code/README.md",
@@ -1179,6 +1719,7 @@
       "moduleId": "05-infrastructure-as-code",
       "moduleName": "Infrastructure as Code",
       "category": "Terraform",
+      "level": "L3",
       "docType": "note",
       "difficulty": "Senior",
       "wordCount": 298,
@@ -1217,6 +1758,49 @@
       "summary": "Terraform & Infrastructure as Code (Azure AKS Production Pack) Status: Reference architecture templates (Needs Hands-On Validation — never apply directly to production without terraform plan review, remote backend setup,…"
     },
     {
+      "id": "05-infrastructure-as-code__ansible-fundamentals",
+      "title": "Ansible Fundamentals (Configuration Management vs. Terraform)",
+      "path": "05-infrastructure-as-code/ansible-fundamentals.md",
+      "file": "content/files/05-infrastructure-as-code__ansible-fundamentals.md",
+      "moduleId": "05-infrastructure-as-code",
+      "moduleName": "Infrastructure as Code",
+      "category": "Terraform",
+      "level": "L3",
+      "docType": "note",
+      "difficulty": "Senior",
+      "wordCount": 132,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "1. Terraform vs. Ansible (Classic Interview Question)",
+          "id": "1-terraform-vs-ansible-classic-interview-question"
+        },
+        {
+          "level": 2,
+          "text": "2. Minimal Idempotent Playbook Example",
+          "id": "2-minimal-idempotent-playbook-example"
+        },
+        {
+          "level": 2,
+          "text": "3. Security Best Practices",
+          "id": "3-security-best-practices"
+        },
+        {
+          "level": 2,
+          "text": "Official References",
+          "id": "official-references"
+        }
+      ],
+      "urls": [
+        "https://docs.ansible.com/"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Ansible Fundamentals (Configuration Management vs. Terraform) Level 3 · Prerequisites: Level 1 SSH & YAML · Estimated Time: 14 minutes 1. Terraform vs. Ansible (Classic Interview Question) - Terraform (Provisioning / Imm…"
+    },
+    {
       "id": "06-cicd-engineering__README",
       "title": "Jenkins, GitHub Actions & CI/CD Engineering",
       "path": "06-cicd-engineering/README.md",
@@ -1224,6 +1808,7 @@
       "moduleId": "06-cicd-engineering",
       "moduleName": "CI/CD Engineering",
       "category": "CI/CD",
+      "level": "L2",
       "docType": "note",
       "difficulty": "Intermediate",
       "wordCount": 329,
@@ -1266,6 +1851,50 @@
       "summary": "Jenkins, GitHub Actions & CI/CD Engineering Resume Alignment: Covers Wipro production pipelines for Java 21 / Maven , npm , MSBuild (.NET) , and Python microservices with SonarQube , Fortify , Black Duck , Trivy , ACR , …"
     },
     {
+      "id": "06-cicd-engineering__azure-devops-and-gitlab-ci",
+      "title": "Azure DevOps Pipelines & GitLab CI/CD Essentials",
+      "path": "06-cicd-engineering/azure-devops-and-gitlab-ci.md",
+      "file": "content/files/06-cicd-engineering__azure-devops-and-gitlab-ci.md",
+      "moduleId": "06-cicd-engineering",
+      "moduleName": "CI/CD Engineering",
+      "category": "CI/CD",
+      "level": "L2",
+      "docType": "note",
+      "difficulty": "Intermediate",
+      "wordCount": 110,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "1. Azure DevOps YAML Pattern (Passwordless Workload Identity)",
+          "id": "1-azure-devops-yaml-pattern-passwordless-workload-identity"
+        },
+        {
+          "level": 2,
+          "text": "2. GitLab CI/CD Pattern (.gitlab-ci.yml)",
+          "id": "2-gitlab-cicd-pattern-gitlab-ciyml"
+        },
+        {
+          "level": 2,
+          "text": "3. Key Portability Insight",
+          "id": "3-key-portability-insight"
+        },
+        {
+          "level": 2,
+          "text": "Official References",
+          "id": "official-references"
+        }
+      ],
+      "urls": [
+        "https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/",
+        "https://docs.gitlab.com/ci/"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Azure DevOps Pipelines & GitLab CI/CD Essentials Level 2–3 · Prerequisites: 06-cicd-engineering/README.md · Estimated Time: 14 minutes 1. Azure DevOps YAML Pattern (Passwordless Workload Identity) 2. GitLab CI/CD Pattern…"
+    },
+    {
       "id": "07-gitops-and-argocd__README",
       "title": "GitOps & Argo CD (Scaling 100+ Microservices)",
       "path": "07-gitops-and-argocd/README.md",
@@ -1273,6 +1902,7 @@
       "moduleId": "07-gitops-and-argocd",
       "moduleName": "GitOps & Argo CD",
       "category": "Argo CD",
+      "level": "L3",
       "docType": "note",
       "difficulty": "Senior",
       "wordCount": 177,
@@ -1321,6 +1951,7 @@
       "moduleId": "08-devsecops-and-security",
       "moduleName": "DevSecOps & Cloud Security",
       "category": "DevSecOps",
+      "level": "L4",
       "docType": "note",
       "difficulty": "Senior",
       "wordCount": 1253,
@@ -1422,6 +2053,7 @@
       "moduleId": "08-devsecops-and-security",
       "moduleName": "DevSecOps & Cloud Security",
       "category": "DevSecOps",
+      "level": "L4",
       "docType": "note",
       "difficulty": "Senior",
       "wordCount": 224,
@@ -1469,6 +2101,66 @@
       "summary": "Microsoft Defender for Containers & AKS Runtime Security 1. Architecture Components Microsoft Defender for Containers protects the entire container lifecycle across AKS, ACR, and multi-cloud clusters (EKS/GKE via Azure A…"
     },
     {
+      "id": "09-identity-and-access-management__README",
+      "title": "Identity & Access Management (IAM), OAuth2, OIDC, Entra ID & Keycloak / RHBK 26",
+      "path": "09-identity-and-access-management/README.md",
+      "file": "content/files/09-identity-and-access-management__README.md",
+      "moduleId": "09-identity-and-access-management",
+      "moduleName": "Identity & Access Management",
+      "category": "IAM",
+      "level": "L4",
+      "docType": "note",
+      "difficulty": "Senior",
+      "wordCount": 350,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Learning Objectives",
+          "id": "learning-objectives"
+        },
+        {
+          "level": 2,
+          "text": "1. Plain-English Analogy: Airport Security",
+          "id": "1-plain-english-analogy-airport-security"
+        },
+        {
+          "level": 2,
+          "text": "2. OAuth 2.0 + OIDC Authorization Code Flow (with PKCE)",
+          "id": "2-oauth-20-oidc-authorization-code-flow-with-pkce"
+        },
+        {
+          "level": 2,
+          "text": "3. Anatomy of a JWT (Never Put Secrets Inside!)",
+          "id": "3-anatomy-of-a-jwt-never-put-secrets-inside"
+        },
+        {
+          "level": 2,
+          "text": "4. Entra ID vs. Keycloak / Red Hat Build of Keycloak (RHBK 26)",
+          "id": "4-entra-id-vs-keycloak-red-hat-build-of-keycloak-rhbk-26"
+        },
+        {
+          "level": 2,
+          "text": "5. Production Security Rules & Common Mistakes",
+          "id": "5-production-security-rules-common-mistakes"
+        },
+        {
+          "level": 2,
+          "text": "Official References",
+          "id": "official-references"
+        }
+      ],
+      "urls": [
+        "https://learn.microsoft.com/en-us/entra/identity/",
+        "https://docs.redhat.com/en/documentation/red_hat_build_of_keycloak/",
+        "https://cheatsheetseries.owasp.org/"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Identity & Access Management (IAM), OAuth2, OIDC, Entra ID & Keycloak / RHBK 26 Level 4 · Prerequisites: Level 1.2 (HTTP/TLS) · Estimated Time: 22 minutes Learning Objectives 1. Clearly distinguish Authentication (AuthN)…"
+    },
+    {
       "id": "10-api-management-and-microservices__README",
       "title": "Azure API Management (APIM), AI Gateway & Microservices",
       "path": "10-api-management-and-microservices/README.md",
@@ -1476,6 +2168,7 @@
       "moduleId": "10-api-management-and-microservices",
       "moduleName": "API Management & Microservices",
       "category": "API Management",
+      "level": "L4",
       "docType": "note",
       "difficulty": "Senior",
       "wordCount": 868,
@@ -1526,6 +2219,61 @@
       "summary": "Azure API Management (APIM), AI Gateway & Microservices Resume Alignment: Directly aligned with Wipro US Healthcare (Medicare Advantage / HIPAA) experience configuring Azure APIM policies for JWT validation, claims verif…"
     },
     {
+      "id": "11-sre-and-observability__README",
+      "title": "SRE, Observability & Incident Management",
+      "path": "11-sre-and-observability/README.md",
+      "file": "content/files/11-sre-and-observability__README.md",
+      "moduleId": "11-sre-and-observability",
+      "moduleName": "SRE & Observability",
+      "category": "SRE",
+      "level": "L4",
+      "docType": "note",
+      "difficulty": "Senior",
+      "wordCount": 292,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Learning Objectives",
+          "id": "learning-objectives"
+        },
+        {
+          "level": 2,
+          "text": "1. SLI vs. SLO vs. SLA vs. Error Budget",
+          "id": "1-sli-vs-slo-vs-sla-vs-error-budget"
+        },
+        {
+          "level": 2,
+          "text": "2. The Modern Observability Stack (2026)",
+          "id": "2-the-modern-observability-stack-2026"
+        },
+        {
+          "level": 2,
+          "text": "3. Useful PromQL & KQL Snippets",
+          "id": "3-useful-promql-kql-snippets"
+        },
+        {
+          "level": 2,
+          "text": "4. Incident Command & Blameless Postmortem Checklist",
+          "id": "4-incident-command-blameless-postmortem-checklist"
+        },
+        {
+          "level": 2,
+          "text": "Official References",
+          "id": "official-references"
+        }
+      ],
+      "urls": [
+        "https://sre.google/books/",
+        "https://opentelemetry.io/docs/",
+        "https://prometheus.io/docs/introduction/overview/"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "SRE, Observability & Incident Management Level 4–5 · Prerequisites: Level 1 Linux & Networking, AKS basics · Estimated Time: 24 minutes Learning Objectives 1. Define SLI, SLO, SLA, and Error Budget with concrete examples…"
+    },
+    {
       "id": "12-programming-and-automation__README",
       "title": "Programming & Automation (Bash, PowerShell & Python)",
       "path": "12-programming-and-automation/README.md",
@@ -1533,6 +2281,7 @@
       "moduleId": "12-programming-and-automation",
       "moduleName": "Programming & Automation",
       "category": "Programming",
+      "level": "L1",
       "docType": "note",
       "difficulty": "Intermediate",
       "wordCount": 174,
@@ -1561,6 +2310,111 @@
       "summary": "Programming & Automation (Bash, PowerShell & Python) Interview Focus: Clean, defensive, idempotent operational scripts — error handling (set -euo pipefail, try/catch, timeouts), zero hardcoded credentials, and structured…"
     },
     {
+      "id": "13-ai-platform-genai-mlops__README",
+      "title": "AI Platform Engineering, GenAI, MLOps & LLMOps",
+      "path": "13-ai-platform-genai-mlops/README.md",
+      "file": "content/files/13-ai-platform-genai-mlops__README.md",
+      "moduleId": "13-ai-platform-genai-mlops",
+      "moduleName": "AI Platform, GenAI & MLOps",
+      "category": "AI Platform Engineering",
+      "level": "L6",
+      "docType": "note",
+      "difficulty": "Architect",
+      "wordCount": 352,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Learning Objectives",
+          "id": "learning-objectives"
+        },
+        {
+          "level": 2,
+          "text": "1. Plain-English Glossary of AI Infrastructure",
+          "id": "1-plain-english-glossary-of-ai-infrastructure"
+        },
+        {
+          "level": 2,
+          "text": "2. Production RAG & Agent Architecture",
+          "id": "2-production-rag-agent-architecture"
+        },
+        {
+          "level": 2,
+          "text": "3. Managed AI Platforms Compared",
+          "id": "3-managed-ai-platforms-compared"
+        },
+        {
+          "level": 2,
+          "text": "4. GPU Node Pool & MLOps/LLMOps Best Practices",
+          "id": "4-gpu-node-pool-mlopsllmops-best-practices"
+        },
+        {
+          "level": 2,
+          "text": "Official References",
+          "id": "official-references"
+        }
+      ],
+      "urls": [
+        "https://learn.microsoft.com/en-us/azure/ai-foundry/",
+        "https://mlflow.org/docs/latest/index.html",
+        "https://learn.microsoft.com/en-us/azure/aks/gpu-cluster"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "AI Platform Engineering, GenAI, MLOps & LLMOps Level 6 — Specialist & Architect · Prerequisites: AKS, APIM AI Gateway, Security & Observability · Estimated Time: 25 minutes Learning Objectives 1. Explain LLMs, Tokens, Em…"
+    },
+    {
+      "id": "14-aws-and-gcp-platforms__README",
+      "title": "AWS & Google Cloud (GCP) — Multi-Cloud Comparison",
+      "path": "14-aws-and-gcp-platforms/README.md",
+      "file": "content/files/14-aws-and-gcp-platforms__README.md",
+      "moduleId": "14-aws-and-gcp-platforms",
+      "moduleName": "AWS & GCP Platforms",
+      "category": "AWS & GCP",
+      "level": "L3",
+      "docType": "note",
+      "difficulty": "Senior",
+      "wordCount": 333,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Learning Objectives",
+          "id": "learning-objectives"
+        },
+        {
+          "level": 2,
+          "text": "1. Azure ↔ AWS ↔ GCP Service Translation Table",
+          "id": "1-azure-aws-gcp-service-translation-table"
+        },
+        {
+          "level": 2,
+          "text": "2. AKS vs. EKS vs. GKE (Quick Interview Comparison)",
+          "id": "2-aks-vs-eks-vs-gke-quick-interview-comparison"
+        },
+        {
+          "level": 2,
+          "text": "3. Terraform Multi-Cloud Reality Check",
+          "id": "3-terraform-multi-cloud-reality-check"
+        },
+        {
+          "level": 2,
+          "text": "Official References",
+          "id": "official-references"
+        }
+      ],
+      "urls": [
+        "https://docs.aws.amazon.com/",
+        "https://docs.aws.amazon.com/eks/",
+        "https://cloud.google.com/kubernetes-engine/docs"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "AWS & Google Cloud (GCP) — Multi-Cloud Comparison Level 3–4 · Prerequisites: Azure Cloud fundamentals (03-azure-cloud/) · Estimated Time: 20 minutes Learning Objectives 1. Translate Azure concepts rapidly into AWS and GC…"
+    },
+    {
       "id": "15-system-design-and-architecture__README",
       "title": "15 — System Design & Architecture Blueprints",
       "path": "15-system-design-and-architecture/README.md",
@@ -1568,6 +2422,7 @@
       "moduleId": "15-system-design-and-architecture",
       "moduleName": "System Design & Architecture",
       "category": "System Design",
+      "level": "L5",
       "docType": "system-design",
       "difficulty": "Architect",
       "wordCount": 452,
@@ -1638,6 +2493,7 @@
       "moduleId": "15-system-design-and-architecture",
       "moduleName": "System Design & Architecture",
       "category": "System Design",
+      "level": "L5",
       "docType": "system-design",
       "difficulty": "Architect",
       "wordCount": 407,
@@ -1682,6 +2538,7 @@
       "moduleId": "16-production-troubleshooting",
       "moduleName": "Production Troubleshooting",
       "category": "Production Troubleshooting",
+      "level": "L4",
       "docType": "troubleshooting",
       "difficulty": "Senior",
       "wordCount": 1042,
@@ -1756,7 +2613,8 @@
       "file": "content/files/17-wipro-project-deep-dive__README.md",
       "moduleId": "17-wipro-project-deep-dive",
       "moduleName": "Wipro Healthcare Deep Dive",
-      "category": "Wipro Project Deep Dive",
+      "category": "Case Studies",
+      "level": "L5",
       "docType": "project",
       "difficulty": "Senior",
       "wordCount": 1228,
@@ -1852,7 +2710,8 @@
       "file": "content/files/17-wipro-project-deep-dive__war-story-flashcards.md",
       "moduleId": "17-wipro-project-deep-dive",
       "moduleName": "Wipro Healthcare Deep Dive",
-      "category": "Wipro Project Deep Dive",
+      "category": "Case Studies",
+      "level": "L5",
       "docType": "project",
       "difficulty": "Senior",
       "wordCount": 766,
@@ -1912,7 +2771,8 @@
       "file": "content/files/18-personal-projects__aquav__README.md",
       "moduleId": "18-personal-projects",
       "moduleName": "Personal Projects (AI-Assisted)",
-      "category": "Personal Projects",
+      "category": "Case Studies",
+      "level": "L3",
       "docType": "project",
       "difficulty": "Intermediate",
       "wordCount": 452,
@@ -1965,7 +2825,8 @@
       "file": "content/files/18-personal-projects__spotin__README.md",
       "moduleId": "18-personal-projects",
       "moduleName": "Personal Projects (AI-Assisted)",
-      "category": "Personal Projects",
+      "category": "Case Studies",
+      "level": "L3",
       "docType": "project",
       "difficulty": "Intermediate",
       "wordCount": 439,
@@ -2018,7 +2879,8 @@
       "file": "content/files/18-personal-projects__vochr__README.md",
       "moduleId": "18-personal-projects",
       "moduleName": "Personal Projects (AI-Assisted)",
-      "category": "Personal Projects",
+      "category": "Case Studies",
+      "level": "L3",
       "docType": "project",
       "difficulty": "Intermediate",
       "wordCount": 460,
@@ -2064,13 +2926,148 @@
       "summary": "18.2 — Vochr (Independent AI-Assisted Prototype) Honest Ownership Framing: Vochr is a live personal prototype (private repo, available on request), NOT a commercial employment project. Application code was AI-generated. …"
     },
     {
+      "id": "19-interview-question-bank__README",
+      "title": "Complete DevOps, Cloud & Platform Interview Question Bank",
+      "path": "19-interview-question-bank/README.md",
+      "file": "content/files/19-interview-question-bank__README.md",
+      "moduleId": "19-interview-question-bank",
+      "moduleName": "Interview Question Bank",
+      "category": "Interview Practice",
+      "level": "L5",
+      "docType": "note",
+      "difficulty": "Senior",
+      "wordCount": 452,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Fresher / Level 0–1 (Foundations)",
+          "id": "fresher-level-01-foundations"
+        },
+        {
+          "level": 2,
+          "text": "Junior / Mid — Level 2–3 (Docker, CI/CD, Terraform, K8s)",
+          "id": "junior-mid-level-23-docker-cicd-terraform-k8s"
+        },
+        {
+          "level": 2,
+          "text": "Senior / Lead — Level 4–5 (Security, Troubleshooting, GitOps, SRE)",
+          "id": "senior-lead-level-45-security-troubleshooting-gitops-sre"
+        },
+        {
+          "level": 2,
+          "text": "Architect — Level 6 (AI Platform, Multi-Region, HIPAA, FinOps)",
+          "id": "architect-level-6-ai-platform-multi-region-hipaa-finops"
+        }
+      ],
+      "urls": [
+        "https://example.com`"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Complete DevOps, Cloud & Platform Interview Question Bank Interactive Practice: Use the Interview Prep tab in the portal for timed mock rounds, 5-dimension self-evaluation, bookmarks, and attempt-before-reveal quizzes! F…"
+    },
+    {
+      "id": "20-global-interview-preparation__README",
+      "title": "Global Interview Preparation & Country Hiring Guide",
+      "path": "20-global-interview-preparation/README.md",
+      "file": "content/files/20-global-interview-preparation__README.md",
+      "moduleId": "20-global-interview-preparation",
+      "moduleName": "Global Interview Preparation",
+      "category": "Global Careers",
+      "level": "L5",
+      "docType": "note",
+      "difficulty": "Intermediate",
+      "wordCount": 282,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Market Expectations Across 13 Countries",
+          "id": "market-expectations-across-13-countries"
+        },
+        {
+          "level": 2,
+          "text": "Preparation Tip",
+          "id": "preparation-tip"
+        }
+      ],
+      "urls": [
+        "https://www.india.gov.in/",
+        "https://icp.gov.ae/en/",
+        "https://www.hrsd.gov.sa/en",
+        "https://portal.moi.gov.qa/",
+        "https://www.make-it-in-germany.com/en/visa-residence",
+        "https://ind.nl/en/residence-permits/work",
+        "https://www.gov.pl/web/uw-mazowiecki/en",
+        "https://www.irishimmigration.ie/",
+        "https://www.gov.uk/skilled-worker-visa",
+        "https://www.uscis.gov/working-in-the-united-states",
+        "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada.html",
+        "https://www.mom.gov.sg/passes-and-permits",
+        "https://immi.homeaffairs.gov.au/visas/working-in-australia"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Global Interview Preparation & Country Hiring Guide Rule: Technical fundamentals remain universal across all countries; recruitment style, salary benchmarks, and work authorization / visa rules are strictly country-speci…"
+    },
+    {
+      "id": "21-career-growth-and-future-tech__README",
+      "title": "Career Growth, Certifications & Future Cloud-Native Technologies",
+      "path": "21-career-growth-and-future-tech/README.md",
+      "file": "content/files/21-career-growth-and-future-tech__README.md",
+      "moduleId": "21-career-growth-and-future-tech",
+      "moduleName": "Career Growth & Future Tech",
+      "category": "Future Technologies",
+      "level": "L6",
+      "docType": "note",
+      "difficulty": "Architect",
+      "wordCount": 297,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "1. High-ROI Certification Roadmap (Verify Current Exams on Official Portals)",
+          "id": "1-high-roi-certification-roadmap-verify-current-exams-on-official-portals"
+        },
+        {
+          "level": 2,
+          "text": "2. Emerging Platform Engineering Technologies to Know in 2026",
+          "id": "2-emerging-platform-engineering-technologies-to-know-in-2026"
+        },
+        {
+          "level": 2,
+          "text": "3. Career Progression Mindset",
+          "id": "3-career-progression-mindset"
+        },
+        {
+          "level": 2,
+          "text": "Official References",
+          "id": "official-references"
+        }
+      ],
+      "urls": [
+        "https://learn.microsoft.com/en-us/credentials/browse/",
+        "https://backstage.io/docs/overview/what-is-backstage/",
+        "https://docs.crossplane.io/",
+        "https://docs.cilium.io/"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Career Growth, Certifications & Future Cloud-Native Technologies Level 6 — Staff, Lead & Architect · Prerequisites: Level 3–5 · Estimated Time: 18 minutes 1. High-ROI Certification Roadmap (Verify Current Exams on Offici…"
+    },
+    {
       "id": "interview-preparation__README",
       "title": "Global DevOps & Cloud Engineering Interview Preparation Knowledge Base",
       "path": "interview-preparation/README.md",
       "file": "content/files/interview-preparation__README.md",
       "moduleId": "governance",
-      "moduleName": "Repository Audit & Governance",
+      "moduleName": "Audit, Licenses & Provenance",
       "category": "Governance",
+      "level": "L0",
       "docType": "note",
       "difficulty": "Beginner",
       "wordCount": 483,
@@ -2116,6 +3113,7 @@
       "moduleId": "cheat-sheets",
       "moduleName": "Command Cheat Sheets",
       "category": "Revision",
+      "level": "L1",
       "docType": "cheat-sheet",
       "difficulty": "Intermediate",
       "wordCount": 44,
@@ -2176,6 +3174,7 @@
       "moduleId": "glossary",
       "moduleName": "Engineering Glossary",
       "category": "Revision",
+      "level": "L0",
       "docType": "glossary",
       "difficulty": "Beginner",
       "wordCount": 519,
@@ -2195,6 +3194,7 @@
       "moduleId": "labs",
       "moduleName": "Practical Hands-On Labs",
       "category": "Practical Labs",
+      "level": "L2",
       "docType": "lab",
       "difficulty": "Senior",
       "wordCount": 207,
@@ -2282,6 +3282,7 @@
       "moduleId": "labs",
       "moduleName": "Practical Hands-On Labs",
       "category": "Practical Labs",
+      "level": "L2",
       "docType": "lab",
       "difficulty": "Intermediate",
       "wordCount": 203,
@@ -2345,6 +3346,7 @@
       "moduleId": "labs",
       "moduleName": "Practical Hands-On Labs",
       "category": "Practical Labs",
+      "level": "L2",
       "docType": "lab",
       "difficulty": "Intermediate",
       "wordCount": 160,
@@ -2405,6 +3407,362 @@
       "hasCostWarning": false,
       "isLocalFree": true,
       "summary": "Lab 03 — Local OpenTelemetry, Prometheus & Grafana Observability Stack Cost Warning: Free / Local Only — runs entirely inside Docker Compose on your laptop. 1. Objective Understand how metrics, logs, and traces flow thro…"
+    },
+    {
+      "id": "level-0-it-fundamentals__01-computers-os-and-apps",
+      "title": "Lesson 0.1 — Computers, Hardware, Operating Systems & Applications",
+      "path": "level-0-it-fundamentals/01-computers-os-and-apps.md",
+      "file": "content/files/level-0-it-fundamentals__01-computers-os-and-apps.md",
+      "moduleId": "level-0-it-fundamentals",
+      "moduleName": "Computer & IT Fundamentals",
+      "category": "IT Fundamentals",
+      "level": "L0",
+      "docType": "note",
+      "difficulty": "Beginner",
+      "wordCount": 502,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Learning Objectives",
+          "id": "learning-objectives"
+        },
+        {
+          "level": 2,
+          "text": "1. Simple Introduction (Plain English)",
+          "id": "1-simple-introduction-plain-english"
+        },
+        {
+          "level": 2,
+          "text": "2. Real-World Analogy: The Restaurant Kitchen",
+          "id": "2-real-world-analogy-the-restaurant-kitchen"
+        },
+        {
+          "level": 2,
+          "text": "3. Technical Explanation: How Layers Stack",
+          "id": "3-technical-explanation-how-layers-stack"
+        },
+        {
+          "level": 2,
+          "text": "4. What IT & DevOps Engineers Actually Do",
+          "id": "4-what-it-devops-engineers-actually-do"
+        },
+        {
+          "level": 2,
+          "text": "5. Common Beginner Mistakes",
+          "id": "5-common-beginner-mistakes"
+        },
+        {
+          "level": 2,
+          "text": "6. Self-Assessment Check",
+          "id": "6-self-assessment-check"
+        },
+        {
+          "level": 2,
+          "text": "Official References",
+          "id": "official-references"
+        }
+      ],
+      "urls": [
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works",
+        "https://man7.org/linux/man-pages/"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Lesson 0.1 — Computers, Hardware, Operating Systems & Applications Level 0 — Computer & IT Fundamentals · Prerequisites: None (start here with zero technical background) · Estimated Time: 12 minutes Learning Objectives B…"
+    },
+    {
+      "id": "level-0-it-fundamentals__02-servers-internet-apis-databases",
+      "title": "Lesson 0.2 — Servers, Client-Server Communication, APIs & Databases",
+      "path": "level-0-it-fundamentals/02-servers-internet-apis-databases.md",
+      "file": "content/files/level-0-it-fundamentals__02-servers-internet-apis-databases.md",
+      "moduleId": "level-0-it-fundamentals",
+      "moduleName": "Computer & IT Fundamentals",
+      "category": "IT Fundamentals",
+      "level": "L0",
+      "docType": "note",
+      "difficulty": "Beginner",
+      "wordCount": 428,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Learning Objectives",
+          "id": "learning-objectives"
+        },
+        {
+          "level": 2,
+          "text": "1. What Is a Server?",
+          "id": "1-what-is-a-server"
+        },
+        {
+          "level": 2,
+          "text": "2. Real-World Analogy: Ordering Food",
+          "id": "2-real-world-analogy-ordering-food"
+        },
+        {
+          "level": 2,
+          "text": "3. Step-by-Step Request Flow",
+          "id": "3-step-by-step-request-flow"
+        },
+        {
+          "level": 2,
+          "text": "4. What Happens in Real Companies?",
+          "id": "4-what-happens-in-real-companies"
+        },
+        {
+          "level": 2,
+          "text": "5. Beginner Terminology Glossary",
+          "id": "5-beginner-terminology-glossary"
+        },
+        {
+          "level": 2,
+          "text": "6. Self-Assessment Check",
+          "id": "6-self-assessment-check"
+        },
+        {
+          "level": 2,
+          "text": "Official References",
+          "id": "official-references"
+        }
+      ],
+      "urls": [
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_web_server",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Lesson 0.2 — Servers, Client-Server Communication, APIs & Databases Level 0 — Computer & IT Fundamentals · Prerequisites: Lesson 0.1 · Estimated Time: 14 minutes Learning Objectives 1. Understand what a server really is …"
+    },
+    {
+      "id": "level-0-it-fundamentals__03-vms-cloud-and-sdlc",
+      "title": "Lesson 0.3 — Data Centers, Virtual Machines, Cloud Computing & SDLC",
+      "path": "level-0-it-fundamentals/03-vms-cloud-and-sdlc.md",
+      "file": "content/files/level-0-it-fundamentals__03-vms-cloud-and-sdlc.md",
+      "moduleId": "level-0-it-fundamentals",
+      "moduleName": "Computer & IT Fundamentals",
+      "category": "IT Fundamentals",
+      "level": "L0",
+      "docType": "note",
+      "difficulty": "Beginner",
+      "wordCount": 434,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Learning Objectives",
+          "id": "learning-objectives"
+        },
+        {
+          "level": 2,
+          "text": "1. Why Did Cloud Computing Happen?",
+          "id": "1-why-did-cloud-computing-happen"
+        },
+        {
+          "level": 2,
+          "text": "2. IaaS vs PaaS vs SaaS",
+          "id": "2-iaas-vs-paas-vs-saas"
+        },
+        {
+          "level": 2,
+          "text": "3. Software Development Lifecycle (SDLC) & Environments",
+          "id": "3-software-development-lifecycle-sdlc-environments"
+        },
+        {
+          "level": 2,
+          "text": "4. Production Perspective & Common Mistakes",
+          "id": "4-production-perspective-common-mistakes"
+        },
+        {
+          "level": 2,
+          "text": "5. Self-Assessment Check",
+          "id": "5-self-assessment-check"
+        },
+        {
+          "level": 2,
+          "text": "Official References",
+          "id": "official-references"
+        }
+      ],
+      "urls": [
+        "https://azure.microsoft.com/en-us/resources/cloud-computing-dictionary/what-is-cloud-computing",
+        "https://csrc.nist.gov/pubs/sp/800/145/final"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Lesson 0.3 — Data Centers, Virtual Machines, Cloud Computing & SDLC Level 0 — Computer & IT Fundamentals · Prerequisites: Lesson 0.2 · Estimated Time: 14 minutes Learning Objectives 1. Explain Virtual Machines (VMs) and …"
+    },
+    {
+      "id": "level-1-foundations__01-git-and-github-from-zero",
+      "title": "Lesson 1.1 — Git & GitHub from Zero",
+      "path": "level-1-foundations/01-git-and-github-from-zero.md",
+      "file": "content/files/level-1-foundations__01-git-and-github-from-zero.md",
+      "moduleId": "level-1-foundations",
+      "moduleName": "Technical Foundations",
+      "category": "Foundations",
+      "level": "L1",
+      "docType": "note",
+      "difficulty": "Beginner",
+      "wordCount": 313,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Learning Objectives",
+          "id": "learning-objectives"
+        },
+        {
+          "level": 2,
+          "text": "1. Simple Explanation & Analogy",
+          "id": "1-simple-explanation-analogy"
+        },
+        {
+          "level": 2,
+          "text": "2. Core Workflow Diagram",
+          "id": "2-core-workflow-diagram"
+        },
+        {
+          "level": 2,
+          "text": "3. Essential Commands with Expected Mental Model",
+          "id": "3-essential-commands-with-expected-mental-model"
+        },
+        {
+          "level": 2,
+          "text": "4. Security & Common Mistakes",
+          "id": "4-security-common-mistakes"
+        },
+        {
+          "level": 2,
+          "text": "5. Interview Questions",
+          "id": "5-interview-questions"
+        },
+        {
+          "level": 2,
+          "text": "Official References",
+          "id": "official-references"
+        }
+      ],
+      "urls": [
+        "https://github.com/<ORG",
+        "https://git-scm.com/book/en/v2",
+        "https://docs.github.com/en/get-started"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Lesson 1.1 — Git & GitHub from Zero Level 1 — Technical Foundations · Prerequisites: Level 0 · Estimated Time: 15 minutes Learning Objectives 1. Explain version control and why emailing final v2 REAL.zip fails in teams. …"
+    },
+    {
+      "id": "level-1-foundations__02-networking-dns-http-tcp-ssh",
+      "title": "Lesson 1.2 — Networking Essentials: DNS, TCP/IP, HTTP/HTTPS & SSH",
+      "path": "level-1-foundations/02-networking-dns-http-tcp-ssh.md",
+      "file": "content/files/level-1-foundations__02-networking-dns-http-tcp-ssh.md",
+      "moduleId": "level-1-foundations",
+      "moduleName": "Technical Foundations",
+      "category": "Foundations",
+      "level": "L1",
+      "docType": "note",
+      "difficulty": "Beginner",
+      "wordCount": 422,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Learning Objectives",
+          "id": "learning-objectives"
+        },
+        {
+          "level": 2,
+          "text": "1. The Five Building Blocks",
+          "id": "1-the-five-building-blocks"
+        },
+        {
+          "level": 2,
+          "text": "2. HTTP Status Codes Every Engineer Memorizes",
+          "id": "2-http-status-codes-every-engineer-memorizes"
+        },
+        {
+          "level": 2,
+          "text": "3. Hands-On Diagnostic Commands",
+          "id": "3-hands-on-diagnostic-commands"
+        },
+        {
+          "level": 2,
+          "text": "4. Production Troubleshooting Habit",
+          "id": "4-production-troubleshooting-habit"
+        },
+        {
+          "level": 2,
+          "text": "Official References",
+          "id": "official-references"
+        }
+      ],
+      "urls": [
+        "https://github.com",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status",
+        "https://www.cloudflare.com/learning/dns/what-is-dns/"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Lesson 1.2 — Networking Essentials: DNS, TCP/IP, HTTP/HTTPS & SSH Level 1 — Technical Foundations · Prerequisites: Level 0.2 · Estimated Time: 18 minutes Learning Objectives 1. Explain DNS , CIDR / subnets , TCP 3-way ha…"
+    },
+    {
+      "id": "level-1-foundations__03-json-yaml-sql-basics",
+      "title": "Lesson 1.3 — JSON, YAML & SQL Basics for DevOps",
+      "path": "level-1-foundations/03-json-yaml-sql-basics.md",
+      "file": "content/files/level-1-foundations__03-json-yaml-sql-basics.md",
+      "moduleId": "level-1-foundations",
+      "moduleName": "Technical Foundations",
+      "category": "Foundations",
+      "level": "L1",
+      "docType": "note",
+      "difficulty": "Beginner",
+      "wordCount": 252,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Learning Objectives",
+          "id": "learning-objectives"
+        },
+        {
+          "level": 2,
+          "text": "1. JSON (JavaScript Object Notation)",
+          "id": "1-json-javascript-object-notation"
+        },
+        {
+          "level": 2,
+          "text": "2. YAML (YAML Ain't Markup Language)",
+          "id": "2-yaml-yaml-aint-markup-language"
+        },
+        {
+          "level": 2,
+          "text": "3. SQL (Structured Query Language)",
+          "id": "3-sql-structured-query-language"
+        },
+        {
+          "level": 2,
+          "text": "4. Self-Assessment Check",
+          "id": "4-self-assessment-check"
+        },
+        {
+          "level": 2,
+          "text": "Official References",
+          "id": "official-references"
+        }
+      ],
+      "urls": [
+        "https://yaml.org/spec/",
+        "https://www.postgresql.org/docs/current/tutorial.html"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Lesson 1.3 — JSON, YAML & SQL Basics for DevOps Level 1 — Technical Foundations · Prerequisites: Level 0 · Estimated Time: 12 minutes Learning Objectives 1. Read and write valid JSON (used by APIs, cloud IAM policies, RE…"
     }
   ]
 }

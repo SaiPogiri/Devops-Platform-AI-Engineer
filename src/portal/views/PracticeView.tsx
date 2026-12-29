@@ -7,13 +7,16 @@ import {
   type QuestionTopic,
   type SeniorityBand,
 } from '../../data/interviewQuestions';
-import type { QuestionEvaluation, UserProgress } from '../types';
+import { QuizPanel } from '../components/QuizPanel';
+import type { PortalRoute, QuestionEvaluation, UserProgress } from '../types';
 
 interface PracticeViewProps {
   initialQuestionId?: string;
   progress: UserProgress;
   onToggleBookmark: (questionId: string) => void;
   onSaveScore: (questionId: string, evaluation: QuestionEvaluation) => void;
+  onQuizAnswer: (quizId: string, selectedIndex: number, correct: boolean) => void;
+  onNavigate: (route: PortalRoute, param?: string) => void;
 }
 
 const RUBRIC_KEYS: { key: keyof Omit<QuestionEvaluation, 'updatedAt'>; label: string }[] = [
@@ -29,7 +32,10 @@ export function PracticeView({
   progress,
   onToggleBookmark,
   onSaveScore,
+  onQuizAnswer,
+  onNavigate,
 }: PracticeViewProps) {
+  const [practiceTab, setPracticeTab] = useState<'simulator' | 'quizzes'>('simulator');
   const [topicFilter, setTopicFilter] = useState<'All' | QuestionTopic>('All');
   const [levelFilter, setLevelFilter] = useState<'All' | SeniorityBand>('All');
   const [modePreset, setModePreset] = useState<'all' | 'scenario' | 'architecture' | 'troubleshooting' | 'global'>('all');
@@ -118,18 +124,53 @@ export function PracticeView({
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-slate-200 dark:border-slate-800 pb-6">
-        <p className="text-xs font-medium text-sky-600 dark:text-sky-400">
-          Interview Practice Center
-        </p>
-        <h1 className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-          Scenario-based practice &amp; mock rounds
-        </h1>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-          No duplicate filler questions — honest 5-dimension self-evaluation persisted locally.
-        </p>
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-6">
+        <div>
+          <p className="text-xs font-medium text-sky-600 dark:text-sky-400">
+            Interview Preparation Academy
+          </p>
+          <h1 className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+            Scenario practice, quizzes &amp; mock rounds
+          </h1>
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+            Attempt every question before revealing explanations — honest scoring persisted locally.
+          </p>
+        </div>
+
+        <div className="inline-flex rounded-lg bg-slate-200/70 dark:bg-slate-800/80 p-1">
+          <button
+            type="button"
+            onClick={() => setPracticeTab('simulator')}
+            className={`min-h-[36px] rounded-md px-3 py-1.5 text-xs font-medium ${
+              practiceTab === 'simulator'
+                ? 'bg-white dark:bg-slate-950 text-slate-900 dark:text-white shadow-xs'
+                : 'text-slate-600 dark:text-slate-400'
+            }`}
+          >
+            Scenario Simulator
+          </button>
+          <button
+            type="button"
+            onClick={() => setPracticeTab('quizzes')}
+            className={`min-h-[36px] rounded-md px-3 py-1.5 text-xs font-medium ${
+              practiceTab === 'quizzes'
+                ? 'bg-white dark:bg-slate-950 text-slate-900 dark:text-white shadow-xs'
+                : 'text-slate-600 dark:text-slate-400'
+            }`}
+          >
+            Knowledge Checks
+          </button>
+        </div>
       </div>
 
+      {practiceTab === 'quizzes' ? (
+        <QuizPanel
+          quizScores={progress.quizScores}
+          onAnswer={onQuizAnswer}
+          onNavigate={onNavigate}
+        />
+      ) : (
+        <>
       <div className="flex flex-wrap items-center gap-2">
         {(
           [
@@ -390,6 +431,8 @@ export function PracticeView({
             )}
           </div>
         </div>
+      )}
+        </>
       )}
     </div>
   );

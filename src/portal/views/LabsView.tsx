@@ -1,4 +1,5 @@
 import { AlertTriangle, ArrowRight, Clock } from 'lucide-react';
+import { InteractiveVisualizers } from '../components/InteractiveVisualizers';
 import type { ContentManifest, LabStatus, PortalRoute, UserProgress } from '../types';
 
 interface LabsViewProps {
@@ -31,9 +32,11 @@ export function LabsView({
           Hands-on lab directory
         </h1>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-          Local-first drills are marked explicitly. Labs that can trigger cloud charges always warn before any apply step.
+          Interactive architecture labs run right in your browser. Labs that can trigger cloud charges always warn before any apply step.
         </p>
       </div>
+
+      <InteractiveVisualizers />
 
       <div className="grid gap-5 lg:grid-cols-2">
         {labs.map((lab) => {
