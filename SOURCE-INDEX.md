@@ -17,6 +17,10 @@ Last verified catalog update: **2026-12-29**
 - Microsoft Defender for Containers: https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-containers-introduction
 - Azure Key Vault: https://learn.microsoft.com/en-us/azure/key-vault/
 - Azure API Management (APIM): https://learn.microsoft.com/en-us/azure/api-management/
+- Azure APIM AI Gateway Capabilities: https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities
+- APIM `llm-token-limit` Policy: https://learn.microsoft.com/en-us/azure/api-management/llm-token-limit-policy
+- APIM `llm-semantic-cache-lookup` Policy: https://learn.microsoft.com/en-us/azure/api-management/llm-semantic-cache-lookup-policy
+- APIM `llm-emit-token-metric` Policy: https://learn.microsoft.com/en-us/azure/api-management/llm-emit-token-metric-policy
 - Azure Application Gateway: https://learn.microsoft.com/en-us/azure/application-gateway/
 - Azure Traffic Manager: https://learn.microsoft.com/en-us/azure/traffic-manager/
 - Azure Front Door: https://learn.microsoft.com/en-us/azure/frontdoor/
@@ -115,6 +119,7 @@ Last verified catalog update: **2026-12-29**
 | Keycloak WildFly distribution (v14) | Quarkus-based Keycloak / RHBK 26 | Major config, CLI, and container model shift |
 | `javax.*` (Java 8 / Tomcat 9) | `jakarta.*` (Java 17/21 / Tomcat 10+) | Breaking namespace migration in Jakarta EE 9+ |
 | Ingress-only API routing | Gateway API (for new multi-team platforms) | Ingress remains widely supported, Gateway API is the evolving standard |
+| `azure-openai-emit-token-metric` (APIM) | `llm-emit-token-metric` | Generalized multi-provider LLM token telemetry policy |
 
 ---
 

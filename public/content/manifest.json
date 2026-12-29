@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-29T08:57:39.536Z",
-  "totalDocs": 27,
-  "availableModules": 11,
+  "generatedAt": "2026-12-29T09:11:41.347Z",
+  "totalDocs": 36,
+  "availableModules": 17,
   "totalModules": 26,
   "modules": [
     {
@@ -30,10 +30,12 @@
       "category": "Linux",
       "difficulty": "Intermediate",
       "description": "Linux internals, systemd, performance troubleshooting, Bash, Windows Server, and PowerShell.",
-      "docCount": 0,
-      "estMinutes": 0,
-      "status": "planned",
-      "docIds": []
+      "docCount": 1,
+      "estMinutes": 2,
+      "status": "available",
+      "docIds": [
+        "01-linux-and-os__README"
+      ]
     },
     {
       "id": "02-networking",
@@ -63,10 +65,11 @@
       "category": "Kubernetes and AKS",
       "difficulty": "Senior",
       "description": "Docker, Kubernetes internals, AKS architecture, Azure CNI Overlay, Workload Identity, GPU node pools, and troubleshooting.",
-      "docCount": 1,
-      "estMinutes": 3,
+      "docCount": 2,
+      "estMinutes": 5,
       "status": "available",
       "docIds": [
+        "04-kubernetes-and-containers__README",
         "04-kubernetes-and-containers__aks-production-troubleshooting"
       ]
     },
@@ -76,10 +79,12 @@
       "category": "Terraform",
       "difficulty": "Senior",
       "description": "Terraform state, locking, modules, testing, drift detection, ARM Templates, and Azure Bicep.",
-      "docCount": 0,
-      "estMinutes": 0,
-      "status": "planned",
-      "docIds": []
+      "docCount": 1,
+      "estMinutes": 2,
+      "status": "available",
+      "docIds": [
+        "05-infrastructure-as-code__README"
+      ]
     },
     {
       "id": "06-cicd-engineering",
@@ -87,10 +92,12 @@
       "category": "CI/CD",
       "difficulty": "Intermediate",
       "description": "Jenkins declarative/scripted pipelines, GitHub Actions, Azure DevOps, build optimization, and supply chain scanning.",
-      "docCount": 0,
-      "estMinutes": 0,
-      "status": "planned",
-      "docIds": []
+      "docCount": 1,
+      "estMinutes": 2,
+      "status": "available",
+      "docIds": [
+        "06-cicd-engineering__README"
+      ]
     },
     {
       "id": "07-gitops-and-argocd",
@@ -98,10 +105,12 @@
       "category": "Argo CD",
       "difficulty": "Senior",
       "description": "Pull-based GitOps, Argo CD architecture, AppProjects, ApplicationSets, drift, rollbacks, Helm, and Kustomize.",
-      "docCount": 0,
-      "estMinutes": 0,
-      "status": "planned",
-      "docIds": []
+      "docCount": 1,
+      "estMinutes": 2,
+      "status": "available",
+      "docIds": [
+        "07-gitops-and-argocd__README"
+      ]
     },
     {
       "id": "08-devsecops-and-security",
@@ -134,10 +143,12 @@
       "category": "API Management",
       "difficulty": "Senior",
       "description": "Azure APIM, JWT validation, rate limiting, resilience patterns, Kafka/KRaft, Redis, and Java 8 to 21 modernization.",
-      "docCount": 0,
-      "estMinutes": 0,
-      "status": "planned",
-      "docIds": []
+      "docCount": 1,
+      "estMinutes": 4,
+      "status": "available",
+      "docIds": [
+        "10-api-management-and-microservices__README"
+      ]
     },
     {
       "id": "11-sre-and-observability",
@@ -156,10 +167,12 @@
       "category": "Programming",
       "difficulty": "Intermediate",
       "description": "Python, Bash, PowerShell, Groovy, REST API automation, JSON/YAML parsing, and interview coding tasks.",
-      "docCount": 0,
-      "estMinutes": 0,
-      "status": "planned",
-      "docIds": []
+      "docCount": 1,
+      "estMinutes": 2,
+      "status": "available",
+      "docIds": [
+        "12-programming-and-automation__README"
+      ]
     },
     {
       "id": "13-ai-platform-genai-mlops",
@@ -189,11 +202,12 @@
       "category": "System Design",
       "difficulty": "Architect",
       "description": "Production AKS platform, multi-region DR, zero-trust cloud, GitOps, observability, and Kafka blueprints.",
-      "docCount": 1,
-      "estMinutes": 2,
+      "docCount": 2,
+      "estMinutes": 4,
       "status": "available",
       "docIds": [
-        "15-system-design-and-architecture__README"
+        "15-system-design-and-architecture__README",
+        "15-system-design-and-architecture__hipaa-ai-platform-azure"
       ]
     },
     {
@@ -215,11 +229,12 @@
       "category": "Wipro Project Deep Dive",
       "difficulty": "Senior",
       "description": "Elevator pitches, sanitized architecture diagram, migrations, HIPAA security, AI platform, and 4-engineer leadership.",
-      "docCount": 1,
-      "estMinutes": 6,
+      "docCount": 2,
+      "estMinutes": 10,
       "status": "available",
       "docIds": [
-        "17-wipro-project-deep-dive__README"
+        "17-wipro-project-deep-dive__README",
+        "17-wipro-project-deep-dive__war-story-flashcards"
       ]
     },
     {
@@ -318,7 +333,7 @@
       "difficulty": "Beginner",
       "description": "Audit report, honest content status tracker, official source index, and 20-part quality standard.",
       "docCount": 5,
-      "estMinutes": 14,
+      "estMinutes": 15,
       "status": "available",
       "docIds": [
         "00-REPOSITORY-AUDIT",
@@ -395,8 +410,8 @@
       "category": "Governance",
       "docType": "governance",
       "difficulty": "Beginner",
-      "wordCount": 711,
-      "estMinutes": 3,
+      "wordCount": 744,
+      "estMinutes": 4,
       "headings": [
         {
           "level": 2,
@@ -440,7 +455,7 @@
       "category": "Governance",
       "docType": "governance",
       "difficulty": "Beginner",
-      "wordCount": 664,
+      "wordCount": 695,
       "estMinutes": 3,
       "headings": [
         {
@@ -505,6 +520,10 @@
         "https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-containers-introduction",
         "https://learn.microsoft.com/en-us/azure/key-vault/",
         "https://learn.microsoft.com/en-us/azure/api-management/",
+        "https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities",
+        "https://learn.microsoft.com/en-us/azure/api-management/llm-token-limit-policy",
+        "https://learn.microsoft.com/en-us/azure/api-management/llm-semantic-cache-lookup-policy",
+        "https://learn.microsoft.com/en-us/azure/api-management/llm-emit-token-metric-policy",
         "https://learn.microsoft.com/en-us/azure/application-gateway/",
         "https://learn.microsoft.com/en-us/azure/traffic-manager/",
         "https://learn.microsoft.com/en-us/azure/frontdoor/",
@@ -974,6 +993,89 @@
       "summary": "Technology Priority Matrix Prioritized specifically for 4.5+ yrs Azure DevOps / DevSecOps / Platform Engineering targeting Senior, Lead, and Global Multinational roles. Classification Tiers 1. Must Learn Now (High Interv…"
     },
     {
+      "id": "01-linux-and-os__README",
+      "title": "Linux & Windows Server Operations",
+      "path": "01-linux-and-os/README.md",
+      "file": "content/files/01-linux-and-os__README.md",
+      "moduleId": "01-linux-and-os",
+      "moduleName": "Linux & Operating Systems",
+      "category": "Linux",
+      "docType": "note",
+      "difficulty": "Intermediate",
+      "wordCount": 160,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "1. The USE Method First-5-Minutes Linux Triage",
+          "id": "1-the-use-method-first-5-minutes-linux-triage"
+        },
+        {
+          "level": 2,
+          "text": "2. File Descriptors, Zombie Processes & Permissions",
+          "id": "2-file-descriptors-zombie-processes-permissions"
+        },
+        {
+          "level": 2,
+          "text": "3. Windows Server Triage (Scheduled Jobs & Services)",
+          "id": "3-windows-server-triage-scheduled-jobs-services"
+        },
+        {
+          "level": 2,
+          "text": "4. Official References",
+          "id": "4-official-references"
+        }
+      ],
+      "urls": [
+        "https://systemd.io/",
+        "https://learn.microsoft.com/en-us/powershell/",
+        "https://man7.org/linux/man-pages/"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Linux & Windows Server Operations Resume Alignment: Daily production troubleshooting across Linux (Ubuntu/CentOS) AKS nodes/VMs and Windows Server scheduled jobs/IIS/services migrated toward AKS containers. 1. The USE Me…"
+    },
+    {
+      "id": "04-kubernetes-and-containers__README",
+      "title": "FastAPI AI Agent — Production AKS Manifests & Gateway API",
+      "path": "04-kubernetes-and-containers/README.md",
+      "file": "content/files/04-kubernetes-and-containers__README.md",
+      "moduleId": "04-kubernetes-and-containers",
+      "moduleName": "Kubernetes & AKS",
+      "category": "Kubernetes and AKS",
+      "docType": "note",
+      "difficulty": "Senior",
+      "wordCount": 146,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Files in This Folder",
+          "id": "files-in-this-folder"
+        },
+        {
+          "level": 2,
+          "text": "Key Modernization Notes (2026)",
+          "id": "key-modernization-notes-2026"
+        },
+        {
+          "level": 2,
+          "text": "Official References",
+          "id": "official-references"
+        }
+      ],
+      "urls": [
+        "https://kubernetes.io/docs/concepts/security/pod-security-standards/",
+        "https://gateway-api.sigs.k8s.io/",
+        "https://learn.microsoft.com/en-us/azure/aks/csi-secrets-store-driver"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "FastAPI AI Agent — Production AKS Manifests & Gateway API Security Posture: Non-root UID 10001, readOnlyRootFilesystem: true, dropped Linux capabilities (ALL), seccompProfile: RuntimeDefault, Microsoft Entra Workload Ide…"
+    },
+    {
       "id": "04-kubernetes-and-containers__aks-production-troubleshooting",
       "title": "04 — AKS Architecture & Production Troubleshooting (Flagship Guide)",
       "path": "04-kubernetes-and-containers/aks-production-troubleshooting.md",
@@ -1068,6 +1170,148 @@
       "hasCostWarning": false,
       "isLocalFree": false,
       "summary": "04 — AKS Architecture & Production Troubleshooting (Flagship Guide) Module Status: Partially Completed flagship deep dive. Full Docker internals and general Kubernetes workload chapters will follow in Phase 2. --- 1. Wha…"
+    },
+    {
+      "id": "05-infrastructure-as-code__README",
+      "title": "Terraform & Infrastructure as Code (Azure AKS Production Pack)",
+      "path": "05-infrastructure-as-code/README.md",
+      "file": "content/files/05-infrastructure-as-code__README.md",
+      "moduleId": "05-infrastructure-as-code",
+      "moduleName": "Infrastructure as Code",
+      "category": "Terraform",
+      "docType": "note",
+      "difficulty": "Senior",
+      "wordCount": 298,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Pack Contents (terraform-aks-pack/)",
+          "id": "pack-contents-terraform-aks-pack"
+        },
+        {
+          "level": 2,
+          "text": "Key 2026 Terraform & AKS Best Practices",
+          "id": "key-2026-terraform-aks-best-practices"
+        },
+        {
+          "level": 2,
+          "text": "Essential Drift, Import & State Commands",
+          "id": "essential-drift-import-state-commands"
+        },
+        {
+          "level": 2,
+          "text": "Official References",
+          "id": "official-references"
+        }
+      ],
+      "urls": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs",
+        "https://learn.microsoft.com/en-us/azure/aks/workload-identity-overview",
+        "https://learn.microsoft.com/en-us/azure/aks/gpu-cluster",
+        "https://trivy.dev/"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": true,
+      "isLocalFree": false,
+      "summary": "Terraform & Infrastructure as Code (Azure AKS Production Pack) Status: Reference architecture templates (Needs Hands-On Validation — never apply directly to production without terraform plan review, remote backend setup,…"
+    },
+    {
+      "id": "06-cicd-engineering__README",
+      "title": "Jenkins, GitHub Actions & CI/CD Engineering",
+      "path": "06-cicd-engineering/README.md",
+      "file": "content/files/06-cicd-engineering__README.md",
+      "moduleId": "06-cicd-engineering",
+      "moduleName": "CI/CD Engineering",
+      "category": "CI/CD",
+      "docType": "note",
+      "difficulty": "Intermediate",
+      "wordCount": 329,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Companion Files",
+          "id": "companion-files"
+        },
+        {
+          "level": 2,
+          "text": "Pipeline Architecture Flow",
+          "id": "pipeline-architecture-flow"
+        },
+        {
+          "level": 2,
+          "text": "CI/CD Comparison (Interview Ready)",
+          "id": "cicd-comparison-interview-ready"
+        },
+        {
+          "level": 2,
+          "text": "High-Signal Interview Questions",
+          "id": "high-signal-interview-questions"
+        },
+        {
+          "level": 2,
+          "text": "Official References",
+          "id": "official-references"
+        }
+      ],
+      "urls": [
+        "https://www.jenkins.io/doc/book/pipeline/syntax/",
+        "https://www.jenkins.io/doc/book/pipeline/shared-libraries/",
+        "https://docs.github.com/en/actions"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Jenkins, GitHub Actions & CI/CD Engineering Resume Alignment: Covers Wipro production pipelines for Java 21 / Maven , npm , MSBuild (.NET) , and Python microservices with SonarQube , Fortify , Black Duck , Trivy , ACR , …"
+    },
+    {
+      "id": "07-gitops-and-argocd__README",
+      "title": "GitOps & Argo CD (Scaling 100+ Microservices)",
+      "path": "07-gitops-and-argocd/README.md",
+      "file": "content/files/07-gitops-and-argocd__README.md",
+      "moduleId": "07-gitops-and-argocd",
+      "moduleName": "GitOps & Argo CD",
+      "category": "Argo CD",
+      "docType": "note",
+      "difficulty": "Senior",
+      "wordCount": 177,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Companion File",
+          "id": "companion-file"
+        },
+        {
+          "level": 2,
+          "text": "Sync Lifecycle & Rollback Flow",
+          "id": "sync-lifecycle-rollback-flow"
+        },
+        {
+          "level": 2,
+          "text": "Troubleshooting OutOfSync & Degraded Apps",
+          "id": "troubleshooting-outofsync-degraded-apps"
+        },
+        {
+          "level": 2,
+          "text": "Interview Guardrail Questions",
+          "id": "interview-guardrail-questions"
+        },
+        {
+          "level": 2,
+          "text": "Official References",
+          "id": "official-references"
+        }
+      ],
+      "urls": [
+        "https://argo-cd.readthedocs.io/en/stable/",
+        "https://argo-cd.readthedocs.io/en/stable/operator-manual/applicationset/Generators-Matrix/"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "GitOps & Argo CD (Scaling 100+ Microservices) Resume Alignment: Directly aligned with Wipro experience implementing Argo CD GitOps delivery with automated sync, rollback, and drift detection supporting weekly production …"
     },
     {
       "id": "08-devsecops-and-security__README",
@@ -1225,6 +1469,98 @@
       "summary": "Microsoft Defender for Containers & AKS Runtime Security 1. Architecture Components Microsoft Defender for Containers protects the entire container lifecycle across AKS, ACR, and multi-cloud clusters (EKS/GKE via Azure A…"
     },
     {
+      "id": "10-api-management-and-microservices__README",
+      "title": "Azure API Management (APIM), AI Gateway & Microservices",
+      "path": "10-api-management-and-microservices/README.md",
+      "file": "content/files/10-api-management-and-microservices__README.md",
+      "moduleId": "10-api-management-and-microservices",
+      "moduleName": "API Management & Microservices",
+      "category": "API Management",
+      "docType": "note",
+      "difficulty": "Senior",
+      "wordCount": 868,
+      "estMinutes": 4,
+      "headings": [
+        {
+          "level": 2,
+          "text": "1. Architecture Overview (Mermaid)",
+          "id": "1-architecture-overview-mermaid"
+        },
+        {
+          "level": 2,
+          "text": "2. Official 2026 APIM AI Gateway Policy Elements",
+          "id": "2-official-2026-apim-ai-gateway-policy-elements"
+        },
+        {
+          "level": 2,
+          "text": "3. Production Policy Design Walkthrough",
+          "id": "3-production-policy-design-walkthrough"
+        },
+        {
+          "level": 2,
+          "text": "4. Microservices Modernization Quick Reference",
+          "id": "4-microservices-modernization-quick-reference"
+        },
+        {
+          "level": 2,
+          "text": "5. High-Signal Interview Questions",
+          "id": "5-high-signal-interview-questions"
+        },
+        {
+          "level": 2,
+          "text": "6. Official References",
+          "id": "6-official-references"
+        }
+      ],
+      "urls": [
+        "https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities",
+        "https://learn.microsoft.com/en-us/azure/api-management/llm-token-limit-policy",
+        "https://learn.microsoft.com/en-us/azure/api-management/llm-semantic-cache-lookup-policy",
+        "https://learn.microsoft.com/en-us/azure/api-management/llm-emit-token-metric-policy",
+        "https://learn.microsoft.com/en-us/azure/api-management/backends",
+        "https://kafka.apache.org/documentation/"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Azure API Management (APIM), AI Gateway & Microservices Resume Alignment: Directly aligned with Wipro US Healthcare (Medicare Advantage / HIPAA) experience configuring Azure APIM policies for JWT validation, claims verif…"
+    },
+    {
+      "id": "12-programming-and-automation__README",
+      "title": "Programming & Automation (Bash, PowerShell & Python)",
+      "path": "12-programming-and-automation/README.md",
+      "file": "content/files/12-programming-and-automation__README.md",
+      "moduleId": "12-programming-and-automation",
+      "moduleName": "Programming & Automation",
+      "category": "Programming",
+      "docType": "note",
+      "difficulty": "Intermediate",
+      "wordCount": 174,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Companion Executable Scripts",
+          "id": "companion-executable-scripts"
+        },
+        {
+          "level": 2,
+          "text": "Running Locally (Safe / Read-Only)",
+          "id": "running-locally-safe-read-only"
+        },
+        {
+          "level": 2,
+          "text": "High-Signal Scripting Interview Patterns",
+          "id": "high-signal-scripting-interview-patterns"
+        }
+      ],
+      "urls": [],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "Programming & Automation (Bash, PowerShell & Python) Interview Focus: Clean, defensive, idempotent operational scripts — error handling (set -euo pipefail, try/catch, timeouts), zero hardcoded credentials, and structured…"
+    },
+    {
       "id": "15-system-design-and-architecture__README",
       "title": "15 — System Design & Architecture Blueprints",
       "path": "15-system-design-and-architecture/README.md",
@@ -1293,6 +1629,50 @@
       "hasCostWarning": false,
       "isLocalFree": false,
       "summary": "15 — System Design & Architecture Blueprints Interview Structure (12-Point Framework): Requirements → Assumptions → Architecture Diagram → Components → Security → Reliability → Scalability → Cost → Monitoring → Failure S…"
+    },
+    {
+      "id": "15-system-design-and-architecture__hipaa-ai-platform-azure",
+      "title": "System Design: HIPAA-Compliant AI Platform on Microsoft Azure",
+      "path": "15-system-design-and-architecture/hipaa-ai-platform-azure.md",
+      "file": "content/files/15-system-design-and-architecture__hipaa-ai-platform-azure.md",
+      "moduleId": "15-system-design-and-architecture",
+      "moduleName": "System Design & Architecture",
+      "category": "System Design",
+      "docType": "system-design",
+      "difficulty": "Architect",
+      "wordCount": 407,
+      "estMinutes": 2,
+      "headings": [
+        {
+          "level": 2,
+          "text": "1. Architecture Diagram",
+          "id": "1-architecture-diagram"
+        },
+        {
+          "level": 2,
+          "text": "2. HIPAA & Zero-Trust Control Matrix",
+          "id": "2-hipaa-zero-trust-control-matrix"
+        },
+        {
+          "level": 2,
+          "text": "3. Trade-Offs & FinOps Talking Points",
+          "id": "3-trade-offs-finops-talking-points"
+        },
+        {
+          "level": 2,
+          "text": "4. Official References",
+          "id": "4-official-references"
+        }
+      ],
+      "urls": [
+        "https://learn.microsoft.com/en-us/azure/ai-foundry/",
+        "https://www.hhs.gov/hipaa/for-professionals/security/index.html",
+        "https://learn.microsoft.com/en-us/azure/well-architected/"
+      ],
+      "needsVerification": false,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "System Design: HIPAA-Compliant AI Platform on Microsoft Azure Interview Target: Senior / Staff / Architect system design round — defending security boundaries, compliance (BAA, zero training, abuse-monitoring nuance), RA…"
     },
     {
       "id": "16-production-troubleshooting__README",
@@ -1464,6 +1844,66 @@
       "hasCostWarning": false,
       "isLocalFree": false,
       "summary": "17 — Wipro Healthcare Platform Deep Dive Truthfulness Guardrail: Every claim below comes directly from /public/assets/aistudio/Sai Pogiri DevOps Resume 31e6089a.pdf. Never share client-confidential hostnames, IPs, creden…"
+    },
+    {
+      "id": "17-wipro-project-deep-dive__war-story-flashcards",
+      "title": "60-Second \"War Story\" Interview Flashcards (Wipro Healthcare)",
+      "path": "17-wipro-project-deep-dive/war-story-flashcards.md",
+      "file": "content/files/17-wipro-project-deep-dive__war-story-flashcards.md",
+      "moduleId": "17-wipro-project-deep-dive",
+      "moduleName": "Wipro Healthcare Deep Dive",
+      "category": "Wipro Project Deep Dive",
+      "docType": "project",
+      "difficulty": "Senior",
+      "wordCount": 766,
+      "estMinutes": 4,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Card 1 — Zero-Downtime Keycloak v14 → RHBK 26 Migration",
+          "id": "card-1-zero-downtime-keycloak-v14-rhbk-26-migration"
+        },
+        {
+          "level": 2,
+          "text": "Card 2 — Kafka ZooKeeper → KRaft Migration",
+          "id": "card-2-kafka-zookeeper-kraft-migration"
+        },
+        {
+          "level": 2,
+          "text": "Card 3 — On-Prem Redis → Azure Cache for Redis",
+          "id": "card-3-on-prem-redis-azure-cache-for-redis"
+        },
+        {
+          "level": 2,
+          "text": "Card 4 — Java 8 → Java 21 & Tomcat 10 Modernization + Windows Jobs to AKS",
+          "id": "card-4-java-8-java-21-tomcat-10-modernization-windows-jobs-to-aks"
+        },
+        {
+          "level": 2,
+          "text": "Card 5 — Secretless AKS Security (Key Vault CSI + Workload Identity)",
+          "id": "card-5-secretless-aks-security-key-vault-csi-workload-identity"
+        },
+        {
+          "level": 2,
+          "text": "Card 6 — GitOps Delivery with Argo CD (99.9% Deployment Reliability)",
+          "id": "card-6-gitops-delivery-with-argo-cd-999-deployment-reliability"
+        },
+        {
+          "level": 2,
+          "text": "Card 7 — AI Platform & GPU-Enabled AKS (Azure AI Foundry + FastAPI)",
+          "id": "card-7-ai-platform-gpu-enabled-aks-azure-ai-foundry-fastapi"
+        },
+        {
+          "level": 2,
+          "text": "Card 8 — Leading a 4-Engineer DevOps Team & Incident RCA",
+          "id": "card-8-leading-a-4-engineer-devops-team-incident-rca"
+        }
+      ],
+      "urls": [],
+      "needsVerification": true,
+      "hasCostWarning": false,
+      "isLocalFree": false,
+      "summary": "60-Second \"War Story\" Interview Flashcards (Wipro Healthcare) Honesty Rule: Every card below is grounded strictly in Sai's resume. Unconfirmed exact metrics (cluster counts, exact MTTR delta, downtime numbers, team sprin…"
     },
     {
       "id": "18-personal-projects__aquav__README",

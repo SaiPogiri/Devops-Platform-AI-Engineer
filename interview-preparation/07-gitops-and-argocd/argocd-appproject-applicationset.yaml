@@ -1,0 +1,93 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: healthcare-platform
+  namespace: argocd
+spec:
+  description: "Scoped GitOps project for HIPAA microservices and AI workloads"
+  sourceRepos:
+    - "https://github.com/<ORG>/<GITOPS_REPO>.git"
+  destinations:
+    - namespace: "ai-platform"
+      server: "https://kubernetes.default.svc"
+    - namespace: "claims-*"
+      server: "https://kubernetes.default.svc"
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+  namespaceResourceWhitelist:
+    - group: "*"
+      kind: "*"
+  roles:
+    - name: dev-readonly
+      description: "Read-only visibility for developers"
+      policies:
+        - p, proj:healthcare-platform:dev-readonly, applications, get, healthcare-platform/*, allow
+      groups:
+        - "entra-group-devs"
+    - name: platform-sre
+      description: "Sync and rollback authority for SRE leads"
+      policies:
+        - p, proj:healthcare-platform:platform-sre, applications, sync, healthcare-platform/*, allow
+        - p, proj:healthcare-platform:platform-sre, applications, action/*, healthcare-platform/*, allow
+      groups:
+        - "entra-group-sre"
+---
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: healthcare-microservices
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - matrix:
+        generators:
+          - git:
+              repoURL: "https://github.com/<ORG>/<GITOPS_REPO>.git"
+              revision: main
+              directories:
+                - path: "apps/*"
+          - list:
+              elements:
+                - env: dev
+                  namespace: claims-dev
+                  cluster: "https://kubernetes.default.svc"
+                - env: prod
+                  namespace: claims-prod
+                  cluster: "https://<PROD_AKS_PRIVATE_API_SERVER>"
+  template:
+    metadata:
+      name: "{{.path.basename}}-{{.env}}"
+      labels:
+        app: "{{.path.basename}}"
+        env: "{{.env}}"
+    spec:
+      project: healthcare-platform
+      source:
+        repoURL: "https://github.com/<ORG>/<GITOPS_REPO>.git"
+        targetRevision: main
+        path: "apps/{{.path.basename}}/overlays/{{.env}}"
+      destination:
+        server: "{{.cluster}}"
+        namespace: "{{.namespace}}"
+      ignoreDifferences:
+        - group: apps
+          kind: Deployment
+          jsonPointers:
+            - /spec/replicas # Managed dynamically by HPA
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=false
+          - ServerSideApply=true
+          - PruneLast=true
+        retry:
+          limit: 3
+          backoff:
+            duration: 10s
+            factor: 2
+            maxDuration: 3m
